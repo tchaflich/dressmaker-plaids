@@ -3,12 +3,13 @@ import { cpSync, writeFileSync } from "node:fs";
 import { Cream, Evergreen, Pomegranate, Shadow, Sunflower } from "./colors";
 import {
   StylesExpandedFabricTag,
-  VanillaColorTag,
+  VanillaFabricTag,
   VanillaFabricType,
 } from "./fabricsReference";
 import { BuffaloCheck, WinterTartan } from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
 import { nameToId } from "./util/nameToId";
+import { TagMap, tagMapToWeightsList } from "./util/tagMapToWeightsList";
 
 // generates mod files, zips them, and stores them in build folder
 
@@ -18,7 +19,7 @@ import { nameToId } from "./util/nameToId";
 // todo: texture maps?
 
 // create mod.json following modloader standards
-// do this once for vanilla and once for stylesexenteded, if using it
+// do this once for vanilla and once for styles-expanded, if using it
 // don't have to do the images twice if can control which files are zipped not the whole folder
 
 // create an archive for normal mod and one for SE
@@ -53,6 +54,34 @@ const woolMaterialArgs = {
   },
 };
 
+// setting up the default tags for fabrics
+// they can be overridden by specific tags
+
+const defaultCottonTagsVanilla: TagMap = {
+  [VanillaFabricTag.Cool]: 50,
+  [VanillaFabricTag.Casual]: 50,
+  [VanillaFabricTag.Daywear]: 50,
+  [VanillaFabricTag.Workwear]: 25,
+};
+const defaultCottonTagsSE: TagMap = {};
+const defaultWoolTagsVanilla: TagMap = {
+  [VanillaFabricTag.Warm]: 50,
+  [VanillaFabricTag.Daywear]: 50,
+  [VanillaFabricTag.Workwear]: 25,
+};
+const defaultWoolTagsSE: TagMap = {};
+const defaultPlainColorTagsVanilla: TagMap = {
+  [VanillaFabricTag.Simple]: 80,
+};
+const defaultPlainColorTagsSE: TagMap = {};
+const defaultPlaidTagsVanilla: TagMap = {
+  [VanillaFabricTag.Patterned]: 50,
+};
+const defaultPlaidTagsSE: TagMap = {
+  [StylesExpandedFabricTag.Geometric]: 50,
+  [StylesExpandedFabricTag.Butch]: 25,
+};
+
 // set up basic color coordinating fabrics
 [Pomegranate, Sunflower, Shadow, Evergreen, Cream].forEach((color) => {
   // do I need to create a png for these or can I just say "hey this is just a color"
@@ -67,40 +96,20 @@ const woolMaterialArgs = {
     colors: [color.tag],
     cost: 20,
     unlockLevel: 1,
-    tagWeights: [
-      {
-        tag: "Casual",
-        weight: 50.0,
-      },
-      {
-        tag: "Daywear",
-        weight: 25.0,
-      },
-      {
-        tag: "Eclectic",
-        weight: 10.0,
-      },
-      {
-        tag: "Simple",
-        weight: 50.0,
-      },
-      {
-        tag: "Cool",
-        weight: 25.0,
-      },
-      {
-        tag: "Workwear",
-        weight: 80.0,
-      },
-    ],
+    tagWeights: tagMapToWeightsList({
+      ...defaultCottonTagsVanilla,
+      ...defaultPlainColorTagsVanilla,
+    }),
     texture: "placeholder-fabric-texture.png", // TODO
     material: cottonMaterialArgs,
   };
   fabricsVanilla.push(clone(simpleColorCotton));
   simpleColorCotton.tagWeights = [
     ...simpleColorCotton.tagWeights,
-    // todo: figure out SE tags
-    { tag: StylesExpandedFabricTag.Spring, weight: 10 },
+    ...tagMapToWeightsList({
+      ...defaultCottonTagsSE,
+      ...defaultPlainColorTagsSE,
+    }),
   ];
   fabricsStylesExpanded.push(simpleColorCotton);
 
@@ -113,85 +122,87 @@ const woolMaterialArgs = {
     colors: [color.tag],
     cost: 20,
     unlockLevel: 2,
-    tagWeights: [
-      {
-        tag: "Casual",
-        weight: 50.0,
-      },
-      {
-        tag: "Daywear",
-        weight: 25.0,
-      },
-      {
-        tag: "Eclectic",
-        weight: 10.0,
-      },
-      {
-        tag: "Simple",
-        weight: 50.0,
-      },
-      {
-        tag: "Cool",
-        weight: 25.0,
-      },
-      {
-        tag: "Workwear",
-        weight: 80.0,
-      },
-    ],
+    tagWeights: tagMapToWeightsList({
+      ...defaultWoolTagsVanilla,
+      ...defaultPlainColorTagsVanilla,
+    }),
     texture: "placeholder-fabric-texture.png",
     material: woolMaterialArgs,
   };
   fabricsVanilla.push(clone(simpleColorWool));
   simpleColorWool.tagWeights = [
     ...simpleColorWool.tagWeights,
-    // todo: figure out SE tags
-    { tag: StylesExpandedFabricTag.Winter, weight: 10 },
+    ...tagMapToWeightsList({
+      ...defaultWoolTagsSE,
+      ...defaultPlainColorTagsSE,
+    }),
   ];
   fabricsStylesExpanded.push(simpleColorWool);
 });
 
-// the main event - the plaidsssss
+// the main event - the plaids :3
 [BuffaloCheck, WinterTartan].forEach((plaid) => {
-  const vanillaColorTags: Set<VanillaColorTag> = new Set();
-
-  console.log("todo create png", plaid);
-
-  plaid.warp.forEach((stripe) => {
-    vanillaColorTags.add(stripe.color.tag);
-  });
-  plaid.weft.forEach((stripe) => {
-    vanillaColorTags.add(stripe.color.tag);
-  });
-
   const cottonName = `${plaid.name} Cotton Plaid`;
-  const cottonPlaid = {
+  const cottonPlaidVanilla = {
     id: nameToId(cottonName),
     name: cottonName,
     fabricType: VanillaFabricType.Cotton,
-    colors: Array.from(vanillaColorTags),
+    colors: plaid.colors,
     cost: 30, // set this on the plaid definition? maybe?
     unlockLevel: plaid.unlockLevel,
-    tagWeights: [], // todoooo
+    tagWeights: tagMapToWeightsList({
+      ...defaultCottonTagsVanilla,
+      ...defaultPlaidTagsVanilla,
+      ...plaid.vanillaTags,
+    }),
     texture: "placeholder-fabric-texture.png",
     material: cottonMaterialArgs,
   };
+  const cottonPlaidSE = {
+    ...cottonPlaidVanilla,
+    tagWeights: [
+      ...cottonPlaidVanilla.tagWeights,
+      ...tagMapToWeightsList({
+        ...defaultCottonTagsSE,
+        ...defaultPlaidTagsSE,
+        ...plaid.stylesExpandedTags,
+      }),
+    ],
+  };
 
   const woolName = `${plaid.name} Wool Plaid`;
-  const woolPlaid = {
+  const woolPlaidVanilla = {
     id: nameToId(woolName),
     name: woolName,
     fabricType: VanillaFabricType.Wool,
-    colors: Array.from(vanillaColorTags),
+    colors: plaid.colors,
     cost: 30, // set this on the plaid definition? maybe?
     unlockLevel: plaid.unlockLevel,
-    tagWeights: [], // todoooo
+    tagWeights: tagMapToWeightsList({
+      ...defaultWoolTagsVanilla,
+      ...defaultPlaidTagsVanilla,
+      ...plaid.vanillaTags,
+    }),
     texture: "placeholder-fabric-texture.png",
     material: woolMaterialArgs,
   };
+  const woolPlaidSE = {
+    ...woolPlaidVanilla,
+    tagWeights: [
+      ...woolPlaidVanilla.tagWeights,
+      ...tagMapToWeightsList({
+        ...defaultWoolTagsSE,
+        ...defaultPlaidTagsSE,
+        ...plaid.stylesExpandedTags,
+      }),
+    ],
+  };
 
-  fabricsVanilla.push(cottonPlaid);
-  fabricsVanilla.push(woolPlaid);
+  fabricsVanilla.push(cottonPlaidVanilla);
+  fabricsVanilla.push(woolPlaidVanilla);
+
+  fabricsStylesExpanded.push(cottonPlaidSE);
+  fabricsStylesExpanded.push(woolPlaidSE);
 });
 
 // -----------------------------------------

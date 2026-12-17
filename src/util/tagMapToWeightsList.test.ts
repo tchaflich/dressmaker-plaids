@@ -2,7 +2,7 @@ import { describe, test, expect } from "vitest";
 import { tagMapToWeightsList } from "./tagMapToWeightsList";
 import { StylesExpandedFabricTag, VanillaFabricTag } from "../fabricsReference";
 
-describe("tagMapToweightsList", () => {
+describe("tagMapToWeightsList", () => {
   test("empty map => empty list", () => {
     expect(tagMapToWeightsList({})).toEqual([]);
   });

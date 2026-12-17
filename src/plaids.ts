@@ -6,7 +6,11 @@ import {
   Shadow,
   Sunflower,
 } from "./colors";
-import { StylesExpandedFabricTag, VanillaFabricTag } from "./fabricsReference";
+import {
+  StylesExpandedFabricTag,
+  VanillaColorTag,
+  VanillaFabricTag,
+} from "./fabricsReference";
 
 type PlaidStripe = {
   size: number;
@@ -17,6 +21,7 @@ type Plaid = {
   name: string;
   warp: Array<PlaidStripe>; // longways (left-right on the roll)
   weft: Array<PlaidStripe>; // shortways (top-bottom on the roll)
+  colors: VanillaColorTag[]; // "main" colors - don't include tiny stripes
   vanillaTags?: Partial<Record<VanillaFabricTag, number>>;
   stylesExpandedTags?: Partial<Record<StylesExpandedFabricTag, number>>;
   unlockLevel?: number;
@@ -24,6 +29,7 @@ type Plaid = {
 
 export const BuffaloCheck: Plaid = {
   name: "Buffalo Check",
+  colors: [VanillaColorTag.Black, VanillaColorTag.Red],
   warp: [
     { size: 24, color: Pomegranate },
     { size: 24, color: Shadow },
@@ -32,20 +38,14 @@ export const BuffaloCheck: Plaid = {
     { size: 24, color: Pomegranate },
     { size: 24, color: Shadow },
   ],
-  vanillaTags: {
-    [VanillaFabricTag.Workwear]: 80,
-    [VanillaFabricTag.Simple]: 65,
-  },
-  stylesExpandedTags: {
-    [StylesExpandedFabricTag.Butch]: 50,
-    [StylesExpandedFabricTag.Western]: 10,
-    [StylesExpandedFabricTag.Geometric]: 80,
-  },
+  vanillaTags: {},
+  stylesExpandedTags: {},
   unlockLevel: 3,
 };
 
 export const WinterTartan: Plaid = {
   name: "Winter Tartan",
+  colors: [VanillaColorTag.Green, VanillaColorTag.Red],
   warp: [
     { size: 12, color: Evergreen },
     { size: 1, color: Cream },
@@ -63,9 +63,7 @@ export const WinterTartan: Plaid = {
     { size: 4, color: Evergreen },
     { size: 2, color: Cream },
   ],
-  vanillaTags: {
-    // todo
-  },
+  vanillaTags: {},
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Winter]: 80,
   },

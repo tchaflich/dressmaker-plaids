@@ -1,6 +1,6 @@
 import { StylesExpandedFabricTag, VanillaFabricTag } from "../fabricsReference";
 
-type TagMap = Partial<
+export type TagMap = Partial<
   Record<VanillaFabricTag | StylesExpandedFabricTag, number>
 >;
 type TagWeightsItem = {

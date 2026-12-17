@@ -1,10 +1,9 @@
-import { BuffaloCheck, WinterTartan } from "./plaids";
-import { Cream, Evergreen, Pomegranate, Shadow, Sunflower } from "./colors";
 import { clone, lowerCase } from "lodash";
-import { VanillaFabricType } from "./fabrics";
-import { StylesExtendedFabricTag } from "./fabricTags";
-import { getPackageVersion } from "./util/getPackageVersion";
 import { cpSync } from "node:fs";
+import { Cream, Evergreen, Pomegranate, Shadow, Sunflower } from "./colors";
+import { StylesExtendedFabricTag, VanillaFabricType } from "./fabricsReference";
+import { BuffaloCheck, WinterTartan } from "./plaids";
+import { getPackageVersion } from "./util/getPackageVersion";
 
 // generates mod files, zips them, and stores them in build folder
 

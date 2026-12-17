@@ -1,3 +1,14 @@
+export enum VanillaFabricType {
+  Burlap = "Burlap",
+  Cotton = "Cotton",
+  Lace = "Lace",
+  Linen = "Linen",
+  Sequin = "Sequin",
+  Silk = "Silk",
+  Velvet = "Velvet",
+  Wool = "Wool",
+}
+
 export enum VanillaFabricTag {
   Casual = "Casual",
   Cool = "Cool",
@@ -46,4 +57,18 @@ export enum StylesExtendedFabricTag {
   Summer = "stylesexpanded.Summer",
   Spring = "stylesexpanded.Spring",
   Autumn = "stylesexpanded.Autumn",
+}
+
+export enum VanillaColorTag {
+  White = "White",
+  Black = "Black",
+  Blue = "Blue",
+  Brown = "Brown",
+  Green = "Green",
+  Grey = "Grey",
+  Orange = "Orange",
+  Pink = "Pink",
+  Purple = "Purple",
+  Red = "Red",
+  Yellow = "Yellow",
 }

@@ -1,16 +1,4 @@
-export enum VanillaColorTag {
-  White = "White",
-  Black = "Black",
-  Blue = "Blue",
-  Brown = "Brown",
-  Green = "Green",
-  Grey = "Grey",
-  Orange = "Orange",
-  Pink = "Pink",
-  Purple = "Purple",
-  Red = "Red",
-  Yellow = "Yellow",
-}
+import { VanillaColorTag } from "./fabricsReference";
 
 export type Color = {
   code: string; // #bada55

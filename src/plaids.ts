@@ -6,7 +6,7 @@ import {
   Shadow,
   Sunflower,
 } from "./colors";
-import { StylesExtendedFabricTag, VanillaFabricTag } from "./fabricTags";
+import { StylesExtendedFabricTag, VanillaFabricTag } from "./fabricsReference";
 
 type PlaidStripe = {
   size: number;

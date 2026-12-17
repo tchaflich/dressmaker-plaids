@@ -1,8 +1,3 @@
-import { readFileSync } from "node:fs";
-
-// todo
-
-export const getPackageVersion = (): string => {
-  // todo
-  return "fake-version";
+export const getPackageVersion = () => {
+  return process.env.npm_package_version;
 };

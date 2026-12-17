@@ -1,9 +1,14 @@
-import { clone, lowerCase } from "lodash";
-import { cpSync } from "node:fs";
+import { clone } from "lodash";
+import { cpSync, writeFileSync } from "node:fs";
 import { Cream, Evergreen, Pomegranate, Shadow, Sunflower } from "./colors";
-import { StylesExtendedFabricTag, VanillaFabricType } from "./fabricsReference";
+import {
+  StylesExtendedFabricTag,
+  VanillaColorTag,
+  VanillaFabricType,
+} from "./fabricsReference";
 import { BuffaloCheck, WinterTartan } from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
+import { nameToId } from "./util/nameToId";
 
 // generates mod files, zips them, and stores them in build folder
 
@@ -28,8 +33,25 @@ import { getPackageVersion } from "./util/getPackageVersion";
 // static assets - pack banner + anything else that pops up
 cpSync("./assets", "./build", { recursive: true });
 
-const fabricsVanilla = [];
-const fabricsStylesExtended = [];
+const fabricsVanilla: Array<object> = [];
+const fabricsStylesExtended: Array<object> = [];
+
+const cottonMaterialArgs = {
+  shader: "$defaultFabricShader",
+  floats: {
+    _NormalStrength: 0.5,
+    _ReflectionStrength: 0.05,
+    _Smoothness: 0.05,
+  },
+};
+const woolMaterialArgs = {
+  shader: "$defaultFabricShader",
+  floats: {
+    _NormalStrength: 0.5,
+    _ReflectionStrength: 0.05,
+    _Smoothness: 0.05,
+  },
+};
 
 // set up basic color coordinating fabrics
 [Pomegranate, Sunflower, Shadow, Evergreen, Cream].forEach((color) => {
@@ -37,9 +59,10 @@ const fabricsStylesExtended = [];
   console.log(color);
 
   // cotton version
+  const cottonName = `${color.name} ${color.tag} Cotton`;
   const simpleColorCotton = {
-    id: lowerCase(`${color.name}-cotton`),
-    name: `${color.name} + ${color.tag} + Cotton`, // Sunflower Yellow Cotton
+    id: nameToId(cottonName),
+    name: cottonName,
     fabricType: VanillaFabricType.Cotton,
     colors: [color.tag],
     cost: 20,
@@ -70,16 +93,8 @@ const fabricsStylesExtended = [];
         weight: 80.0,
       },
     ],
-    texture: "todo png?",
-    material: {
-      shader: "$defaultFabricShader",
-      floats: {
-        _NormalStrength: 0.5,
-        _ReflectionStrength: 0.05,
-        _Smoothness: 0.05,
-        // todo tint
-      },
-    },
+    texture: "placeholder-fabric-texture.png", // TODO
+    material: cottonMaterialArgs,
   };
   fabricsVanilla.push(clone(simpleColorCotton));
   simpleColorCotton.tagWeights = [
@@ -90,9 +105,10 @@ const fabricsStylesExtended = [];
   fabricsStylesExtended.push(simpleColorCotton);
 
   // wool version
+  const woolName = `${color.name} ${color.tag} Wool`;
   const simpleColorWool = {
-    id: lowerCase(`${color.name}-wool`),
-    name: `${color.name} + ${color.tag} + Wool`, // Sunflower Yellow Wool
+    id: nameToId(woolName),
+    name: woolName,
     fabricType: VanillaFabricType.Wool,
     colors: [color.tag],
     cost: 20,
@@ -123,16 +139,8 @@ const fabricsStylesExtended = [];
         weight: 80.0,
       },
     ],
-    texture: "todo png?",
-    material: {
-      shader: "$defaultFabricShader",
-      floats: {
-        _NormalStrength: 0.5,
-        _ReflectionStrength: 0.05,
-        _Smoothness: 0.05,
-        // todo tint
-      },
-    },
+    texture: "placeholder-fabric-texture.png",
+    material: woolMaterialArgs,
   };
   fabricsVanilla.push(clone(simpleColorWool));
   simpleColorWool.tagWeights = [
@@ -145,19 +153,85 @@ const fabricsStylesExtended = [];
 
 // the main event - the plaidsssss
 [BuffaloCheck, WinterTartan].forEach((plaid) => {
+  const vanillaColorTags: Set<VanillaColorTag> = new Set();
+
+  // generate texture image png
   // todo
-  console.log(plaid);
+
+  plaid.warp.forEach((stripe) => {
+    vanillaColorTags.add(stripe.color.tag);
+  });
+  plaid.weft.forEach((stripe) => {
+    vanillaColorTags.add(stripe.color.tag);
+  });
+
+  const cottonName = `${plaid.name} Cotton Plaid`;
+  const cottonPlaid = {
+    id: nameToId(cottonName),
+    name: cottonName,
+    fabricType: VanillaFabricType.Cotton,
+    colors: Array.from(vanillaColorTags),
+    cost: 30, // set this on the plaid definition? maybe?
+    unlockLevel: plaid.unlockLevel,
+    tagWeights: [], // todoooo
+    texture: "placeholder-fabric-texture.png",
+    material: cottonMaterialArgs,
+  };
+
+  const woolName = `${plaid.name} Wool Plaid`;
+  const woolPlaid = {
+    id: nameToId(woolName),
+    name: woolName,
+    fabricType: VanillaFabricType.Wool,
+    colors: Array.from(vanillaColorTags),
+    cost: 30, // set this on the plaid definition? maybe?
+    unlockLevel: plaid.unlockLevel,
+    tagWeights: [], // todoooo
+    texture: "placeholder-fabric-texture.png",
+    material: woolMaterialArgs,
+  };
+
+  fabricsVanilla.push(cottonPlaid);
+  fabricsVanilla.push(woolPlaid);
 });
 
+// -----------------------------------------
 // generate mod.json file for both versions
+// -----------------------------------------
 
-const modFileWithoutFabrics = {
-  id: "alsciaucat-plaids",
-  name: "Plaids & Coordinates - Cotton & Wool",
-  author: "alsciaucat",
-  version: getPackageVersion(),
-  description: "A set of plaid & checked fabrics, plus their base colors",
-  banner: "pack-banner.png",
-};
+// without SE tags (vanilla mode)
+writeFileSync(
+  "./build/mod-vanilla.json",
+  JSON.stringify(
+    {
+      id: "alsciaucat-plaids",
+      name: "Plaids & Coordinates - Cotton & Wool",
+      author: "alsciaucat",
+      version: getPackageVersion(),
+      description: "A set of plaid & checked fabrics, plus their base colors",
+      banner: "pack-banner.png",
+      fabrics: fabricsVanilla,
+    },
+    null,
+    2,
+  ),
+);
 
-console.log(modFileWithoutFabrics);
+// with SE tags
+writeFileSync(
+  "./build/mod-styles-extended.json",
+  JSON.stringify(
+    {
+      id: "alsciaucat-plaids-styles-extended",
+      name: "Plaids & Coordinates - Cotton & Wool (Styles Extended Edition)",
+      author: "alsciaucat",
+      version: getPackageVersion(),
+      description:
+        "A set of plaid & checked fabrics, plus their base colors. Includes Styles Extended tags.",
+      banner: "pack-banner.png",
+      fabrics: fabricsStylesExtended,
+    },
+    null,
+    2,
+  ),
+);

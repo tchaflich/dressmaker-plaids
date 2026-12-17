@@ -10,7 +10,7 @@
     "build": "rimraf build && mkdir build && tsx src/generate.ts",
     "lint": "npx eslint src/*",
     "lint:fix": "npx eslint --fix src/*",
-    "test": "echo 'Script not set up yet!'"
+    "test": "vitest"
   },
   "dependencies": {
     "@eslint/js": "^10.0.1",
@@ -26,6 +26,7 @@
     "rimraf": "^6.1.5",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
   }
 }

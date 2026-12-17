@@ -39,7 +39,9 @@ export const BuffaloCheck: Plaid = {
     { size: 24, color: Shadow },
   ],
   vanillaTags: {},
-  stylesExpandedTags: {},
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Butch]: 80,
+  },
   unlockLevel: 3,
 };
 
@@ -63,7 +65,10 @@ export const WinterTartan: Plaid = {
     { size: 4, color: Evergreen },
     { size: 2, color: Cream },
   ],
-  vanillaTags: {},
+  vanillaTags: {
+    [VanillaFabricTag.Eclectic]: 10,
+    [VanillaFabricTag.Elaborate]: 25,
+  },
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Winter]: 80,
   },

@@ -61,13 +61,11 @@ const defaultCottonTagsVanilla: TagMap = {
   [VanillaFabricTag.Cool]: 50,
   [VanillaFabricTag.Casual]: 50,
   [VanillaFabricTag.Daywear]: 50,
-  [VanillaFabricTag.Workwear]: 25,
+  [VanillaFabricTag.Workwear]: 50,
 };
 const defaultCottonTagsSE: TagMap = {};
 const defaultWoolTagsVanilla: TagMap = {
   [VanillaFabricTag.Warm]: 50,
-  [VanillaFabricTag.Daywear]: 50,
-  [VanillaFabricTag.Workwear]: 25,
 };
 const defaultWoolTagsSE: TagMap = {};
 const defaultPlainColorTagsVanilla: TagMap = {

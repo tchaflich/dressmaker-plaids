@@ -142,7 +142,7 @@ const defaultPlaidTagsSE: TagMap = {
 
 // the main event - the plaids :3
 [BuffaloCheck, WinterTartan].forEach((plaid) => {
-  const cottonName = `${plaid.name} Cotton Plaid`;
+  const cottonName = `${plaid.name} Cotton`;
   const cottonPlaidVanilla = {
     id: nameToId(cottonName),
     name: cottonName,
@@ -170,7 +170,7 @@ const defaultPlaidTagsSE: TagMap = {
     ],
   };
 
-  const woolName = `${plaid.name} Wool Plaid`;
+  const woolName = `${plaid.name} Wool`;
   const woolPlaidVanilla = {
     id: nameToId(woolName),
     name: woolName,

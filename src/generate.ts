@@ -2,7 +2,7 @@ import { clone } from "lodash";
 import { cpSync, writeFileSync } from "node:fs";
 import { Cream, Evergreen, Pomegranate, Shadow, Sunflower } from "./colors";
 import {
-  StylesExtendedFabricTag,
+  StylesExpandedFabricTag,
   VanillaColorTag,
   VanillaFabricType,
 } from "./fabricsReference";
@@ -34,7 +34,7 @@ import { nameToId } from "./util/nameToId";
 cpSync("./assets", "./build", { recursive: true });
 
 const fabricsVanilla: Array<object> = [];
-const fabricsStylesExtended: Array<object> = [];
+const fabricsStylesExpanded: Array<object> = [];
 
 const cottonMaterialArgs = {
   shader: "$defaultFabricShader",
@@ -56,7 +56,7 @@ const woolMaterialArgs = {
 // set up basic color coordinating fabrics
 [Pomegranate, Sunflower, Shadow, Evergreen, Cream].forEach((color) => {
   // do I need to create a png for these or can I just say "hey this is just a color"
-  console.log(color);
+  console.log("todo, create png", color);
 
   // cotton version
   const cottonName = `${color.name} ${color.tag} Cotton`;
@@ -100,9 +100,9 @@ const woolMaterialArgs = {
   simpleColorCotton.tagWeights = [
     ...simpleColorCotton.tagWeights,
     // todo: figure out SE tags
-    { tag: StylesExtendedFabricTag.Spring, weight: 10 },
+    { tag: StylesExpandedFabricTag.Spring, weight: 10 },
   ];
-  fabricsStylesExtended.push(simpleColorCotton);
+  fabricsStylesExpanded.push(simpleColorCotton);
 
   // wool version
   const woolName = `${color.name} ${color.tag} Wool`;
@@ -146,17 +146,16 @@ const woolMaterialArgs = {
   simpleColorWool.tagWeights = [
     ...simpleColorWool.tagWeights,
     // todo: figure out SE tags
-    { tag: StylesExtendedFabricTag.Winter, weight: 10 },
+    { tag: StylesExpandedFabricTag.Winter, weight: 10 },
   ];
-  fabricsStylesExtended.push(simpleColorWool);
+  fabricsStylesExpanded.push(simpleColorWool);
 });
 
 // the main event - the plaidsssss
 [BuffaloCheck, WinterTartan].forEach((plaid) => {
   const vanillaColorTags: Set<VanillaColorTag> = new Set();
 
-  // generate texture image png
-  // todo
+  console.log("todo create png", plaid);
 
   plaid.warp.forEach((stripe) => {
     vanillaColorTags.add(stripe.color.tag);
@@ -219,17 +218,17 @@ writeFileSync(
 
 // with SE tags
 writeFileSync(
-  "./build/mod-styles-extended.json",
+  "./build/mod-styles-expanded.json",
   JSON.stringify(
     {
-      id: "alsciaucat-plaids-styles-extended",
-      name: "Plaids & Coordinates - Cotton & Wool (Styles Extended Edition)",
+      id: "alsciaucat-plaids-styles-expanded",
+      name: "Plaids & Coordinates - Cotton & Wool (Styles Expanded Edition)",
       author: "alsciaucat",
       version: getPackageVersion(),
       description:
-        "A set of plaid & checked fabrics, plus their base colors. Includes Styles Extended tags.",
+        "A set of plaid & checked fabrics, plus their base colors. Includes Styles Expanded tags.",
       banner: "pack-banner.png",
-      fabrics: fabricsStylesExtended,
+      fabrics: fabricsStylesExpanded,
     },
     null,
     2,

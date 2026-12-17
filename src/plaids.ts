@@ -6,7 +6,7 @@ import {
   Shadow,
   Sunflower,
 } from "./colors";
-import { StylesExtendedFabricTag, VanillaFabricTag } from "./fabricsReference";
+import { StylesExpandedFabricTag, VanillaFabricTag } from "./fabricsReference";
 
 type PlaidStripe = {
   size: number;
@@ -18,7 +18,7 @@ type Plaid = {
   warp: Array<PlaidStripe>; // longways (left-right on the roll)
   weft: Array<PlaidStripe>; // shortways (top-bottom on the roll)
   vanillaTags?: Partial<Record<VanillaFabricTag, number>>;
-  stylesExtendedTags?: Partial<Record<StylesExtendedFabricTag, number>>;
+  stylesExpandedTags?: Partial<Record<StylesExpandedFabricTag, number>>;
   unlockLevel?: number;
 };
 
@@ -36,10 +36,10 @@ export const BuffaloCheck: Plaid = {
     [VanillaFabricTag.Workwear]: 80,
     [VanillaFabricTag.Simple]: 65,
   },
-  stylesExtendedTags: {
-    [StylesExtendedFabricTag.Butch]: 50,
-    [StylesExtendedFabricTag.Western]: 10,
-    [StylesExtendedFabricTag.Geometric]: 80,
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Butch]: 50,
+    [StylesExpandedFabricTag.Western]: 10,
+    [StylesExpandedFabricTag.Geometric]: 80,
   },
   unlockLevel: 3,
 };
@@ -66,8 +66,8 @@ export const WinterTartan: Plaid = {
   vanillaTags: {
     // todo
   },
-  stylesExtendedTags: {
-    [StylesExtendedFabricTag.Winter]: 80,
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Winter]: 80,
   },
   unlockLevel: 4,
 };

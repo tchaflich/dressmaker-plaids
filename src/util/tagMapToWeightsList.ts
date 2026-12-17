@@ -1,20 +1,39 @@
-import { StylesExtendedFabricTag, VanillaFabricTag } from "../fabricsReference";
+import { StylesExpandedFabricTag, VanillaFabricTag } from "../fabricsReference";
 
 type TagMap = Partial<
-  Record<VanillaFabricTag | StylesExtendedFabricTag, number>
+  Record<VanillaFabricTag | StylesExpandedFabricTag, number>
 >;
-type TagWeightsList = Array<{
-  tag: VanillaFabricTag | StylesExtendedFabricTag;
+type TagWeightsItem = {
+  tag: VanillaFabricTag | StylesExpandedFabricTag;
   weight: number;
-}>;
+};
 
-export const tagMapToWeightsList = (tagMap: TagMap): TagWeightsList => {
-  const tagWeightsList: TagWeightsList = [];
-  for (let key in tagMap) {
-    const tag = key as VanillaFabricTag | StylesExtendedFabricTag;
+const SELeader = "stylesexpanded.";
+const compareSection = (a: TagWeightsItem, b: TagWeightsItem): number => {
+  if (a.tag.startsWith(SELeader) && !b.tag.startsWith(SELeader)) {
+    return 1;
+  }
+  if (b.tag.startsWith(SELeader) && !a.tag.startsWith(SELeader)) {
+    return -1;
+  }
+  return 0;
+};
+
+export const tagMapToWeightsList = (tagMap: TagMap): TagWeightsItem[] => {
+  const tagWeightsList: TagWeightsItem[] = [];
+  for (const key in tagMap) {
+    const tag = key as VanillaFabricTag | StylesExpandedFabricTag;
     if (tagMap[tag]) {
       tagWeightsList.push({ tag: tag, weight: tagMap[tag] });
     }
   }
-  return tagWeightsList;
+
+  // return ordered first by section (vanilla/SE), then alphabetically
+  return tagWeightsList.sort((a, b) => {
+    const sectionVerdict = compareSection(a, b);
+    if (sectionVerdict) {
+      return sectionVerdict;
+    }
+    return a.tag.localeCompare(b.tag);
+  });
 };

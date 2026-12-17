@@ -35,7 +35,7 @@ export enum VanillaFabricTag {
   Workwear = "Workwear",
 }
 
-export enum StylesExtendedFabricTag {
+export enum StylesExpandedFabricTag {
   Medieval = "stylesexpanded.Medieval",
   Fantasy = "stylesexpanded.Fantasy",
   Futuristic = "stylesexpanded.Futuristic",
@@ -72,3 +72,5 @@ export enum VanillaColorTag {
   Red = "Red",
   Yellow = "Yellow",
 }
+
+// export const defaultCottonTagsVanilla: Partial<Record<>> = {};

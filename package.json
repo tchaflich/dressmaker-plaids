@@ -1,0 +1,27 @@
+{
+  "name": "Dressmaker Plaid Generator",
+  "version": "0.1.0",
+  "author": {
+    "email": "tchaflich@gmail.com",
+    "name": "Tom Haflich"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "echo 'Script not set up yet!'",
+    "lint": "npx eslint src/*",
+    "lint:fix": "npx eslint --fix src/*",
+    "test": "echo 'Script not set up yet!'"
+  },
+  "dependencies": {
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.3",
+    "prettier-eslint": "^17.1.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

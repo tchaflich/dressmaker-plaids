@@ -3,6 +3,8 @@ import { Cream, Evergreen, Pomegranate, Shadow, Sunflower } from "./colors";
 import { clone, lowerCase } from "lodash";
 import { VanillaFabricType } from "./fabrics";
 import { StylesExtendedFabricTag } from "./fabricTags";
+import { getPackageVersion } from "./util/getPackageVersion";
+import { cpSync } from "node:fs";
 
 // generates mod files, zips them, and stores them in build folder
 
@@ -22,9 +24,15 @@ import { StylesExtendedFabricTag } from "./fabricTags";
 // how tall is the fabric in pixels? how do I do repeats better?
 // do the tags have the same code for internationalized versions?
 
+// -------------------------------
+
+// static assets - pack banner + anything else that pops up
+cpSync("./assets", "./build", { recursive: true });
+
 const fabricsVanilla = [];
 const fabricsStylesExtended = [];
 
+// set up basic color coordinating fabrics
 [Pomegranate, Sunflower, Shadow, Evergreen, Cream].forEach((color) => {
   // do I need to create a png for these or can I just say "hey this is just a color"
   console.log(color);
@@ -136,9 +144,21 @@ const fabricsStylesExtended = [];
   fabricsStylesExtended.push(simpleColorWool);
 });
 
+// the main event - the plaidsssss
 [BuffaloCheck, WinterTartan].forEach((plaid) => {
   // todo
   console.log(plaid);
 });
 
-// gerneate mod.json file for both versions
+// generate mod.json file for both versions
+
+const modFileWithoutFabrics = {
+  id: "alsciaucat-plaids",
+  name: "Plaids & Coordinates - Cotton & Wool",
+  author: "alsciaucat",
+  version: getPackageVersion(),
+  description: "A set of plaid & checked fabrics, plus their base colors",
+  banner: "pack-banner.png",
+};
+
+console.log(modFileWithoutFabrics);

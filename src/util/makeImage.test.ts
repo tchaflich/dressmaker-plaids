@@ -1,7 +1,7 @@
-import { describe, test, expect, beforeAll } from "vitest";
-import { generateBuffer, saveBufferToPng } from "./makeImage";
+import { mkdirSync, rmSync } from "node:fs";
+import { beforeAll, describe, expect, test } from "vitest";
 import { PlaidStripe } from "../plaids";
-import { mkdirSync, rmdirSync, rmSync } from "node:fs";
+import { generateBuffer, saveBufferToPng } from "./makeImage";
 
 describe("generateBuffer", () => {
   test("returns empty buffer if warp and weft both empty", () => {

@@ -85,13 +85,13 @@ const defaultPlaidTagsSE: TagMap = {
 
 // set up basic color coordinating fabrics
 
-[Pomegranate, Sunflower, Shadow, Evergreen, Cream].forEach(async (color) => {
+[Pomegranate, Sunflower, Shadow, Evergreen, Cream].forEach((color) => {
   const { width, height, buffer } = generateBuffer(
     [{ color, size: 1 }],
     [{ color, size: 1 }],
   );
   const filename = `${nameToId(color.name)}.png`;
-  await saveBufferToPng({
+  saveBufferToPng({
     buffer,
     width,
     height,
@@ -154,10 +154,10 @@ const defaultPlaidTagsSE: TagMap = {
 
 // the main event - the plaids :3
 
-[BuffaloCheck, WinterTartan].forEach(async (plaid) => {
+[BuffaloCheck, WinterTartan].forEach((plaid) => {
   const { width, height, buffer } = generateBuffer(plaid.warp, plaid.weft);
   const filename = `${nameToId(plaid.name)}.png`;
-  await saveBufferToPng({
+  saveBufferToPng({
     buffer,
     width,
     height,

@@ -12,7 +12,7 @@ import {
   VanillaFabricTag,
 } from "./fabricsReference";
 
-type PlaidStripe = {
+export type PlaidStripe = {
   size: number;
   color: Color;
 };

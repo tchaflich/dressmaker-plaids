@@ -37,6 +37,8 @@ cpSync("./assets", "./build", { recursive: true });
 const fabricsVanilla: Array<object> = [];
 const fabricsStylesExpanded: Array<object> = [];
 
+// shader stuff
+
 const cottonMaterialArgs = {
   shader: "$defaultFabricShader",
   floats: {
@@ -81,6 +83,7 @@ const defaultPlaidTagsSE: TagMap = {
 };
 
 // set up basic color coordinating fabrics
+
 [Pomegranate, Sunflower, Shadow, Evergreen, Cream].forEach((color) => {
   // do I need to create a png for these or can I just say "hey this is just a color"
   console.log("todo, create png", color);
@@ -139,6 +142,7 @@ const defaultPlaidTagsSE: TagMap = {
 });
 
 // the main event - the plaids :3
+
 [BuffaloCheck, WinterTartan].forEach((plaid) => {
   const cottonName = `${plaid.name} Cotton`;
   const cottonPlaidVanilla = {
@@ -203,9 +207,7 @@ const defaultPlaidTagsSE: TagMap = {
   fabricsStylesExpanded.push(woolPlaidSE);
 });
 
-// -----------------------------------------
 // generate mod.json file for both versions
-// -----------------------------------------
 
 // without SE tags (vanilla mode)
 writeFileSync(

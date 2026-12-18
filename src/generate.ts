@@ -10,6 +10,7 @@ import { BuffaloCheck, WinterTartan } from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
 import { nameToId } from "./util/nameToId";
 import { TagMap, tagMapToWeightsList } from "./util/tagMapToWeightsList";
+import { generateBuffer, saveBufferToPng } from "./util/makeImage";
 
 // generates mod files, zips them, and stores them in build folder
 
@@ -84,9 +85,19 @@ const defaultPlaidTagsSE: TagMap = {
 
 // set up basic color coordinating fabrics
 
-[Pomegranate, Sunflower, Shadow, Evergreen, Cream].forEach((color) => {
-  // do I need to create a png for these or can I just say "hey this is just a color"
-  console.log("todo, create png", color);
+[Pomegranate, Sunflower, Shadow, Evergreen, Cream].forEach(async (color) => {
+  const { width, height, buffer } = generateBuffer(
+    [{ color, size: 1 }],
+    [{ color, size: 1 }],
+  );
+  const filename = `${nameToId(color.name)}.png`;
+  await saveBufferToPng({
+    buffer,
+    width,
+    height,
+    scale: 2,
+    filename: `build/${filename}`,
+  });
 
   // cotton version
   const cottonName = `${color.name} ${color.tag} Cotton`;
@@ -101,7 +112,7 @@ const defaultPlaidTagsSE: TagMap = {
       ...defaultCottonTagsVanilla,
       ...defaultPlainColorTagsVanilla,
     }),
-    texture: "placeholder-fabric-texture.png", // TODO
+    texture: filename,
     material: cottonMaterialArgs,
   };
   fabricsVanilla.push(clone(simpleColorCotton));
@@ -127,7 +138,7 @@ const defaultPlaidTagsSE: TagMap = {
       ...defaultWoolTagsVanilla,
       ...defaultPlainColorTagsVanilla,
     }),
-    texture: "placeholder-fabric-texture.png",
+    texture: filename,
     material: woolMaterialArgs,
   };
   fabricsVanilla.push(clone(simpleColorWool));
@@ -143,7 +154,17 @@ const defaultPlaidTagsSE: TagMap = {
 
 // the main event - the plaids :3
 
-[BuffaloCheck, WinterTartan].forEach((plaid) => {
+[BuffaloCheck, WinterTartan].forEach(async (plaid) => {
+  const { width, height, buffer } = generateBuffer(plaid.warp, plaid.weft);
+  const filename = `${nameToId(plaid.name)}.png`;
+  await saveBufferToPng({
+    buffer,
+    width,
+    height,
+    scale: 2,
+    filename: `build/${filename}`,
+  });
+
   const cottonName = `${plaid.name} Cotton`;
   const cottonPlaidVanilla = {
     id: nameToId(cottonName),
@@ -157,7 +178,7 @@ const defaultPlaidTagsSE: TagMap = {
       ...defaultPlaidTagsVanilla,
       ...plaid.vanillaTags,
     }),
-    texture: "placeholder-fabric-texture.png",
+    texture: filename,
     material: cottonMaterialArgs,
   };
   const cottonPlaidSE = {
@@ -185,7 +206,7 @@ const defaultPlaidTagsSE: TagMap = {
       ...defaultPlaidTagsVanilla,
       ...plaid.vanillaTags,
     }),
-    texture: "placeholder-fabric-texture.png",
+    texture: filename,
     material: woolMaterialArgs,
   };
   const woolPlaidSE = {

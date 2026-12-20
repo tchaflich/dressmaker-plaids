@@ -1,8 +1,16 @@
 import AdmZip from "adm-zip";
 import { clone } from "lodash";
-import { cpSync, mkdirSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
-import { Cream, Evergreen, Pomegranate, Shadow, Sunflower } from "./colors";
+import { mkdirSync } from "node:fs";
+import { writeFile } from "node:fs/promises";
+import { rimrafSync } from "rimraf";
+import {
+  AbyssalBlue,
+  Cream,
+  Pomegranate,
+  Shadow,
+  Sunflower,
+  YoungPine,
+} from "./colors";
 import {
   COTTON_BASE_FABRIC,
   COTTON_MATERIAL_ARGS,
@@ -18,12 +26,11 @@ import {
   WOOL_BASE_FABRIC,
   WOOL_MATERIAL_ARGS,
 } from "./fabricsReference";
-import { BuffaloCheck, WinterTartan } from "./plaids";
+import { BlackWatchTartan, BuffaloCheck, SunflowerCreamCheck } from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
 import { nameToId } from "./util/nameToId";
 import { tagMapToWeightsList } from "./util/tagMapToWeightsList";
-import { rimraf, rimrafSync } from "rimraf";
 
 // -------------------------------
 // big questions:
@@ -47,8 +54,9 @@ const coordinatingFabricColors = [
   Pomegranate,
   Sunflower,
   Shadow,
-  Evergreen,
+  YoungPine,
   Cream,
+  AbyssalBlue,
 ];
 
 coordinatingFabricColors.forEach((color) => {
@@ -124,7 +132,9 @@ coordinatingFabricColors.forEach((color) => {
 
 // the main event - the plaids :3
 
-const plaidFabrics = [BuffaloCheck, WinterTartan];
+const TARGET_FABRIC_HEIGHT = 1024;
+
+const plaidFabrics = [BuffaloCheck, BlackWatchTartan, SunflowerCreamCheck];
 
 plaidFabrics.forEach((plaid) => {
   const { width, height, buffer } = generateBuffer(plaid.warp, plaid.weft);
@@ -139,6 +149,8 @@ plaidFabrics.forEach((plaid) => {
     }),
   );
 
+  const fabricScale = Math.round(TARGET_FABRIC_HEIGHT / height);
+
   const cottonName = `${plaid.name} Cotton`;
   const cottonPlaidVanilla = {
     id: nameToId(cottonName),
@@ -146,7 +158,7 @@ plaidFabrics.forEach((plaid) => {
     fabricType: VanillaFabricType.Cotton,
     colors: plaid.colors,
     cost: 12, // set this on the plaid definition? maybe?
-    unlockLevel: plaid.unlockLevel,
+    unlockLevel: plaid.unlockLevel || 1,
     tagWeights: tagMapToWeightsList({
       ...DEFAULT_COTTON_TAGS_VANILLA,
       ...DEFAULT_PLAID_TAGS_VANILLA,
@@ -154,7 +166,10 @@ plaidFabrics.forEach((plaid) => {
     }),
     texture: filename,
     baseFabric: COTTON_BASE_FABRIC,
-    material: COTTON_MATERIAL_ARGS,
+    material: {
+      ...COTTON_MATERIAL_ARGS,
+      mainTextureScale: [fabricScale, fabricScale],
+    },
   };
   const cottonPlaidSE = {
     ...cottonPlaidVanilla,
@@ -183,7 +198,10 @@ plaidFabrics.forEach((plaid) => {
     }),
     texture: filename,
     baseFabric: WOOL_BASE_FABRIC,
-    material: WOOL_MATERIAL_ARGS,
+    material: {
+      ...WOOL_MATERIAL_ARGS,
+      mainTextureScale: [fabricScale, fabricScale],
+    },
   };
   const woolPlaidSE = {
     ...woolPlaidVanilla,
@@ -203,8 +221,6 @@ plaidFabrics.forEach((plaid) => {
   fabricsStylesExpanded.push(cottonPlaidSE);
   fabricsStylesExpanded.push(woolPlaidSE);
 });
-
-// generate mod.json file for both versions
 
 const modVanillaJson = JSON.stringify(
   {

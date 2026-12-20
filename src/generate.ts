@@ -12,24 +12,12 @@ import { nameToId } from "./util/nameToId";
 import { TagMap, tagMapToWeightsList } from "./util/tagMapToWeightsList";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
 
-// generates mod files, zips them, and stores them in build folder
-
-// import plaid definitions and create images (imagemagick? pngjs?)
-// save these in the build folder in an img/ subfolder
-// also generate solids for colors used
-// todo: texture maps?
-
-// create mod.json following modloader standards
-// do this once for vanilla and once for styles-expanded, if using it
-// don't have to do the images twice if can control which files are zipped not the whole folder
-
-// create an archive for normal mod and one for SE
-// use current version number from package.json ?
-
+// -------------------------------
 // big questions:
 // how tall is the fabric in pixels? how do I do repeats better?
 // do the tags have the same code for internationalized versions?
-
+// how do I make a texture map?
+// should I bother implementing zipping into SE+!SE versions automatically?
 // -------------------------------
 
 // static assets - pack banner + anything else that pops up
@@ -40,6 +28,9 @@ const fabricsStylesExpanded: Array<object> = [];
 
 // shader stuff
 
+const cottonBaseFabric = "CottonWhite";
+const woolBaseFabric = "WoolPlaid Black";
+
 const cottonMaterialArgs = {
   shader: "$defaultFabricShader",
   floats: {
@@ -47,6 +38,7 @@ const cottonMaterialArgs = {
     _ReflectionStrength: 0.05,
     _Smoothness: 0.05,
   },
+  mainTextureScale: [12.0, 12.0],
 };
 const woolMaterialArgs = {
   shader: "$defaultFabricShader",
@@ -55,6 +47,7 @@ const woolMaterialArgs = {
     _ReflectionStrength: 0.05,
     _Smoothness: 0.05,
   },
+  mainTextureScale: [12.0, 12.0],
 };
 
 // setting up the default tags for fabrics
@@ -85,7 +78,15 @@ const defaultPlaidTagsSE: TagMap = {
 
 // set up basic color coordinating fabrics
 
-[Pomegranate, Sunflower, Shadow, Evergreen, Cream].forEach((color) => {
+const coordinatingFabricColors = [
+  Pomegranate,
+  Sunflower,
+  Shadow,
+  Evergreen,
+  Cream,
+];
+
+coordinatingFabricColors.forEach((color) => {
   const { width, height, buffer } = generateBuffer(
     [{ color, size: 1 }],
     [{ color, size: 1 }],
@@ -106,13 +107,14 @@ const defaultPlaidTagsSE: TagMap = {
     name: cottonName,
     fabricType: VanillaFabricType.Cotton,
     colors: [color.tag],
-    cost: 20,
+    cost: 10,
     unlockLevel: 1,
     tagWeights: tagMapToWeightsList({
       ...defaultCottonTagsVanilla,
       ...defaultPlainColorTagsVanilla,
     }),
     texture: filename,
+    baseFabric: cottonBaseFabric,
     material: cottonMaterialArgs,
   };
   fabricsVanilla.push(clone(simpleColorCotton));
@@ -139,6 +141,7 @@ const defaultPlaidTagsSE: TagMap = {
       ...defaultPlainColorTagsVanilla,
     }),
     texture: filename,
+    baseFabric: woolBaseFabric,
     material: woolMaterialArgs,
   };
   fabricsVanilla.push(clone(simpleColorWool));
@@ -154,7 +157,9 @@ const defaultPlaidTagsSE: TagMap = {
 
 // the main event - the plaids :3
 
-[BuffaloCheck, WinterTartan].forEach((plaid) => {
+const plaidFabrics = [BuffaloCheck, WinterTartan];
+
+plaidFabrics.forEach((plaid) => {
   const { width, height, buffer } = generateBuffer(plaid.warp, plaid.weft);
   const filename = `${nameToId(plaid.name)}.png`;
   saveBufferToPng({
@@ -171,7 +176,7 @@ const defaultPlaidTagsSE: TagMap = {
     name: cottonName,
     fabricType: VanillaFabricType.Cotton,
     colors: plaid.colors,
-    cost: 30, // set this on the plaid definition? maybe?
+    cost: 12, // set this on the plaid definition? maybe?
     unlockLevel: plaid.unlockLevel,
     tagWeights: tagMapToWeightsList({
       ...defaultCottonTagsVanilla,
@@ -179,6 +184,7 @@ const defaultPlaidTagsSE: TagMap = {
       ...plaid.vanillaTags,
     }),
     texture: filename,
+    baseFabric: cottonBaseFabric,
     material: cottonMaterialArgs,
   };
   const cottonPlaidSE = {
@@ -199,7 +205,7 @@ const defaultPlaidTagsSE: TagMap = {
     name: woolName,
     fabricType: VanillaFabricType.Wool,
     colors: plaid.colors,
-    cost: 30, // set this on the plaid definition? maybe?
+    cost: 24, // set this on the plaid definition? maybe?
     unlockLevel: plaid.unlockLevel,
     tagWeights: tagMapToWeightsList({
       ...defaultWoolTagsVanilla,
@@ -207,6 +213,7 @@ const defaultPlaidTagsSE: TagMap = {
       ...plaid.vanillaTags,
     }),
     texture: filename,
+    baseFabric: woolBaseFabric,
     material: woolMaterialArgs,
   };
   const woolPlaidSE = {

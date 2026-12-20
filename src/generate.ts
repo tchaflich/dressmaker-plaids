@@ -5,10 +5,12 @@ import { writeFile } from "node:fs/promises";
 import { rimrafSync } from "rimraf";
 import {
   AbyssalBlue,
+  Cobalt,
   Cream,
   Pomegranate,
   Shadow,
   Sunflower,
+  Terrestrial,
   YoungPine,
 } from "./colors";
 import {
@@ -26,7 +28,12 @@ import {
   WOOL_BASE_FABRIC,
   WOOL_MATERIAL_ARGS,
 } from "./fabricsReference";
-import { BlackWatchTartan, BuffaloCheck, SunflowerCreamCheck } from "./plaids";
+import {
+  BlackWatchTartan,
+  BuffaloCheck,
+  CarmichaelTartan,
+  SunflowerCreamCheck,
+} from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
 import { nameToId } from "./util/nameToId";
@@ -57,6 +64,8 @@ const coordinatingFabricColors = [
   YoungPine,
   Cream,
   AbyssalBlue,
+  Terrestrial,
+  Cobalt,
 ];
 
 coordinatingFabricColors.forEach((color) => {
@@ -134,7 +143,12 @@ coordinatingFabricColors.forEach((color) => {
 
 const TARGET_FABRIC_HEIGHT = 1024;
 
-const plaidFabrics = [BuffaloCheck, BlackWatchTartan, SunflowerCreamCheck];
+const plaidFabrics = [
+  BuffaloCheck,
+  BlackWatchTartan,
+  SunflowerCreamCheck,
+  CarmichaelTartan,
+];
 
 plaidFabrics.forEach((plaid) => {
   const { width, height, buffer } = generateBuffer(plaid.warp, plaid.weft);

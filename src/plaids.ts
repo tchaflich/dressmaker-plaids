@@ -1,10 +1,12 @@
 import {
   AbyssalBlue,
+  Cobalt,
   Color,
   Cream,
   Pomegranate,
   Shadow,
   Sunflower,
+  Terrestrial,
   YoungPine,
 } from "./colors";
 import {
@@ -123,5 +125,35 @@ export const BlackWatchTartan: Plaid = {
     { size: 4, color: Shadow },
     { size: 4, color: AbyssalBlue },
     { size: 4, color: Shadow },
+  ],
+};
+
+// K/10 G64 B64 R6 B6 Y/6
+export const CarmichaelTartan: Plaid = {
+  name: "Carmichael Tartan",
+  colors: [],
+  warp: [
+    { size: 10, color: Shadow },
+    { size: 64, color: Terrestrial },
+    { size: 64, color: Cobalt },
+    { size: 6, color: Pomegranate },
+    { size: 6, color: Cobalt },
+    { size: 6, color: Sunflower },
+    { size: 6, color: Cobalt },
+    { size: 6, color: Pomegranate },
+    { size: 64, color: Cobalt },
+    { size: 64, color: Terrestrial },
+  ],
+  weft: [
+    { size: 10, color: Shadow },
+    { size: 64, color: Terrestrial },
+    { size: 64, color: Cobalt },
+    { size: 6, color: Pomegranate },
+    { size: 6, color: Cobalt },
+    { size: 6, color: Sunflower },
+    { size: 6, color: Cobalt },
+    { size: 6, color: Pomegranate },
+    { size: 64, color: Cobalt },
+    { size: 64, color: Terrestrial },
   ],
 };

@@ -55,3 +55,15 @@ export const AbyssalBlue: Color = {
   tag: VanillaColorTag.Blue,
   name: "Abyssal",
 };
+
+export const Terrestrial: Color = {
+  code: "#256b4f",
+  tag: VanillaColorTag.Green,
+  name: "Terrestrial",
+};
+
+export const Cobalt: Color = {
+  code: "#2d2d7f",
+  tag: VanillaColorTag.Blue,
+  name: "Cobalt",
+};

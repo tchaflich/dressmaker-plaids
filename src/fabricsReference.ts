@@ -1,3 +1,5 @@
+import { TagMap } from "./util/tagMapToWeightsList";
+
 export enum VanillaFabricType {
   Burlap = "Burlap",
   Cotton = "Cotton",
@@ -73,4 +75,50 @@ export enum VanillaColorTag {
   Yellow = "Yellow",
 }
 
-// export const defaultCottonTagsVanilla: Partial<Record<>> = {};
+export const COTTON_BASE_FABRIC = "CottonWhite";
+export const WOOL_BASE_FABRIC = "WoolPlaid Black";
+
+export const COTTON_MATERIAL_ARGS = {
+  shader: "$defaultFabricShader",
+  floats: {
+    _NormalStrength: 0.5,
+    _ReflectionStrength: 0.05,
+    _Smoothness: 0.05,
+  },
+  mainTextureScale: [12.0, 12.0],
+};
+export const WOOL_MATERIAL_ARGS = {
+  shader: "$defaultFabricShader",
+  floats: {
+    _NormalStrength: 0.5,
+    _ReflectionStrength: 0.05,
+    _Smoothness: 0.05,
+  },
+  mainTextureScale: [12.0, 12.0],
+};
+
+// setting up the default tags for fabrics
+// they can be overridden by specific tags
+
+export const DEFAULT_COTTON_TAGS_VANILLA: TagMap = {
+  [VanillaFabricTag.Cool]: 50,
+  [VanillaFabricTag.Casual]: 50,
+  [VanillaFabricTag.Daywear]: 50,
+  [VanillaFabricTag.Workwear]: 50,
+};
+export const DEFAULT_COTTON_TAGS_SE: TagMap = {};
+export const DEFAULT_WOOL_TAGS_VANILLA: TagMap = {
+  [VanillaFabricTag.Warm]: 50,
+};
+export const DEFAULT_WOOL_TAGS_SE: TagMap = {};
+export const DEFAULT_PLAIN_COLOR_TAGS_VANILLA: TagMap = {
+  [VanillaFabricTag.Simple]: 80,
+};
+export const DEFAULT_PLAIN_COLOR_TAGS_SE: TagMap = {};
+export const DEFAULT_PLAID_TAGS_VANILLA: TagMap = {
+  [VanillaFabricTag.Patterned]: 50,
+};
+export const DEFAULT_PLAID_TAGS_SE: TagMap = {
+  [StylesExpandedFabricTag.Geometric]: 50,
+  [StylesExpandedFabricTag.Butch]: 25,
+};

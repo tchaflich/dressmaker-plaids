@@ -2,15 +2,25 @@ import { clone } from "lodash";
 import { cpSync, writeFileSync } from "node:fs";
 import { Cream, Evergreen, Pomegranate, Shadow, Sunflower } from "./colors";
 import {
-  StylesExpandedFabricTag,
-  VanillaFabricTag,
+  COTTON_BASE_FABRIC,
+  COTTON_MATERIAL_ARGS,
+  DEFAULT_COTTON_TAGS_SE,
+  DEFAULT_COTTON_TAGS_VANILLA,
+  DEFAULT_PLAID_TAGS_SE,
+  DEFAULT_PLAID_TAGS_VANILLA,
+  DEFAULT_PLAIN_COLOR_TAGS_SE,
+  DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
+  DEFAULT_WOOL_TAGS_SE,
+  DEFAULT_WOOL_TAGS_VANILLA,
   VanillaFabricType,
+  WOOL_BASE_FABRIC,
+  WOOL_MATERIAL_ARGS,
 } from "./fabricsReference";
 import { BuffaloCheck, WinterTartan } from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
-import { nameToId } from "./util/nameToId";
-import { TagMap, tagMapToWeightsList } from "./util/tagMapToWeightsList";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
+import { nameToId } from "./util/nameToId";
+import { tagMapToWeightsList } from "./util/tagMapToWeightsList";
 
 // -------------------------------
 // big questions:
@@ -20,61 +30,13 @@ import { generateBuffer, saveBufferToPng } from "./util/makeImage";
 // should I bother implementing zipping into SE+!SE versions automatically?
 // -------------------------------
 
+const filePromises: Array<Promise<any>> = [];
+
 // static assets - pack banner + anything else that pops up
 cpSync("./assets", "./build", { recursive: true });
 
 const fabricsVanilla: Array<object> = [];
 const fabricsStylesExpanded: Array<object> = [];
-
-// shader stuff
-
-const cottonBaseFabric = "CottonWhite";
-const woolBaseFabric = "WoolPlaid Black";
-
-const cottonMaterialArgs = {
-  shader: "$defaultFabricShader",
-  floats: {
-    _NormalStrength: 0.5,
-    _ReflectionStrength: 0.05,
-    _Smoothness: 0.05,
-  },
-  mainTextureScale: [12.0, 12.0],
-};
-const woolMaterialArgs = {
-  shader: "$defaultFabricShader",
-  floats: {
-    _NormalStrength: 0.5,
-    _ReflectionStrength: 0.05,
-    _Smoothness: 0.05,
-  },
-  mainTextureScale: [12.0, 12.0],
-};
-
-// setting up the default tags for fabrics
-// they can be overridden by specific tags
-
-const defaultCottonTagsVanilla: TagMap = {
-  [VanillaFabricTag.Cool]: 50,
-  [VanillaFabricTag.Casual]: 50,
-  [VanillaFabricTag.Daywear]: 50,
-  [VanillaFabricTag.Workwear]: 50,
-};
-const defaultCottonTagsSE: TagMap = {};
-const defaultWoolTagsVanilla: TagMap = {
-  [VanillaFabricTag.Warm]: 50,
-};
-const defaultWoolTagsSE: TagMap = {};
-const defaultPlainColorTagsVanilla: TagMap = {
-  [VanillaFabricTag.Simple]: 80,
-};
-const defaultPlainColorTagsSE: TagMap = {};
-const defaultPlaidTagsVanilla: TagMap = {
-  [VanillaFabricTag.Patterned]: 50,
-};
-const defaultPlaidTagsSE: TagMap = {
-  [StylesExpandedFabricTag.Geometric]: 50,
-  [StylesExpandedFabricTag.Butch]: 25,
-};
 
 // set up basic color coordinating fabrics
 
@@ -92,13 +54,15 @@ coordinatingFabricColors.forEach((color) => {
     [{ color, size: 1 }],
   );
   const filename = `${nameToId(color.name)}.png`;
-  saveBufferToPng({
-    buffer,
-    width,
-    height,
-    scale: 2,
-    filename: `build/${filename}`,
-  });
+  filePromises.push(
+    saveBufferToPng({
+      buffer,
+      width,
+      height,
+      scale: 2,
+      filename: `build/${filename}`,
+    }),
+  );
 
   // cotton version
   const cottonName = `${color.name} ${color.tag} Cotton`;
@@ -110,19 +74,19 @@ coordinatingFabricColors.forEach((color) => {
     cost: 10,
     unlockLevel: 1,
     tagWeights: tagMapToWeightsList({
-      ...defaultCottonTagsVanilla,
-      ...defaultPlainColorTagsVanilla,
+      ...DEFAULT_COTTON_TAGS_VANILLA,
+      ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
     }),
     texture: filename,
-    baseFabric: cottonBaseFabric,
-    material: cottonMaterialArgs,
+    baseFabric: COTTON_BASE_FABRIC,
+    material: COTTON_MATERIAL_ARGS,
   };
   fabricsVanilla.push(clone(simpleColorCotton));
   simpleColorCotton.tagWeights = [
     ...simpleColorCotton.tagWeights,
     ...tagMapToWeightsList({
-      ...defaultCottonTagsSE,
-      ...defaultPlainColorTagsSE,
+      ...DEFAULT_COTTON_TAGS_SE,
+      ...DEFAULT_PLAIN_COLOR_TAGS_SE,
     }),
   ];
   fabricsStylesExpanded.push(simpleColorCotton);
@@ -137,19 +101,19 @@ coordinatingFabricColors.forEach((color) => {
     cost: 20,
     unlockLevel: 2,
     tagWeights: tagMapToWeightsList({
-      ...defaultWoolTagsVanilla,
-      ...defaultPlainColorTagsVanilla,
+      ...DEFAULT_WOOL_TAGS_VANILLA,
+      ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
     }),
     texture: filename,
-    baseFabric: woolBaseFabric,
-    material: woolMaterialArgs,
+    baseFabric: WOOL_BASE_FABRIC,
+    material: WOOL_MATERIAL_ARGS,
   };
   fabricsVanilla.push(clone(simpleColorWool));
   simpleColorWool.tagWeights = [
     ...simpleColorWool.tagWeights,
     ...tagMapToWeightsList({
-      ...defaultWoolTagsSE,
-      ...defaultPlainColorTagsSE,
+      ...DEFAULT_WOOL_TAGS_SE,
+      ...DEFAULT_PLAIN_COLOR_TAGS_SE,
     }),
   ];
   fabricsStylesExpanded.push(simpleColorWool);
@@ -162,13 +126,15 @@ const plaidFabrics = [BuffaloCheck, WinterTartan];
 plaidFabrics.forEach((plaid) => {
   const { width, height, buffer } = generateBuffer(plaid.warp, plaid.weft);
   const filename = `${nameToId(plaid.name)}.png`;
-  saveBufferToPng({
-    buffer,
-    width,
-    height,
-    scale: 2,
-    filename: `build/${filename}`,
-  });
+  filePromises.push(
+    saveBufferToPng({
+      buffer,
+      width,
+      height,
+      scale: 2,
+      filename: `build/${filename}`,
+    }),
+  );
 
   const cottonName = `${plaid.name} Cotton`;
   const cottonPlaidVanilla = {
@@ -179,21 +145,21 @@ plaidFabrics.forEach((plaid) => {
     cost: 12, // set this on the plaid definition? maybe?
     unlockLevel: plaid.unlockLevel,
     tagWeights: tagMapToWeightsList({
-      ...defaultCottonTagsVanilla,
-      ...defaultPlaidTagsVanilla,
+      ...DEFAULT_COTTON_TAGS_VANILLA,
+      ...DEFAULT_PLAID_TAGS_VANILLA,
       ...plaid.vanillaTags,
     }),
     texture: filename,
-    baseFabric: cottonBaseFabric,
-    material: cottonMaterialArgs,
+    baseFabric: COTTON_BASE_FABRIC,
+    material: COTTON_MATERIAL_ARGS,
   };
   const cottonPlaidSE = {
     ...cottonPlaidVanilla,
     tagWeights: [
       ...cottonPlaidVanilla.tagWeights,
       ...tagMapToWeightsList({
-        ...defaultCottonTagsSE,
-        ...defaultPlaidTagsSE,
+        ...DEFAULT_COTTON_TAGS_SE,
+        ...DEFAULT_PLAID_TAGS_SE,
         ...plaid.stylesExpandedTags,
       }),
     ],
@@ -208,21 +174,21 @@ plaidFabrics.forEach((plaid) => {
     cost: 24, // set this on the plaid definition? maybe?
     unlockLevel: plaid.unlockLevel,
     tagWeights: tagMapToWeightsList({
-      ...defaultWoolTagsVanilla,
-      ...defaultPlaidTagsVanilla,
+      ...DEFAULT_WOOL_TAGS_VANILLA,
+      ...DEFAULT_PLAID_TAGS_VANILLA,
       ...plaid.vanillaTags,
     }),
     texture: filename,
-    baseFabric: woolBaseFabric,
-    material: woolMaterialArgs,
+    baseFabric: WOOL_BASE_FABRIC,
+    material: WOOL_MATERIAL_ARGS,
   };
   const woolPlaidSE = {
     ...woolPlaidVanilla,
     tagWeights: [
       ...woolPlaidVanilla.tagWeights,
       ...tagMapToWeightsList({
-        ...defaultWoolTagsSE,
-        ...defaultPlaidTagsSE,
+        ...DEFAULT_WOOL_TAGS_SE,
+        ...DEFAULT_PLAID_TAGS_SE,
         ...plaid.stylesExpandedTags,
       }),
     ],
@@ -248,6 +214,7 @@ writeFileSync(
       version: getPackageVersion(),
       description: "A set of plaid & checked fabrics, plus their base colors",
       banner: "pack-banner.png",
+      icon: "buffalo-check.png",
       fabrics: fabricsVanilla,
     },
     null,
@@ -267,6 +234,7 @@ writeFileSync(
       description:
         "A set of plaid & checked fabrics, plus their base colors. Includes Styles Expanded tags.",
       banner: "pack-banner.png",
+      icon: "buffalo-check.png",
       fabrics: fabricsStylesExpanded,
     },
     null,

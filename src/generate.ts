@@ -1,5 +1,7 @@
+import AdmZip from "adm-zip";
 import { clone } from "lodash";
-import { cpSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
 import { Cream, Evergreen, Pomegranate, Shadow, Sunflower } from "./colors";
 import {
   COTTON_BASE_FABRIC,
@@ -21,19 +23,20 @@ import { getPackageVersion } from "./util/getPackageVersion";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
 import { nameToId } from "./util/nameToId";
 import { tagMapToWeightsList } from "./util/tagMapToWeightsList";
+import { rimraf, rimrafSync } from "rimraf";
 
 // -------------------------------
 // big questions:
 // how tall is the fabric in pixels? how do I do repeats better?
 // do the tags have the same code for internationalized versions?
-// how do I make a texture map?
-// should I bother implementing zipping into SE+!SE versions automatically?
+// how do I make a texture map? do I have to?
 // -------------------------------
 
-const filePromises: Array<Promise<any>> = [];
+rimrafSync("build");
+mkdirSync("build");
+mkdirSync("build/img");
 
-// static assets - pack banner + anything else that pops up
-cpSync("./assets", "./build", { recursive: true });
+const filePromises: Array<Promise<unknown>> = [];
 
 const fabricsVanilla: Array<object> = [];
 const fabricsStylesExpanded: Array<object> = [];
@@ -60,7 +63,7 @@ coordinatingFabricColors.forEach((color) => {
       width,
       height,
       scale: 2,
-      filename: `build/${filename}`,
+      filename: `build/img/${filename}`,
     }),
   );
 
@@ -132,7 +135,7 @@ plaidFabrics.forEach((plaid) => {
       width,
       height,
       scale: 2,
-      filename: `build/${filename}`,
+      filename: `build/img/${filename}`,
     }),
   );
 
@@ -203,41 +206,56 @@ plaidFabrics.forEach((plaid) => {
 
 // generate mod.json file for both versions
 
-// without SE tags (vanilla mode)
-writeFileSync(
-  "./build/mod-vanilla.json",
-  JSON.stringify(
-    {
-      id: "alsciaucat-plaids",
-      name: "Plaids & Coordinates - Cotton & Wool",
-      author: "alsciaucat",
-      version: getPackageVersion(),
-      description: "A set of plaid & checked fabrics, plus their base colors",
-      banner: "pack-banner.png",
-      icon: "buffalo-check.png",
-      fabrics: fabricsVanilla,
-    },
-    null,
-    2,
-  ),
+const modVanillaJson = JSON.stringify(
+  {
+    id: "alsciaucat-plaids",
+    name: "Plaids & Coordinates - Cotton & Wool",
+    author: "alsciaucat",
+    version: getPackageVersion(),
+    description: "A set of plaid & checked fabrics, plus their base colors",
+    banner: "pack-banner.png",
+    icon: "buffalo-check.png",
+    fabrics: fabricsVanilla,
+  },
+  null,
+  2,
+);
+const modStylesExpandedJson = JSON.stringify(
+  {
+    id: "alsciaucat-plaids-styles-expanded",
+    name: "Plaids & Coordinates - Cotton & Wool (Styles Expanded Edition)",
+    author: "alsciaucat",
+    version: getPackageVersion(),
+    description:
+      "A set of plaid & checked fabrics, plus their base colors. Includes Styles Expanded tags.",
+    banner: "pack-banner.png",
+    icon: "buffalo-check.png",
+    fabrics: fabricsStylesExpanded,
+  },
+  null,
+  2,
 );
 
-// with SE tags
-writeFileSync(
-  "./build/mod-styles-expanded.json",
-  JSON.stringify(
-    {
-      id: "alsciaucat-plaids-styles-expanded",
-      name: "Plaids & Coordinates - Cotton & Wool (Styles Expanded Edition)",
-      author: "alsciaucat",
-      version: getPackageVersion(),
-      description:
-        "A set of plaid & checked fabrics, plus their base colors. Includes Styles Expanded tags.",
-      banner: "pack-banner.png",
-      icon: "buffalo-check.png",
-      fabrics: fabricsStylesExpanded,
-    },
-    null,
-    2,
-  ),
-);
+// for debugging purposes - these will be added to the zip separately
+writeFile("./build/mod-vanilla.json", modVanillaJson, { encoding: "utf-8" });
+writeFile("./build/mod-styles-expanded.json", modStylesExpandedJson, {
+  encoding: "utf-8",
+});
+
+Promise.all(filePromises).then(() => {
+  const vanillaZipName = `build/alsciaucat-plaids-vanilla-${getPackageVersion()}.zip`;
+  const stylesExpandedZipName = `build/alsciaucat-plaids-styles-expanded-${getPackageVersion()}.zip`;
+
+  const vanillaZip = new AdmZip();
+  const stylesExpandedZip = new AdmZip();
+
+  vanillaZip.addLocalFolder("assets/", "");
+  vanillaZip.addLocalFolder("build/img", "");
+  vanillaZip.addFile("mod.json", modVanillaJson);
+  vanillaZip.writeZip(vanillaZipName);
+
+  stylesExpandedZip.addLocalFolder("assets/", "");
+  stylesExpandedZip.addLocalFolder("build/img", "");
+  stylesExpandedZip.addFile("mod.json", modStylesExpandedJson);
+  stylesExpandedZip.writeZip(stylesExpandedZipName);
+});

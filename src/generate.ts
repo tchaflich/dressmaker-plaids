@@ -110,7 +110,7 @@ coordinatingFabricColors.forEach((color) => {
     fabricType: VanillaFabricType.Wool,
     colors: [color.tag],
     cost: 20,
-    unlockLevel: 2,
+    unlockLevel: 1,
     tagWeights: tagMapToWeightsList({
       ...DEFAULT_WOOL_TAGS_VANILLA,
       ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
@@ -190,7 +190,7 @@ plaidFabrics.forEach((plaid) => {
     fabricType: VanillaFabricType.Wool,
     colors: plaid.colors,
     cost: 24, // set this on the plaid definition? maybe?
-    unlockLevel: plaid.unlockLevel,
+    unlockLevel: plaid.unlockLevel || 1,
     tagWeights: tagMapToWeightsList({
       ...DEFAULT_WOOL_TAGS_VANILLA,
       ...DEFAULT_PLAID_TAGS_VANILLA,

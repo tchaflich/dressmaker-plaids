@@ -69,21 +69,6 @@ const coordinatingFabricColors = [
 ];
 
 coordinatingFabricColors.forEach((color) => {
-  const { width, height, buffer } = generateBuffer(
-    [{ color, size: 1 }],
-    [{ color, size: 1 }],
-  );
-  const filename = `${nameToId(color.name)}.png`;
-  filePromises.push(
-    saveBufferToPng({
-      buffer,
-      width,
-      height,
-      scale: 2,
-      filename: `build/img/${filename}`,
-    }),
-  );
-
   // cotton version
   const cottonName = `${color.name} ${color.tag} Cotton`;
   const simpleColorCotton = {
@@ -97,9 +82,8 @@ coordinatingFabricColors.forEach((color) => {
       ...DEFAULT_COTTON_TAGS_VANILLA,
       ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
     }),
-    texture: filename,
     baseFabric: COTTON_BASE_FABRIC,
-    material: COTTON_MATERIAL_ARGS,
+    material: { ...COTTON_MATERIAL_ARGS, color: color.code },
   };
   fabricsVanilla.push(clone(simpleColorCotton));
   simpleColorCotton.tagWeights = [
@@ -124,9 +108,8 @@ coordinatingFabricColors.forEach((color) => {
       ...DEFAULT_WOOL_TAGS_VANILLA,
       ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
     }),
-    texture: filename,
     baseFabric: WOOL_BASE_FABRIC,
-    material: WOOL_MATERIAL_ARGS,
+    material: { ...WOOL_MATERIAL_ARGS, color: color.code },
   };
   fabricsVanilla.push(clone(simpleColorWool));
   simpleColorWool.tagWeights = [

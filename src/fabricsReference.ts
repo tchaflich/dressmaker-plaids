@@ -76,7 +76,7 @@ export enum VanillaColorTag {
 }
 
 export const COTTON_BASE_FABRIC = "CottonWhite";
-export const WOOL_BASE_FABRIC = "WoolPlaid Black";
+export const WOOL_BASE_FABRIC = "WhiteWool";
 
 export const COTTON_MATERIAL_ARGS = {
   shader: "$defaultFabricShader",
@@ -86,6 +86,7 @@ export const COTTON_MATERIAL_ARGS = {
     _Smoothness: 0.05,
   },
   mainTextureScale: [12.0, 12.0],
+  color: "#ffffff",
 };
 export const WOOL_MATERIAL_ARGS = {
   shader: "$defaultFabricShader",
@@ -95,6 +96,7 @@ export const WOOL_MATERIAL_ARGS = {
     _Smoothness: 0.05,
   },
   mainTextureScale: [12.0, 12.0],
+  color: "#f7f2e9",
 };
 
 // setting up the default tags for fabrics

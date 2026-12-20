@@ -10,7 +10,7 @@ export type Color = {
 };
 
 export const Pomegranate: Color = {
-  code: "#c53728",
+  code: "#cc3131",
   tag: VanillaColorTag.Red,
   name: "Pomegranate",
   vanillaTags: {
@@ -20,7 +20,7 @@ export const Pomegranate: Color = {
 };
 
 export const Shadow: Color = {
-  code: "#252b31",
+  code: "#141618",
   tag: VanillaColorTag.Black,
   name: "Shadow",
   vanillaTags: {
@@ -44,8 +44,14 @@ export const Cream: Color = {
   name: "Cream",
 };
 
-export const Evergreen: Color = {
-  code: "#05472a",
+export const YoungPine: Color = {
+  code: "#023531",
   tag: VanillaColorTag.Green,
-  name: "Evergreen",
+  name: "Young Pine",
+};
+
+export const AbyssalBlue: Color = {
+  code: "#122042",
+  tag: VanillaColorTag.Blue,
+  name: "Abyssal",
 };

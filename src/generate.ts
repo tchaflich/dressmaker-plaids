@@ -124,8 +124,6 @@ coordinatingFabricColors.forEach((color) => {
 
 // the main event - the plaids :3
 
-const TARGET_FABRIC_HEIGHT = 1024;
-
 const plaidFabrics = [
   BuffaloCheck,
   BlackWatchTartan,
@@ -146,8 +144,6 @@ plaidFabrics.forEach((plaid) => {
     }),
   );
 
-  const fabricScale = Math.round(TARGET_FABRIC_HEIGHT / height);
-
   const cottonName = `${plaid.name} Cotton`;
   const cottonPlaidVanilla = {
     id: nameToId(cottonName),
@@ -165,7 +161,7 @@ plaidFabrics.forEach((plaid) => {
     baseFabric: COTTON_BASE_FABRIC,
     material: {
       ...COTTON_MATERIAL_ARGS,
-      mainTextureScale: [fabricScale, fabricScale],
+      mainTextureScale: [plaid.scale, plaid.scale],
     },
   };
   const cottonPlaidSE = {
@@ -197,7 +193,7 @@ plaidFabrics.forEach((plaid) => {
     baseFabric: WOOL_BASE_FABRIC,
     material: {
       ...WOOL_MATERIAL_ARGS,
-      mainTextureScale: [fabricScale, fabricScale],
+      mainTextureScale: [plaid.scale, plaid.scale],
     },
   };
   const woolPlaidSE = {

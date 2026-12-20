@@ -28,6 +28,7 @@ type Plaid = {
   vanillaTags?: Partial<Record<VanillaFabricTag, number>>;
   stylesExpandedTags?: Partial<Record<StylesExpandedFabricTag, number>>;
   unlockLevel?: number;
+  scale: number;
 };
 
 export const BuffaloCheck: Plaid = {
@@ -45,7 +46,8 @@ export const BuffaloCheck: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Butch]: 80,
   },
-  unlockLevel: 3,
+  unlockLevel: 2,
+  scale: 20,
 };
 
 export const SunflowerCreamCheck: Plaid = {
@@ -68,6 +70,7 @@ export const SunflowerCreamCheck: Plaid = {
     { size: 4, color: Sunflower },
   ],
   unlockLevel: 1,
+  scale: 23,
 };
 
 // half sett: B/24 K4 B4 K4 B4 K20 G24 K6 G24 K20 B22 K4 B/4
@@ -126,6 +129,7 @@ export const BlackWatchTartan: Plaid = {
     { size: 4, color: AbyssalBlue },
     { size: 4, color: Shadow },
   ],
+  scale: 3,
 };
 
 // K/10 G64 B64 R6 B6 Y/6
@@ -156,4 +160,5 @@ export const CarmichaelTartan: Plaid = {
     { size: 64, color: Cobalt },
     { size: 64, color: Terrestrial },
   ],
+  scale: 6,
 };

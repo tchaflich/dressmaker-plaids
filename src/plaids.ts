@@ -117,7 +117,7 @@ export const BlackWatchTartan: Plaid = {
 // K/10 G64 B64 R6 B6 Y/6
 export const CarmichaelTartan: Plaid = {
   name: "Carmichael Tartan",
-  colors: [],
+  colors: [VanillaColorTag.Green, VanillaColorTag.Blue],
   warp: [
     { size: 10, color: Shadow },
     { size: 64, color: Terrestrial },

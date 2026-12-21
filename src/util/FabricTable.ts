@@ -6,6 +6,9 @@ type Fabric = {
   type: FabricType;
 };
 
+/**
+ * Utility for generating a BBCOde table of the generated fabrics
+ */
 export class FabricTable {
   constructor() {
     // nothing
@@ -50,8 +53,19 @@ export class FabricTable {
     return `${this.unlockRank[rank]} ${this.unlockSubRank[subRank]}`;
   }
 
+  private static compareFabrics(a: Fabric, b: Fabric) {
+    if (a.unlockLevel !== b.unlockLevel) {
+      return a.unlockLevel < b.unlockLevel ? -1 : 1;
+    }
+    if (a.type !== b.type) {
+      return a.type === "plaid" ? -1 : 1;
+    }
+    return a.name < b.name ? -1 : 1;
+  }
+
   public getBBCodeTable() {
     return `[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][/tr]${this.fabrics
+      .sort(FabricTable.compareFabrics)
       .map((fabric) => {
         return `[tr][td]${fabric.name}[/td][td]${FabricTable.formatFabricType(fabric.type)}[/td][td]${FabricTable.formatUnlockLevel(fabric.unlockLevel)}[/td][td]${fabric.cost}[/td][/tr]`;
       })

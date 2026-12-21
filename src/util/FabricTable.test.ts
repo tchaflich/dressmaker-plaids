@@ -51,5 +51,17 @@ describe("FabricTable", () => {
         "[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][/tr][tr][td]Fake Cotton[/td][td]Plain color[/td][td]Unknown I[/td][td]20[/td][/tr][tr][td]Fake Plaid Wool[/td][td]Patterned[/td][td]Unknown III[/td][td]40[/td][/tr][/table]",
       );
     });
+    test("sorts fabric: unlockLevel, type, name", () => {
+      const table = new FabricTable();
+      table.addFabric("plaid", { name: "BCD Tartan", cost: 0, unlockLevel: 5 });
+      table.addFabric("plaid", { name: "ABC Plaid", cost: 0, unlockLevel: 5 });
+      table.addFabric("plaid", { name: "ZZZ Plaid", cost: 0, unlockLevel: 2 });
+      table.addFabric("color", { name: "Blue", cost: 0, unlockLevel: 2 });
+      table.addFabric("color", { name: "Red", cost: 0, unlockLevel: 2 });
+      table.addFabric("color", { name: "Green", cost: 0, unlockLevel: 1 });
+      expect(table.getBBCodeTable()).toBe(
+        "[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][/tr][tr][td]Green[/td][td]Plain color[/td][td]Unknown II[/td][td]0[/td][/tr][tr][td]ZZZ Plaid[/td][td]Patterned[/td][td]Unknown III[/td][td]0[/td][/tr][tr][td]Blue[/td][td]Plain color[/td][td]Unknown III[/td][td]0[/td][/tr][tr][td]Red[/td][td]Plain color[/td][td]Unknown III[/td][td]0[/td][/tr][tr][td]ABC Plaid[/td][td]Patterned[/td][td]Novice I[/td][td]0[/td][/tr][tr][td]BCD Tartan[/td][td]Patterned[/td][td]Novice I[/td][td]0[/td][/tr][/table]",
+      );
+    });
   });
 });

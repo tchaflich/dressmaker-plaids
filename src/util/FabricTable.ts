@@ -44,13 +44,16 @@ export class FabricTable {
   ];
   private static unlockSubRank = ["I", "II", "III", "IV", "V"];
   public static formatUnlockLevel(unlockLevel: number) {
-    if (unlockLevel >= 50) {
-      return "Grandmaster";
+    if (unlockLevel > 50) {
+      throw new Error("Unlock level caps at 50");
+    }
+    if (unlockLevel == 50) {
+      return "Lv 50: Grandmaster";
     }
     const rank = Math.floor(unlockLevel / 5);
     const subRank = unlockLevel - rank * 5;
 
-    return `${this.unlockRank[rank]} ${this.unlockSubRank[subRank]}`;
+    return `Lv ${unlockLevel}: ${this.unlockRank[rank]} ${this.unlockSubRank[subRank]}`;
   }
 
   private static compareFabrics(a: Fabric, b: Fabric) {

@@ -8,6 +8,7 @@ import {
   Cobalt,
   Color,
   Cream,
+  Oxblood,
   Pomegranate,
   Pumpkin,
   RootBeer,
@@ -36,6 +37,7 @@ import {
   BlackWatchTartan,
   BuffaloCheck,
   CarmichaelTartan,
+  LindsayTartan,
   Plaid,
 } from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
@@ -77,6 +79,7 @@ const coordinatingFabricColors: Color[] = [
   Cobalt,
   Pumpkin,
   RootBeer,
+  Oxblood,
 ];
 
 /**
@@ -87,6 +90,7 @@ const plaidFabrics: Plaid[] = [
   BlackWatchTartan,
   CarmichaelTartan,
   AutumnCheck,
+  LindsayTartan,
 ];
 
 coordinatingFabricColors.forEach((color) => {

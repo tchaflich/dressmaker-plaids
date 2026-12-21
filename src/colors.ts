@@ -65,13 +65,13 @@ export const Cream: Color = {
 };
 
 export const YoungPine: Color = {
-  code: "#023531",
+  code: "#043d38",
   tag: VanillaColorTag.Green,
   name: "Young Pine",
 };
 
 export const AbyssalBlue: Color = {
-  code: "#122042",
+  code: "#142349",
   tag: VanillaColorTag.Blue,
   name: "Abyssal",
 };
@@ -95,4 +95,10 @@ export const RootBeer: Color = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Autumn]: 25,
   },
+};
+
+export const Oxblood: Color = {
+  code: "#4A0404",
+  tag: VanillaColorTag.Red,
+  name: "Oxblood",
 };

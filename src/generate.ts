@@ -42,6 +42,7 @@ import {
   LindsayTartan,
   Plaid,
   SpringTattersall,
+  MarketMadras,
 } from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
@@ -98,6 +99,7 @@ const plaidFabrics: Plaid[] = [
   LindsayTartan,
   AngleBlue,
   SpringTattersall,
+  MarketMadras,
 ];
 
 const fabricTable = new FabricTable();

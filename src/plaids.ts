@@ -56,7 +56,7 @@ export const BuffaloCheck: Plaid = {
   scale: 20,
 };
 
-// originally highland military/police but now open
+// originally highland military, but now open
 // B/24 K4 B4 K4 B4 K20 G24 K6 G24 K20 B22 K4 B/4
 export const BlackWatchTartan: Plaid = {
   name: "Black Watch Tartan",
@@ -224,6 +224,9 @@ export const LindsayTartan: Plaid = {
   colors: [VanillaColorTag.Green, VanillaColorTag.Red],
   scale: 8,
   unlockLevel: 14,
+  vanillaTags: {
+    [VanillaFabricTag.Professional]: 25,
+  },
 };
 
 // fashion tartan, mostly worn by dancers
@@ -268,6 +271,7 @@ export const AngleBlue: Plaid = {
 };
 
 // original pattern
+// wanted a tattersall and something spring-ish
 export const SpringTattersall: Plaid = {
   name: "Spring Tattersall",
   warp: [
@@ -285,4 +289,82 @@ export const SpringTattersall: Plaid = {
   colors: [VanillaColorTag.White, VanillaColorTag.Green],
   unlockLevel: 2,
   scale: 12,
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Spring]: 80,
+  },
+};
+
+// madras has no fixed pattern, it's all semi-random
+// this one was made with the madras-maker script I wrote
+// I reran it until I got something I liked
+export const MarketMadras: Plaid = {
+  name: "Market Madras",
+  warp: [
+    { size: 10, color: Cobalt },
+    { size: 8, color: Cream },
+    { size: 22, color: Oxblood },
+    { size: 6, color: Cobalt },
+    { size: 10, color: RootBeer },
+    { size: 4, color: Cobalt },
+    { size: 2, color: Oxblood },
+    { size: 10, color: Terrestrial },
+    { size: 14, color: Oxblood },
+    { size: 12, color: RainyDay },
+    { size: 2, color: Oxblood },
+    { size: 6, color: Pomegranate },
+    { size: 8, color: Sunflower },
+    { size: 20, color: RainyDay },
+    { size: 22, color: RootBeer },
+    { size: 8, color: Oxblood },
+    { size: 10, color: RootBeer },
+    { size: 10, color: Pumpkin },
+    { size: 18, color: Cobalt },
+    { size: 10, color: Sunflower },
+    { size: 14, color: RootBeer },
+    { size: 20, color: Cobalt },
+    { size: 8, color: Pumpkin },
+    { size: 16, color: Cream },
+    { size: 4, color: Cobalt },
+    { size: 2, color: Oxblood },
+    { size: 14, color: Sunflower },
+    { size: 12, color: Pomegranate },
+    { size: 2, color: Pomegranate },
+  ],
+  weft: [
+    { size: 16, color: Cobalt },
+    { size: 6, color: Sunflower },
+    { size: 10, color: Pumpkin },
+    { size: 16, color: Cream },
+    { size: 12, color: Sunflower },
+    { size: 8, color: Cream },
+    { size: 18, color: Pumpkin },
+    { size: 12, color: Oxblood },
+    { size: 10, color: Cream },
+    { size: 14, color: Sunflower },
+    { size: 8, color: RainyDay },
+    { size: 6, color: Oxblood },
+    { size: 8, color: Sunflower },
+    { size: 22, color: Terrestrial },
+    { size: 16, color: Pomegranate },
+    { size: 8, color: Cobalt },
+    { size: 10, color: Pomegranate },
+    { size: 18, color: Cobalt },
+    { size: 22, color: Terrestrial },
+    { size: 4, color: Oxblood },
+    { size: 2, color: RootBeer },
+    { size: 10, color: Sunflower },
+    { size: 6, color: Pumpkin },
+    { size: 4, color: Pomegranate },
+    { size: 6, color: Cream },
+    { size: 6, color: Sunflower },
+    { size: 12, color: Pomegranate },
+    { size: 4, color: RootBeer },
+    { size: 10, color: Terrestrial },
+  ],
+  colors: [VanillaColorTag.Yellow],
+  unlockLevel: 26,
+  scale: 3,
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Indian]: 80,
+  },
 };

@@ -49,7 +49,7 @@ export const BuffaloCheck: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Butch]: 80,
   },
-  unlockLevel: 2,
+  unlockLevel: 1,
   scale: 20,
 };
 
@@ -113,6 +113,7 @@ export const BlackWatchTartan: Plaid = {
     [StylesExpandedFabricTag.Butch]: 25,
   },
   scale: 3,
+  unlockLevel: 5,
 };
 
 // K/10 G64 B64 R6 B6 Y/6
@@ -144,6 +145,7 @@ export const CarmichaelTartan: Plaid = {
     { size: 64, color: Terrestrial },
   ],
   scale: 6,
+  unlockLevel: 2,
 };
 
 export const AutumnCheck: Plaid = {
@@ -205,4 +207,5 @@ export const LindsayTartan: Plaid = {
   ],
   colors: [VanillaColorTag.Green, VanillaColorTag.Red],
   scale: 6,
+  unlockLevel: 7,
 };

@@ -11,6 +11,7 @@ import {
   Oxblood,
   Pomegranate,
   Pumpkin,
+  RainyDay,
   RootBeer,
   Shadow,
   Sunflower,
@@ -33,12 +34,14 @@ import {
   WOOL_MATERIAL_ARGS,
 } from "./fabricsReference";
 import {
+  AngleBlue,
   AutumnCheck,
   BlackWatchTartan,
   BuffaloCheck,
   CarmichaelTartan,
   LindsayTartan,
   Plaid,
+  SpringTattersall,
 } from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
@@ -81,6 +84,7 @@ const coordinatingFabricColors: Color[] = [
   Pumpkin,
   RootBeer,
   Oxblood,
+  RainyDay,
 ];
 
 /**
@@ -92,6 +96,8 @@ const plaidFabrics: Plaid[] = [
   CarmichaelTartan,
   AutumnCheck,
   LindsayTartan,
+  AngleBlue,
+  SpringTattersall,
 ];
 
 const fabricTable = new FabricTable();
@@ -103,6 +109,9 @@ plaidFabrics.forEach((plaid) => {
   if (!plaid.colors.length) {
     throw new Error(`Plaid color(s) not defined: ${plaid.name}`);
   }
+
+  // ensure coordinating colors exist
+  // todo
 
   // track colors in this plaid
   const colorNames = uniq([

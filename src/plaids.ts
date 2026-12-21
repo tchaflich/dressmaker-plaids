@@ -6,6 +6,7 @@ import {
   Oxblood,
   Pomegranate,
   Pumpkin,
+  RainyDay,
   RootBeer,
   Shadow,
   Sunflower,
@@ -34,6 +35,7 @@ export type Plaid = {
   scale: number; // small number = bigger scale
 };
 
+// originally a scottish pattern, but got lumberjack'd into popularity
 export const BuffaloCheck: Plaid = {
   name: "Buffalo Check",
   colors: [VanillaColorTag.Black, VanillaColorTag.Red],
@@ -48,11 +50,13 @@ export const BuffaloCheck: Plaid = {
   vanillaTags: {},
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Butch]: 80,
+    [StylesExpandedFabricTag.Western]: 80,
   },
-  unlockLevel: 2,
+  unlockLevel: 1,
   scale: 20,
 };
 
+// originally highland military/police but now open
 // B/24 K4 B4 K4 B4 K20 G24 K6 G24 K20 B22 K4 B/4
 export const BlackWatchTartan: Plaid = {
   name: "Black Watch Tartan",
@@ -110,12 +114,13 @@ export const BlackWatchTartan: Plaid = {
     { size: 4, color: Shadow },
   ],
   stylesExpandedTags: {
-    [StylesExpandedFabricTag.Butch]: 25,
+    [StylesExpandedFabricTag.Butch]: 50,
   },
   scale: 3,
   unlockLevel: 10,
 };
 
+// clan tartan (Carmichael)
 // K/10 G64 B64 R6 B6 Y/6
 export const CarmichaelTartan: Plaid = {
   name: "Carmichael Tartan",
@@ -148,6 +153,8 @@ export const CarmichaelTartan: Plaid = {
   unlockLevel: 3,
 };
 
+// original pattern
+// wanted something that looked like pumpkin spice lattes feel
 export const AutumnCheck: Plaid = {
   name: "Autumn Check",
   colors: [VanillaColorTag.Brown],
@@ -165,8 +172,16 @@ export const AutumnCheck: Plaid = {
   ],
   scale: 16,
   unlockLevel: 8,
+  vanillaTags: {
+    [VanillaFabricTag.Cute]: 50,
+    [VanillaFabricTag.Playful]: 50,
+  },
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Autumn]: 80,
+  },
 };
 
+// clan tartan (Lindsay) though frequently worn as open
 // DG40 DB4 DG4 DB4 DG4 DB16 DR48 DB4 DR6
 export const LindsayTartan: Plaid = {
   name: "Lindsay Tartan",
@@ -209,4 +224,65 @@ export const LindsayTartan: Plaid = {
   colors: [VanillaColorTag.Green, VanillaColorTag.Red],
   scale: 8,
   unlockLevel: 14,
+};
+
+// fashion tartan, mostly worn by dancers
+// reconstructed from google images, the sett is restricted
+export const AngleBlue: Plaid = {
+  name: "Angle Blue Tartan",
+  warp: [
+    { size: 6, color: Cream },
+    { size: 6, color: RainyDay },
+    { size: 6, color: Cream },
+    { size: 6, color: RainyDay },
+    { size: 6, color: Cream },
+    { size: 16, color: RainyDay },
+    { size: 30, color: Shadow },
+    { size: 56, color: RainyDay },
+    { size: 6, color: Cream },
+    { size: 56, color: RainyDay },
+    { size: 30, color: Shadow },
+    { size: 16, color: RainyDay },
+  ],
+  weft: [
+    { size: 6, color: Cream },
+    { size: 6, color: RainyDay },
+    { size: 6, color: Cream },
+    { size: 6, color: RainyDay },
+    { size: 6, color: Cream },
+    { size: 16, color: RainyDay },
+    { size: 30, color: Shadow },
+    { size: 56, color: RainyDay },
+    { size: 6, color: Cream },
+    { size: 56, color: RainyDay },
+    { size: 30, color: Shadow },
+    { size: 16, color: RainyDay },
+  ],
+  colors: [VanillaColorTag.Blue],
+  vanillaTags: {
+    [VanillaFabricTag.Playful]: 25,
+    [VanillaFabricTag.Daywear]: 50,
+  },
+  scale: 10,
+  unlockLevel: 18,
+};
+
+// original pattern
+export const SpringTattersall: Plaid = {
+  name: "Spring Tattersall",
+  warp: [
+    { size: 4, color: YoungPine },
+    { size: 26, color: Cream },
+    { size: 4, color: Terrestrial },
+    { size: 26, color: Cream },
+  ],
+  weft: [
+    { size: 4, color: YoungPine },
+    { size: 26, color: Cream },
+    { size: 4, color: Terrestrial },
+    { size: 26, color: Cream },
+  ],
+  colors: [VanillaColorTag.White, VanillaColorTag.Green],
+  unlockLevel: 2,
+  scale: 12,
 };

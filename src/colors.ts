@@ -33,6 +33,8 @@ export const Shadow: Color = {
   name: "Shadow",
   vanillaTags: {
     [VanillaFabricTag.Gothic]: 50,
+    [VanillaFabricTag.Professional]: 25,
+    [VanillaFabricTag.Formal]: 25,
   },
 };
 
@@ -53,6 +55,9 @@ export const Pumpkin: Color = {
   code: "#FF7518",
   tag: VanillaColorTag.Orange,
   name: "Pumpkin",
+  vanillaTags: {
+    [VanillaFabricTag.Playful]: 50,
+  },
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Autumn]: 50,
   },
@@ -68,6 +73,8 @@ export const YoungPine: Color = {
   code: "#043d38",
   tag: VanillaColorTag.Green,
   name: "Young Pine",
+  vanillaTags: {},
+  stylesExpandedTags: {},
 };
 
 export const AbyssalBlue: Color = {
@@ -101,4 +108,19 @@ export const Oxblood: Color = {
   code: "#4A0404",
   tag: VanillaColorTag.Red,
   name: "Oxblood",
+  vanillaTags: {
+    [VanillaFabricTag.Professional]: 25,
+  },
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Autumn]: 25,
+  },
+};
+
+export const RainyDay: Color = {
+  code: "#4f728e",
+  tag: VanillaColorTag.Blue,
+  name: "Rainy Day",
+  vanillaTags: {
+    [VanillaFabricTag.Professional]: 10,
+  },
 };

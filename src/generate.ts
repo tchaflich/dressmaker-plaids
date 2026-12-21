@@ -136,6 +136,10 @@ const plaidFabrics = [
 ];
 
 plaidFabrics.forEach((plaid) => {
+  if (!plaid.colors.length) {
+    throw new Error(`Plaid color(s) not defined: ${plaid.name}`);
+  }
+
   const { width, height, buffer } = generateBuffer(plaid.warp, plaid.weft);
   const filename = `${nameToId(plaid.name)}.png`;
   filePromises.push(

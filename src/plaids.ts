@@ -206,6 +206,6 @@ export const LindsayTartan: Plaid = {
     { size: 4, color: AbyssalBlue },
   ],
   colors: [VanillaColorTag.Green, VanillaColorTag.Red],
-  scale: 6,
+  scale: 8,
   unlockLevel: 7,
 };

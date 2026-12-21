@@ -4,6 +4,8 @@ import {
   Color,
   Cream,
   Pomegranate,
+  Pumpkin,
+  RootBeer,
   Shadow,
   Sunflower,
   Terrestrial,
@@ -48,29 +50,6 @@ export const BuffaloCheck: Plaid = {
   },
   unlockLevel: 2,
   scale: 20,
-};
-
-export const SunflowerCreamCheck: Plaid = {
-  name: "Sunflower Plaid",
-  colors: [VanillaColorTag.Yellow],
-  warp: [
-    { size: 24, color: Cream },
-    { size: 4, color: Sunflower },
-    { size: 4, color: Cream },
-    { size: 4, color: Sunflower },
-    { size: 4, color: Cream },
-    { size: 4, color: Sunflower },
-  ],
-  weft: [
-    { size: 24, color: Cream },
-    { size: 4, color: Sunflower },
-    { size: 4, color: Cream },
-    { size: 4, color: Sunflower },
-    { size: 4, color: Cream },
-    { size: 4, color: Sunflower },
-  ],
-  unlockLevel: 1,
-  scale: 23,
 };
 
 // half sett: B/24 K4 B4 K4 B4 K20 G24 K6 G24 K20 B22 K4 B/4
@@ -129,6 +108,9 @@ export const BlackWatchTartan: Plaid = {
     { size: 4, color: AbyssalBlue },
     { size: 4, color: Shadow },
   ],
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Butch]: 25,
+  },
   scale: 3,
 };
 
@@ -161,4 +143,22 @@ export const CarmichaelTartan: Plaid = {
     { size: 64, color: Terrestrial },
   ],
   scale: 6,
+};
+
+export const AutumnCheck: Plaid = {
+  name: "Autumn Check",
+  colors: [VanillaColorTag.Brown],
+  warp: [
+    { size: 24, color: RootBeer },
+    { size: 24, color: Cream },
+    { size: 24, color: Pumpkin },
+    { size: 24, color: Cream },
+  ],
+  weft: [
+    { size: 24, color: RootBeer },
+    { size: 24, color: Cream },
+    { size: 24, color: Pumpkin },
+    { size: 24, color: Cream },
+  ],
+  scale: 16,
 };

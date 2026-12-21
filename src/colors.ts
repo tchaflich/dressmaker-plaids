@@ -1,4 +1,8 @@
-import { VanillaColorTag, VanillaFabricTag } from "./fabricsReference";
+import {
+  StylesExpandedFabricTag,
+  VanillaColorTag,
+  VanillaFabricTag,
+} from "./fabricsReference";
 import { TagMap } from "./util/tagMapToWeightsList";
 
 export type Color = {
@@ -36,6 +40,18 @@ export const Sunflower: Color = {
     [VanillaFabricTag.Playful]: 50,
     [VanillaFabricTag.Cute]: 50,
   },
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Summer]: 50,
+  },
+};
+
+export const Pumpkin: Color = {
+  code: "#FF7518",
+  tag: VanillaColorTag.Orange,
+  name: "Pumpkin",
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Autumn]: 50,
+  },
 };
 
 export const Cream: Color = {
@@ -66,4 +82,13 @@ export const Cobalt: Color = {
   code: "#2d2d7f",
   tag: VanillaColorTag.Blue,
   name: "Cobalt",
+};
+
+export const RootBeer: Color = {
+  code: "#3a160a",
+  tag: VanillaColorTag.Brown,
+  name: "Root Beer",
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Autumn]: 25,
+  },
 };

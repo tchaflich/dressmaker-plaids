@@ -122,5 +122,4 @@ export const DEFAULT_PLAID_TAGS_VANILLA: TagMap = {
 };
 export const DEFAULT_PLAID_TAGS_SE: TagMap = {
   [StylesExpandedFabricTag.Geometric]: 50,
-  [StylesExpandedFabricTag.Butch]: 25,
 };

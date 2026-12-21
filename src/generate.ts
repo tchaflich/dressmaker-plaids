@@ -8,6 +8,8 @@ import {
   Cobalt,
   Cream,
   Pomegranate,
+  Pumpkin,
+  RootBeer,
   Shadow,
   Sunflower,
   Terrestrial,
@@ -29,10 +31,10 @@ import {
   WOOL_MATERIAL_ARGS,
 } from "./fabricsReference";
 import {
+  AutumnCheck,
   BlackWatchTartan,
   BuffaloCheck,
   CarmichaelTartan,
-  SunflowerCreamCheck,
 } from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
@@ -66,6 +68,8 @@ const coordinatingFabricColors = [
   AbyssalBlue,
   Terrestrial,
   Cobalt,
+  Pumpkin,
+  RootBeer,
 ];
 
 coordinatingFabricColors.forEach((color) => {
@@ -127,8 +131,8 @@ coordinatingFabricColors.forEach((color) => {
 const plaidFabrics = [
   BuffaloCheck,
   BlackWatchTartan,
-  SunflowerCreamCheck,
   CarmichaelTartan,
+  AutumnCheck,
 ];
 
 plaidFabrics.forEach((plaid) => {

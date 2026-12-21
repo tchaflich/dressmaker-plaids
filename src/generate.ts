@@ -6,6 +6,7 @@ import { rimrafSync } from "rimraf";
 import {
   AbyssalBlue,
   Cobalt,
+  Color,
   Cream,
   Pomegranate,
   Pumpkin,
@@ -35,6 +36,7 @@ import {
   BlackWatchTartan,
   BuffaloCheck,
   CarmichaelTartan,
+  Plaid,
 } from "./plaids";
 import { getPackageVersion } from "./util/getPackageVersion";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
@@ -52,14 +54,19 @@ rimrafSync("build");
 mkdirSync("build");
 mkdirSync("build/img");
 
+/**
+ * List of promises for use later with promise.all
+ * Whenever a file is created asynchronously, add it here
+ */
 const filePromises: Array<Promise<unknown>> = [];
 
 const fabricsVanilla: Array<object> = [];
 const fabricsStylesExpanded: Array<object> = [];
 
-// set up basic color coordinating fabrics
-
-const coordinatingFabricColors = [
+/**
+ * Coordinating colors to be generated as fabrics
+ */
+const coordinatingFabricColors: Color[] = [
   Pomegranate,
   Sunflower,
   Shadow,
@@ -70,6 +77,16 @@ const coordinatingFabricColors = [
   Cobalt,
   Pumpkin,
   RootBeer,
+];
+
+/**
+ * Plaid definitions (threadcount + tags)
+ */
+const plaidFabrics: Plaid[] = [
+  BuffaloCheck,
+  BlackWatchTartan,
+  CarmichaelTartan,
+  AutumnCheck,
 ];
 
 coordinatingFabricColors.forEach((color) => {
@@ -125,15 +142,6 @@ coordinatingFabricColors.forEach((color) => {
   ];
   fabricsStylesExpanded.push(simpleColorWool);
 });
-
-// the main event - the plaids :3
-
-const plaidFabrics = [
-  BuffaloCheck,
-  BlackWatchTartan,
-  CarmichaelTartan,
-  AutumnCheck,
-];
 
 plaidFabrics.forEach((plaid) => {
   if (!plaid.colors.length) {
@@ -259,6 +267,7 @@ writeFile("./build/mod-styles-expanded.json", modStylesExpandedJson, {
   encoding: "utf-8",
 });
 
+// wait for all files to be done writing before zipping
 Promise.all(filePromises).then(() => {
   const vanillaZipName = `build/alsciaucat-plaids-vanilla-${getPackageVersion()}.zip`;
   const stylesExpandedZipName = `build/alsciaucat-plaids-styles-expanded-${getPackageVersion()}.zip`;

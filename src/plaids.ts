@@ -22,7 +22,7 @@ export type PlaidStripe = {
   color: Color;
 };
 
-type Plaid = {
+export type Plaid = {
   name: string;
   warp: Array<PlaidStripe>; // longways (left-right on the roll)
   weft: Array<PlaidStripe>; // shortways (top-bottom on the roll)
@@ -52,7 +52,7 @@ export const BuffaloCheck: Plaid = {
   scale: 20,
 };
 
-// half sett: B/24 K4 B4 K4 B4 K20 G24 K6 G24 K20 B22 K4 B/4
+// B/24 K4 B4 K4 B4 K20 G24 K6 G24 K20 B22 K4 B/4
 export const BlackWatchTartan: Plaid = {
   name: "Black Watch Tartan",
   colors: [VanillaColorTag.Green, VanillaColorTag.Blue],

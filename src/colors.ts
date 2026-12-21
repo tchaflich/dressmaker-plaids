@@ -5,10 +5,14 @@ import {
 } from "./fabricsReference";
 import { TagMap } from "./util/tagMapToWeightsList";
 
+// color names should be just whimsical enough to avoid name collisions
+// ie, we don't want to have two different "Charcoal Black Cotton" fabrics
+// colors should also not be visually indistinct from vanilla
+
 export type Color = {
   code: string; // #bada55
   tag: VanillaColorTag; // VanillaColorTag.Yellow
-  name: string; // Badass
+  name: string; // Badass (NOTE: fabric will be named "Badass Yellow Cotton/Wool")
   vanillaTags?: TagMap;
   stylesExpandedTags?: TagMap;
 };

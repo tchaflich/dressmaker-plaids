@@ -1,5 +1,5 @@
 import AdmZip from "adm-zip";
-import { clone } from "lodash";
+import { clone, uniq } from "lodash";
 import { mkdirSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { rimrafSync } from "rimraf";
@@ -96,66 +96,29 @@ const plaidFabrics: Plaid[] = [
 
 const fabricTable = new FabricTable();
 
-coordinatingFabricColors.forEach((color) => {
-  // cotton version
-  const cottonName = `${color.name} ${color.tag} Cotton`;
-  const simpleColorCotton = {
-    id: nameToId(cottonName),
-    name: cottonName,
-    fabricType: VanillaFabricType.Cotton,
-    colors: [color.tag],
-    cost: 10,
-    unlockLevel: 1,
-    tagWeights: tagMapToWeightsList({
-      ...DEFAULT_COTTON_TAGS_VANILLA,
-      ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
-    }),
-    baseFabric: COTTON_BASE_FABRIC,
-    material: { ...COTTON_MATERIAL_ARGS, color: color.code },
-  };
-  fabricsVanilla.push(clone(simpleColorCotton));
-  simpleColorCotton.tagWeights = [
-    ...simpleColorCotton.tagWeights,
-    ...tagMapToWeightsList({
-      ...DEFAULT_COTTON_TAGS_SE,
-      ...DEFAULT_PLAIN_COLOR_TAGS_SE,
-    }),
-  ];
-  fabricsStylesExpanded.push(simpleColorCotton);
-  fabricTable.addFabric("color", simpleColorCotton);
-
-  // wool version
-  const woolName = `${color.name} ${color.tag} Wool`;
-  const simpleColorWool = {
-    id: nameToId(woolName),
-    name: woolName,
-    fabricType: VanillaFabricType.Wool,
-    colors: [color.tag],
-    cost: 20,
-    unlockLevel: 1,
-    tagWeights: tagMapToWeightsList({
-      ...DEFAULT_WOOL_TAGS_VANILLA,
-      ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
-    }),
-    baseFabric: WOOL_BASE_FABRIC,
-    material: { ...WOOL_MATERIAL_ARGS, color: color.code },
-  };
-  fabricsVanilla.push(clone(simpleColorWool));
-  simpleColorWool.tagWeights = [
-    ...simpleColorWool.tagWeights,
-    ...tagMapToWeightsList({
-      ...DEFAULT_WOOL_TAGS_SE,
-      ...DEFAULT_PLAIN_COLOR_TAGS_SE,
-    }),
-  ];
-  fabricsStylesExpanded.push(simpleColorWool);
-  fabricTable.addFabric("color", simpleColorWool);
-});
+// keeps track of minimum level a color will unlock
+const colorUnlockLevelMap: { [key: string]: number } = {};
 
 plaidFabrics.forEach((plaid) => {
   if (!plaid.colors.length) {
     throw new Error(`Plaid color(s) not defined: ${plaid.name}`);
   }
+
+  // track colors in this plaid
+  const colorNames = uniq([
+    ...plaid.warp.map((thread) => thread.color.name),
+    ...plaid.weft.map((thread) => thread.color.name),
+  ]);
+  colorNames.forEach((colorName) => {
+    if (colorName in colorUnlockLevelMap) {
+      colorUnlockLevelMap[colorName] = Math.min(
+        colorUnlockLevelMap[colorName],
+        plaid.unlockLevel,
+      );
+    } else {
+      colorUnlockLevelMap[colorName] = plaid.unlockLevel;
+    }
+  });
 
   const { width, height, buffer } = generateBuffer(plaid.warp, plaid.weft);
   const filename = `${nameToId(plaid.name)}.png`;
@@ -175,7 +138,7 @@ plaidFabrics.forEach((plaid) => {
     name: cottonName,
     fabricType: VanillaFabricType.Cotton,
     colors: plaid.colors,
-    cost: 12, // set this on the plaid definition? maybe?
+    cost: 20,
     unlockLevel: plaid.unlockLevel || 1,
     tagWeights: tagMapToWeightsList({
       ...DEFAULT_COTTON_TAGS_VANILLA,
@@ -207,7 +170,7 @@ plaidFabrics.forEach((plaid) => {
     name: woolName,
     fabricType: VanillaFabricType.Wool,
     colors: plaid.colors,
-    cost: 24, // set this on the plaid definition? maybe?
+    cost: 30,
     unlockLevel: plaid.unlockLevel || 1,
     tagWeights: tagMapToWeightsList({
       ...DEFAULT_WOOL_TAGS_VANILLA,
@@ -240,6 +203,67 @@ plaidFabrics.forEach((plaid) => {
 
   fabricsStylesExpanded.push(cottonPlaidSE);
   fabricsStylesExpanded.push(woolPlaidSE);
+});
+
+coordinatingFabricColors.forEach((color) => {
+  // cotton version
+  const cottonName = `${color.name} ${color.tag} Cotton`;
+  const unlockLevel = colorUnlockLevelMap[color.name] || 0;
+  if (!unlockLevel) {
+    console.error(`Color unlock level not set - is this used? ${color.name}`);
+  }
+
+  const simpleColorCotton = {
+    id: nameToId(cottonName),
+    name: cottonName,
+    fabricType: VanillaFabricType.Cotton,
+    colors: [color.tag],
+    cost: 10,
+    unlockLevel,
+    tagWeights: tagMapToWeightsList({
+      ...DEFAULT_COTTON_TAGS_VANILLA,
+      ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
+    }),
+    baseFabric: COTTON_BASE_FABRIC,
+    material: { ...COTTON_MATERIAL_ARGS, color: color.code },
+  };
+  fabricsVanilla.push(clone(simpleColorCotton));
+  simpleColorCotton.tagWeights = [
+    ...simpleColorCotton.tagWeights,
+    ...tagMapToWeightsList({
+      ...DEFAULT_COTTON_TAGS_SE,
+      ...DEFAULT_PLAIN_COLOR_TAGS_SE,
+    }),
+  ];
+  fabricsStylesExpanded.push(simpleColorCotton);
+  fabricTable.addFabric("color", simpleColorCotton);
+
+  // wool version
+  const woolName = `${color.name} ${color.tag} Wool`;
+  const simpleColorWool = {
+    id: nameToId(woolName),
+    name: woolName,
+    fabricType: VanillaFabricType.Wool,
+    colors: [color.tag],
+    cost: 15,
+    unlockLevel,
+    tagWeights: tagMapToWeightsList({
+      ...DEFAULT_WOOL_TAGS_VANILLA,
+      ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
+    }),
+    baseFabric: WOOL_BASE_FABRIC,
+    material: { ...WOOL_MATERIAL_ARGS, color: color.code },
+  };
+  fabricsVanilla.push(clone(simpleColorWool));
+  simpleColorWool.tagWeights = [
+    ...simpleColorWool.tagWeights,
+    ...tagMapToWeightsList({
+      ...DEFAULT_WOOL_TAGS_SE,
+      ...DEFAULT_PLAIN_COLOR_TAGS_SE,
+    }),
+  ];
+  fabricsStylesExpanded.push(simpleColorWool);
+  fabricTable.addFabric("color", simpleColorWool);
 });
 
 const modVanillaJson = JSON.stringify(

@@ -30,8 +30,8 @@ export type Plaid = {
   colors: VanillaColorTag[]; // "main" colors - don't include tiny stripes
   vanillaTags?: Partial<Record<VanillaFabricTag, number>>;
   stylesExpandedTags?: Partial<Record<StylesExpandedFabricTag, number>>;
-  unlockLevel?: number;
-  scale: number;
+  unlockLevel: number; // [0-50]
+  scale: number; // small number = bigger scale
 };
 
 export const BuffaloCheck: Plaid = {
@@ -49,7 +49,7 @@ export const BuffaloCheck: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Butch]: 80,
   },
-  unlockLevel: 1,
+  unlockLevel: 2,
   scale: 20,
 };
 
@@ -113,7 +113,7 @@ export const BlackWatchTartan: Plaid = {
     [StylesExpandedFabricTag.Butch]: 25,
   },
   scale: 3,
-  unlockLevel: 5,
+  unlockLevel: 10,
 };
 
 // K/10 G64 B64 R6 B6 Y/6
@@ -145,7 +145,7 @@ export const CarmichaelTartan: Plaid = {
     { size: 64, color: Terrestrial },
   ],
   scale: 6,
-  unlockLevel: 2,
+  unlockLevel: 3,
 };
 
 export const AutumnCheck: Plaid = {
@@ -164,6 +164,7 @@ export const AutumnCheck: Plaid = {
     { size: 24, color: Cream },
   ],
   scale: 16,
+  unlockLevel: 8,
 };
 
 // DG40 DB4 DG4 DB4 DG4 DB16 DR48 DB4 DR6
@@ -207,5 +208,5 @@ export const LindsayTartan: Plaid = {
   ],
   colors: [VanillaColorTag.Green, VanillaColorTag.Red],
   scale: 8,
-  unlockLevel: 7,
+  unlockLevel: 14,
 };

@@ -44,6 +44,7 @@ import { getPackageVersion } from "./util/getPackageVersion";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
 import { nameToId } from "./util/nameToId";
 import { tagMapToWeightsList } from "./util/tagMapToWeightsList";
+import { FabricTable } from "./util/FabricTable";
 
 // -------------------------------
 // big questions:
@@ -93,6 +94,8 @@ const plaidFabrics: Plaid[] = [
   LindsayTartan,
 ];
 
+const fabricTable = new FabricTable();
+
 coordinatingFabricColors.forEach((color) => {
   // cotton version
   const cottonName = `${color.name} ${color.tag} Cotton`;
@@ -119,6 +122,7 @@ coordinatingFabricColors.forEach((color) => {
     }),
   ];
   fabricsStylesExpanded.push(simpleColorCotton);
+  fabricTable.addFabric("color", simpleColorCotton);
 
   // wool version
   const woolName = `${color.name} ${color.tag} Wool`;
@@ -145,6 +149,7 @@ coordinatingFabricColors.forEach((color) => {
     }),
   ];
   fabricsStylesExpanded.push(simpleColorWool);
+  fabricTable.addFabric("color", simpleColorWool);
 });
 
 plaidFabrics.forEach((plaid) => {
@@ -230,6 +235,8 @@ plaidFabrics.forEach((plaid) => {
 
   fabricsVanilla.push(cottonPlaidVanilla);
   fabricsVanilla.push(woolPlaidVanilla);
+  fabricTable.addFabric("plaid", cottonPlaidVanilla);
+  fabricTable.addFabric("plaid", woolPlaidVanilla);
 
   fabricsStylesExpanded.push(cottonPlaidSE);
   fabricsStylesExpanded.push(woolPlaidSE);
@@ -264,6 +271,11 @@ const modStylesExpandedJson = JSON.stringify(
   null,
   2,
 );
+
+// for adding to nexus
+writeFile("./build/fabric-table.txt", fabricTable.getBBCodeTable(), {
+  encoding: "utf-8",
+});
 
 // for debugging purposes - these will be added to the zip separately
 writeFile("./build/mod-vanilla.json", modVanillaJson, { encoding: "utf-8" });

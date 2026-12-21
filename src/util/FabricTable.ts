@@ -1,0 +1,60 @@
+type FabricType = "color" | "plaid";
+type Fabric = {
+  name: string;
+  unlockLevel: number;
+  cost: number;
+  type: FabricType;
+};
+
+export class FabricTable {
+  constructor() {
+    // nothing
+  }
+  private fabrics: Fabric[] = [];
+
+  public addFabric(type: FabricType, specs: Omit<Fabric, "type">) {
+    this.fabrics.push({
+      ...specs,
+      type,
+    });
+  }
+
+  private static fabricTypeMap: Record<FabricType, string> = {
+    color: "Plain color",
+    plaid: "Patterned",
+  };
+  public static formatFabricType(type: FabricType) {
+    return this.fabricTypeMap[type];
+  }
+
+  private static unlockRank = [
+    "Unknown",
+    "Novice",
+    "Apprentice",
+    "Journeyman",
+    "Respected",
+    "Professional",
+    "Renowned",
+    "Revered",
+    "Illustrious",
+    "Master",
+  ];
+  private static unlockSubRank = ["I", "II", "III", "IV", "V"];
+  public static formatUnlockLevel(unlockLevel: number) {
+    if (unlockLevel >= 50) {
+      return "Grandmaster";
+    }
+    const rank = Math.floor(unlockLevel / 5);
+    const subRank = unlockLevel - rank * 5;
+
+    return `${this.unlockRank[rank]} ${this.unlockSubRank[subRank]}`;
+  }
+
+  public getBBCodeTable() {
+    return `[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][/tr]${this.fabrics
+      .map((fabric) => {
+        return `[tr][td]${fabric.name}[/td][td]${FabricTable.formatFabricType(fabric.type)}[/td][td]${FabricTable.formatUnlockLevel(fabric.unlockLevel)}[/td][td]${fabric.cost}[/td][/tr]`;
+      })
+      .join("")}[/table]`;
+  }
+}

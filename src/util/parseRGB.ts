@@ -6,7 +6,7 @@ export type RGB = {
 };
 
 export const parseRGB = (str: string): RGB => {
-  if (/^#[0-9a-f]{6}/.test(str)) {
+  if (/^#[0-9a-f]{6}/i.test(str)) {
     return {
       red: parseInt(str.substring(1, 3), 16),
       green: parseInt(str.substring(3, 5), 16),

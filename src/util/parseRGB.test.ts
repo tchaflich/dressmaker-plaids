@@ -11,4 +11,11 @@ describe("parseRGB", () => {
   ])(`$hex -> ($red, $green, $blue)`, ({ hex, red, green, blue }) => {
     expect(parseRGB(hex)).toEqual({ red, green, blue });
   });
+  test("not case sensitive", () => {
+    expect(parseRGB("#fFaAbB")).toEqual({
+      red: 255,
+      green: 170,
+      blue: 187,
+    });
+  });
 });

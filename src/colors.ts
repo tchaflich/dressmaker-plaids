@@ -35,6 +35,8 @@ export const Shadow: Color = {
     [VanillaFabricTag.Gothic]: 50,
     [VanillaFabricTag.Professional]: 25,
     [VanillaFabricTag.Formal]: 25,
+    [VanillaFabricTag.Risque]: 25,
+    [VanillaFabricTag.Elegant]: 10,
   },
 };
 
@@ -57,6 +59,7 @@ export const Pumpkin: Color = {
   name: "Pumpkin",
   vanillaTags: {
     [VanillaFabricTag.Playful]: 50,
+    [VanillaFabricTag.Eclectic]: 25,
   },
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Autumn]: 50,
@@ -67,6 +70,9 @@ export const Cream: Color = {
   code: "#e6e5d0",
   tag: VanillaColorTag.White,
   name: "Cream",
+  vanillaTags: {
+    [VanillaFabricTag.Romantic]: 10,
+  },
 };
 
 export const YoungPine: Color = {
@@ -110,6 +116,7 @@ export const Oxblood: Color = {
   name: "Oxblood",
   vanillaTags: {
     [VanillaFabricTag.Professional]: 25,
+    [VanillaFabricTag.Risque]: 10,
   },
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Autumn]: 25,
@@ -155,6 +162,8 @@ export const DustyViolet: Color = {
 };
 
 // consider:
+// FG #A07C58
+// LT #A08858
 // candy purple #9E3AC3 or #7913df
 // marina #14c89d
 // dreamy #BB8ADA

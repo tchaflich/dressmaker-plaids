@@ -49,7 +49,10 @@ export const BuffaloCheck: Plaid = {
     { size: 24, color: Pomegranate },
     { size: 24, color: Shadow },
   ],
-  vanillaTags: {},
+  vanillaTags: {
+    [VanillaFabricTag.Workwear]: 80,
+    [VanillaFabricTag.Simple]: 10,
+  },
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Butch]: 80,
     [StylesExpandedFabricTag.Western]: 80,
@@ -560,6 +563,9 @@ export const CandyMadras: Plaid = {
   scale: 3,
   vanillaTags: {
     [VanillaFabricTag.Eclectic]: 50,
+  },
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Indian]: 80,
   },
 };
 

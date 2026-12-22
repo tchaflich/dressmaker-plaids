@@ -201,11 +201,12 @@ plaidFabrics.forEach((plaid) => {
 
   fabricsVanilla.push(cottonPlaidVanilla);
   fabricsVanilla.push(woolPlaidVanilla);
-  fabricTable.addFabric("plaid", cottonPlaidVanilla);
-  fabricTable.addFabric("plaid", woolPlaidVanilla);
 
   fabricsStylesExpanded.push(cottonPlaidSE);
   fabricsStylesExpanded.push(woolPlaidSE);
+
+  fabricTable.addFabric("plaid", cottonPlaidSE);
+  fabricTable.addFabric("plaid", woolPlaidSE);
 });
 
 values(coordinatingFabricColors).forEach((color) => {

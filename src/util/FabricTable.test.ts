@@ -31,8 +31,8 @@ describe("FabricTable", () => {
   describe("getBBCodeTable", () => {
     test("empty table", () => {
       const table = new FabricTable();
-      expect(table.getBBCodeTable()).toBe(
-        "[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][/tr][/table]",
+      expect(table.getBBCodeTable()).toMatchInlineSnapshot(
+        `"[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][th]Tags[/th][th]Styles Expanded Tags[/th][/tr][/table]"`,
       );
     });
     test("with fabrics", () => {
@@ -41,27 +41,57 @@ describe("FabricTable", () => {
         name: "Fake Cotton",
         unlockLevel: 0,
         cost: 20,
+        tagWeights: [],
       });
       table.addFabric("plaid", {
         name: "Fake Plaid Wool",
         unlockLevel: 2,
         cost: 40,
+        tagWeights: [],
       });
-      expect(table.getBBCodeTable()).toBe(
-        "[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][/tr][tr][td]Fake Cotton[/td][td]Plain color[/td][td]Lv 0: Unknown I[/td][td]20[/td][/tr][tr][td]Fake Plaid Wool[/td][td]Patterned[/td][td]Lv 2: Unknown III[/td][td]40[/td][/tr][/table]",
+      expect(table.getBBCodeTable()).toMatchInlineSnapshot(
+        `"[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][th]Tags[/th][th]Styles Expanded Tags[/th][/tr][tr][td]Fake Cotton[/td][td]Coordinating Color[/td][td]Lv 0: Unknown I[/td][td]20[/td][td](none)[/td][td](none)[/td][/tr][tr][td]Fake Plaid Wool[/td][td]Patterned[/td][td]Lv 2: Unknown III[/td][td]40[/td][td](none)[/td][td](none)[/td][/tr][/table]"`,
       );
     });
     test("sorts fabric: unlockLevel, type, name", () => {
       const table = new FabricTable();
-      table.addFabric("plaid", { name: "BCD Tartan", cost: 0, unlockLevel: 5 });
-      table.addFabric("plaid", { name: "ABC Plaid", cost: 0, unlockLevel: 5 });
-      table.addFabric("plaid", { name: "ZZZ Plaid", cost: 0, unlockLevel: 2 });
-      table.addFabric("color", { name: "Blue", cost: 0, unlockLevel: 2 });
-      table.addFabric("color", { name: "Red", cost: 0, unlockLevel: 2 });
-      table.addFabric("color", { name: "Green", cost: 0, unlockLevel: 1 });
-      expect(table.getBBCodeTable()).toBe(
-        "[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][/tr][tr][td]Green[/td][td]Plain color[/td][td]Lv 1: Unknown II[/td][td]0[/td][/tr][tr][td]ZZZ Plaid[/td][td]Patterned[/td][td]Lv 2: Unknown III[/td][td]0[/td][/tr][tr][td]Blue[/td][td]Plain color[/td][td]Lv 2: Unknown III[/td][td]0[/td][/tr][tr][td]Red[/td][td]Plain color[/td][td]Lv 2: Unknown III[/td][td]0[/td][/tr][tr][td]ABC Plaid[/td][td]Patterned[/td][td]Lv 5: Novice I[/td][td]0[/td][/tr][tr][td]BCD Tartan[/td][td]Patterned[/td][td]Lv 5: Novice I[/td][td]0[/td][/tr][/table]",
-      );
+      table.addFabric("plaid", {
+        name: "BCD Tartan",
+        cost: 0,
+        unlockLevel: 5,
+        tagWeights: [],
+      });
+      table.addFabric("plaid", {
+        name: "ABC Plaid",
+        cost: 0,
+        unlockLevel: 5,
+        tagWeights: [],
+      });
+      table.addFabric("plaid", {
+        name: "ZZZ Plaid",
+        cost: 0,
+        unlockLevel: 2,
+        tagWeights: [],
+      });
+      table.addFabric("color", {
+        name: "Blue",
+        cost: 0,
+        unlockLevel: 2,
+        tagWeights: [],
+      });
+      table.addFabric("color", {
+        name: "Red",
+        cost: 0,
+        unlockLevel: 2,
+        tagWeights: [],
+      });
+      table.addFabric("color", {
+        name: "Green",
+        cost: 0,
+        unlockLevel: 1,
+        tagWeights: [],
+      });
+      expect(table.getBBCodeTable()).toMatchInlineSnapshot(`"[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][th]Tags[/th][th]Styles Expanded Tags[/th][/tr][tr][td]Green[/td][td]Coordinating Color[/td][td]Lv 1: Unknown II[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]ZZZ Plaid[/td][td]Patterned[/td][td]Lv 2: Unknown III[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]Blue[/td][td]Coordinating Color[/td][td]Lv 2: Unknown III[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]Red[/td][td]Coordinating Color[/td][td]Lv 2: Unknown III[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]ABC Plaid[/td][td]Patterned[/td][td]Lv 5: Novice I[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]BCD Tartan[/td][td]Patterned[/td][td]Lv 5: Novice I[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][/table]"`);
     });
   });
 });

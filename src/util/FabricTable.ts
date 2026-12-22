@@ -1,9 +1,12 @@
+import { TagWeightsItem } from "./tagMapToWeightsList";
+
 type FabricType = "color" | "plaid";
 type Fabric = {
   name: string;
   unlockLevel: number;
   cost: number;
   type: FabricType;
+  tagWeights: Array<TagWeightsItem>;
 };
 
 /**
@@ -23,7 +26,7 @@ export class FabricTable {
   }
 
   private static fabricTypeMap: Record<FabricType, string> = {
-    color: "Plain color",
+    color: "Coordinating Color",
     plaid: "Patterned",
   };
   public static formatFabricType(type: FabricType) {
@@ -66,11 +69,28 @@ export class FabricTable {
     return a.name < b.name ? -1 : 1;
   }
 
+  public static formatTag(tag: string, weight: number) {
+    return `${tag} ${weight}`;
+  }
+
   public getBBCodeTable() {
-    return `[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][/tr]${this.fabrics
+    return `[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][th]Tags[/th][th]Styles Expanded Tags[/th][/tr]${this.fabrics
       .sort(FabricTable.compareFabrics)
       .map((fabric) => {
-        return `[tr][td]${fabric.name}[/td][td]${FabricTable.formatFabricType(fabric.type)}[/td][td]${FabricTable.formatUnlockLevel(fabric.unlockLevel)}[/td][td]${fabric.cost}[/td][/tr]`;
+        const vanillaTags = fabric.tagWeights
+          .filter(({ tag }) => !tag.startsWith("stylesexpanded."))
+          .map((item) => FabricTable.formatTag(item.tag, item.weight))
+          .join(", ");
+        const stylesExpandedTags = fabric.tagWeights
+          .filter(({ tag }) => tag.startsWith("stylesexpanded."))
+          .map((item) =>
+            FabricTable.formatTag(
+              item.tag.replace(/^stylesexpanded\./, ""),
+              item.weight,
+            ),
+          )
+          .join(", ");
+        return `[tr][td]${fabric.name}[/td][td]${FabricTable.formatFabricType(fabric.type)}[/td][td]${FabricTable.formatUnlockLevel(fabric.unlockLevel)}[/td][td]${fabric.cost}[/td][td]${vanillaTags || "(none)"}[/td][td]${stylesExpandedTags || "(none)"}[/td][/tr]`;
       })
       .join("")}[/table]`;
   }

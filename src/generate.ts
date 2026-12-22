@@ -102,7 +102,7 @@ plaidFabrics.forEach((plaid) => {
 
   const colors = uniq([
     ...plaid.warp.map((stripe) => stripe.color),
-    ...plaid.weft.map((stripe) => stripe.color),
+    ...(plaid.weft ? plaid.weft.map((stripe) => stripe.color) : []),
   ]);
 
   colors.forEach((color) => {
@@ -121,7 +121,10 @@ plaidFabrics.forEach((plaid) => {
 
   // plaid image generation
 
-  const { width, height, buffer } = generateBuffer(plaid.warp, plaid.weft);
+  const { width, height, buffer } = generateBuffer(
+    plaid.warp,
+    plaid.weftSameAsWarp ? plaid.warp : plaid.weft,
+  );
   const filename = `${nameToId(plaid.name)}.png`;
   filePromises.push(
     saveBufferToPng({

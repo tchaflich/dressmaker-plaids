@@ -14,6 +14,7 @@ import {
   Sunflower,
   Terrestrial,
   YoungPine,
+  DustyViolet,
 } from "./colors";
 import {
   StylesExpandedFabricTag,
@@ -28,14 +29,22 @@ export type PlaidStripe = {
 
 export type Plaid = {
   name: string;
-  warp: Array<PlaidStripe>; // longways (left-right on the roll)
-  weft: Array<PlaidStripe>; // shortways (top-bottom on the roll)
+  unlockLevel: number; // [0-50]
+  scale: number; // small number = bigger scale
   colors: VanillaColorTag[]; // "main" colors - don't include tiny stripes
   vanillaTags?: Partial<Record<VanillaFabricTag, number>>;
   stylesExpandedTags?: Partial<Record<StylesExpandedFabricTag, number>>;
-  unlockLevel: number; // [0-50]
-  scale: number; // small number = bigger scale
-};
+  warp: Array<PlaidStripe>; // longways (left-right on the roll)
+} & (
+  | {
+      weft: Array<PlaidStripe>; // shortways (top-bottom on the roll)
+      weftSameAsWarp?: false;
+    }
+  | {
+      weft?: undefined;
+      weftSameAsWarp: true;
+    }
+);
 
 // originally a scottish pattern, but got lumberjack'd into popularity
 export const BuffaloCheck: Plaid = {
@@ -45,10 +54,7 @@ export const BuffaloCheck: Plaid = {
     { size: 24, color: Pomegranate },
     { size: 24, color: Shadow },
   ],
-  weft: [
-    { size: 24, color: Pomegranate },
-    { size: 24, color: Shadow },
-  ],
+  weftSameAsWarp: true,
   vanillaTags: {
     [VanillaFabricTag.Workwear]: 80,
     [VanillaFabricTag.Simple]: 10,
@@ -92,32 +98,7 @@ export const BlackWatchTartan: Plaid = {
     { size: 4, color: AbyssalBlue },
     { size: 4, color: Shadow },
   ],
-  weft: [
-    { size: 24, color: AbyssalBlue },
-    { size: 4, color: Shadow },
-    { size: 4, color: AbyssalBlue },
-    { size: 4, color: Shadow },
-    { size: 4, color: AbyssalBlue },
-    { size: 24, color: Shadow },
-    { size: 24, color: YoungPine },
-    { size: 6, color: Shadow },
-    { size: 24, color: YoungPine },
-    { size: 20, color: Shadow },
-    { size: 22, color: AbyssalBlue },
-    { size: 4, color: Shadow },
-    { size: 4, color: AbyssalBlue },
-    { size: 4, color: Shadow },
-    { size: 22, color: AbyssalBlue },
-    { size: 20, color: Shadow },
-    { size: 24, color: YoungPine },
-    { size: 6, color: Shadow },
-    { size: 24, color: YoungPine },
-    { size: 24, color: Shadow },
-    { size: 4, color: AbyssalBlue },
-    { size: 4, color: Shadow },
-    { size: 4, color: AbyssalBlue },
-    { size: 4, color: Shadow },
-  ],
+  weftSameAsWarp: true,
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Butch]: 50,
   },
@@ -142,18 +123,7 @@ export const CarmichaelTartan: Plaid = {
     { size: 64, color: Cobalt },
     { size: 64, color: Terrestrial },
   ],
-  weft: [
-    { size: 10, color: Shadow },
-    { size: 64, color: Terrestrial },
-    { size: 64, color: Cobalt },
-    { size: 6, color: Pomegranate },
-    { size: 6, color: Cobalt },
-    { size: 6, color: Sunflower },
-    { size: 6, color: Cobalt },
-    { size: 6, color: Pomegranate },
-    { size: 64, color: Cobalt },
-    { size: 64, color: Terrestrial },
-  ],
+  weftSameAsWarp: true,
   scale: 6,
   unlockLevel: 3,
 };
@@ -169,12 +139,7 @@ export const AutumnCheck: Plaid = {
     { size: 24, color: Pumpkin },
     { size: 24, color: Cream },
   ],
-  weft: [
-    { size: 24, color: RootBeer },
-    { size: 24, color: Cream },
-    { size: 24, color: Pumpkin },
-    { size: 24, color: Cream },
-  ],
+  weftSameAsWarp: true,
   scale: 16,
   unlockLevel: 8,
   vanillaTags: {
@@ -208,24 +173,7 @@ export const LindsayTartan: Plaid = {
     { size: 4, color: YoungPine },
     { size: 4, color: AbyssalBlue },
   ],
-  weft: [
-    { size: 40, color: YoungPine },
-    { size: 4, color: AbyssalBlue },
-    { size: 4, color: YoungPine },
-    { size: 4, color: AbyssalBlue },
-    { size: 4, color: YoungPine },
-    { size: 16, color: AbyssalBlue },
-    { size: 48, color: Oxblood },
-    { size: 4, color: AbyssalBlue },
-    { size: 6, color: Oxblood },
-    { size: 4, color: AbyssalBlue },
-    { size: 48, color: Oxblood },
-    { size: 16, color: AbyssalBlue },
-    { size: 4, color: YoungPine },
-    { size: 4, color: AbyssalBlue },
-    { size: 4, color: YoungPine },
-    { size: 4, color: AbyssalBlue },
-  ],
+  weftSameAsWarp: true,
   colors: [VanillaColorTag.Green, VanillaColorTag.Red],
   scale: 8,
   unlockLevel: 14,
@@ -253,20 +201,7 @@ export const AngleBlue: Plaid = {
     { size: 30, color: Shadow },
     { size: 16, color: RainyDay },
   ],
-  weft: [
-    { size: 6, color: Cream },
-    { size: 6, color: RainyDay },
-    { size: 6, color: Cream },
-    { size: 6, color: RainyDay },
-    { size: 6, color: Cream },
-    { size: 16, color: RainyDay },
-    { size: 30, color: Shadow },
-    { size: 56, color: RainyDay },
-    { size: 6, color: Cream },
-    { size: 56, color: RainyDay },
-    { size: 30, color: Shadow },
-    { size: 16, color: RainyDay },
-  ],
+  weftSameAsWarp: true,
   colors: [VanillaColorTag.Blue],
   vanillaTags: {
     [VanillaFabricTag.Playful]: 25,
@@ -287,12 +222,7 @@ export const SpringTattersall: Plaid = {
     { size: 4, color: Terrestrial },
     { size: 26, color: Cream },
   ],
-  weft: [
-    { size: 4, color: YoungPine },
-    { size: 26, color: Cream },
-    { size: 4, color: Terrestrial },
-    { size: 26, color: Cream },
-  ],
+  weftSameAsWarp: true,
   colors: [VanillaColorTag.White, VanillaColorTag.Green],
   unlockLevel: 2,
   scale: 12,
@@ -397,10 +327,7 @@ export const MonochromeWindowpanePlaid: Plaid = {
     { size: 4, color: Cream },
     { size: 92, color: Shadow },
   ],
-  weft: [
-    { size: 4, color: Cream },
-    { size: 92, color: Shadow },
-  ],
+  weftSameAsWarp: true,
 };
 
 // trans rights
@@ -420,20 +347,7 @@ export const BubblegumPlaid: Plaid = {
     { size: 4, color: Cream },
     { size: 4, color: Cuttlefish },
   ],
-  weft: [
-    { size: 48, color: Cream },
-    { size: 4, color: Ibis },
-    { size: 4, color: Cream },
-    { size: 48, color: Ibis },
-    { size: 4, color: Cream },
-    { size: 4, color: Ibis },
-    { size: 48, color: Cream },
-    { size: 4, color: Cuttlefish },
-    { size: 4, color: Cream },
-    { size: 48, color: Cuttlefish },
-    { size: 4, color: Cream },
-    { size: 4, color: Cuttlefish },
-  ],
+  weftSameAsWarp: true,
   colors: [VanillaColorTag.White, VanillaColorTag.Pink, VanillaColorTag.Blue],
   unlockLevel: 20,
   scale: 10,
@@ -453,16 +367,7 @@ export const MacLeodTartan: Plaid = {
     { size: 32, color: Shadow },
     { size: 4, color: Sunflower },
   ],
-  weft: [
-    { size: 32, color: Shadow },
-    { size: 4, color: Sunflower },
-    { size: 32, color: Shadow },
-    { size: 48, color: Sunflower },
-    { size: 4, color: Pomegranate },
-    { size: 48, color: Sunflower },
-    { size: 32, color: Shadow },
-    { size: 4, color: Sunflower },
-  ],
+  weftSameAsWarp: true,
   colors: [VanillaColorTag.Yellow],
   unlockLevel: 6,
   scale: 10,
@@ -480,12 +385,7 @@ export const MasuKoushiCheck: Plaid = {
     { size: 32, color: RainyDay },
     { size: 4, color: Cream },
   ],
-  weft: [
-    { size: 32, color: AbyssalBlue },
-    { size: 4, color: Cream },
-    { size: 32, color: RainyDay },
-    { size: 4, color: Cream },
-  ],
+  weftSameAsWarp: true,
   colors: [VanillaColorTag.Blue],
   unlockLevel: 12,
   scale: 18,
@@ -591,24 +491,7 @@ export const DarkPinkPlaid: Plaid = {
     { size: 8, color: Shadow },
     { size: 4, color: Cream },
   ],
-  weft: [
-    { size: 40, color: Shadow },
-    { size: 4, color: Cream },
-    { size: 8, color: Shadow },
-    { size: 4, color: Ibis },
-    { size: 4, color: Shadow },
-
-    { size: 18, color: Ibis },
-    { size: 2, color: Shadow },
-    { size: 2, color: Ibis },
-    { size: 2, color: Shadow },
-    { size: 18, color: Ibis },
-
-    { size: 4, color: Shadow },
-    { size: 4, color: Ibis },
-    { size: 8, color: Shadow },
-    { size: 4, color: Cream },
-  ],
+  weftSameAsWarp: true,
   colors: [VanillaColorTag.Pink],
   unlockLevel: 2,
   scale: 10,
@@ -619,4 +502,51 @@ export const DarkPinkPlaid: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Lolita]: 25,
   },
+};
+
+// --- WIP ---
+
+// original composite of the idea of "those pants every punk wore in the 90s"
+export const PunkPantsPlaid: Plaid = {
+  name: "[PLACEHOLDER] Punk Pants Plaid",
+  warp: [
+    { size: 2, color: Cream },
+    { size: 36, color: Pomegranate },
+    { size: 4, color: Shadow },
+    { size: 4, color: Pomegranate },
+    { size: 2, color: Cream },
+    { size: 4, color: Pomegranate },
+    { size: 12, color: Shadow },
+    { size: 4, color: Pomegranate },
+    { size: 12, color: Shadow },
+    { size: 4, color: Pomegranate },
+    { size: 2, color: Cream },
+    { size: 4, color: Pomegranate },
+    { size: 4, color: Shadow },
+    { size: 36, color: Pomegranate },
+  ],
+  weftSameAsWarp: true,
+  colors: [VanillaColorTag.Red],
+  unlockLevel: 5,
+  scale: 6,
+};
+
+// i can't believe it's not burberry!
+// K24, W24, K24, LT84, R8
+export const NotBurberry: Plaid = {
+  weftSameAsWarp: true,
+  name: "[PLACEHOLDER] Not Burberry",
+  warp: [
+    { size: 24, color: Shadow },
+    { size: 24, color: Cream },
+    { size: 24, color: Shadow },
+    { size: 84, color: DustyViolet },
+    { size: 8, color: Oxblood },
+    { size: 84, color: DustyViolet },
+    { size: 24, color: Shadow },
+    { size: 24, color: Cream },
+  ],
+  colors: [VanillaColorTag.Purple],
+  unlockLevel: 15,
+  scale: 5,
 };

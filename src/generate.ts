@@ -1,23 +1,9 @@
 import AdmZip from "adm-zip";
-import { clone, uniq } from "lodash";
+import { clone, uniq, values } from "lodash";
 import { mkdirSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { rimrafSync } from "rimraf";
-import {
-  AbyssalBlue,
-  Cobalt,
-  Color,
-  Cream,
-  Oxblood,
-  Pomegranate,
-  Pumpkin,
-  RainyDay,
-  RootBeer,
-  Shadow,
-  Sunflower,
-  Terrestrial,
-  YoungPine,
-} from "./colors";
+import { Color } from "./colors";
 import {
   COTTON_BASE_FABRIC,
   COTTON_MATERIAL_ARGS,
@@ -37,8 +23,11 @@ import {
   AngleBlue,
   AutumnCheck,
   BlackWatchTartan,
+  BubblegumPlaid,
   BuffaloCheck,
+  CandyMadras,
   CarmichaelTartan,
+  DarkPinkPlaid,
   LindsayTartan,
   MacLeodTartan,
   MarketMadras,
@@ -73,23 +62,11 @@ const filePromises: Array<Promise<unknown>> = [];
 const fabricsVanilla: Array<object> = [];
 const fabricsStylesExpanded: Array<object> = [];
 
-/**
- * Coordinating colors to be generated as fabrics
- */
-const coordinatingFabricColors: Color[] = [
-  Pomegranate,
-  Sunflower,
-  Shadow,
-  YoungPine,
-  Cream,
-  AbyssalBlue,
-  Terrestrial,
-  Cobalt,
-  Pumpkin,
-  RootBeer,
-  Oxblood,
-  RainyDay,
-];
+// keeps track of colors that are actually used
+const coordinatingFabricColors: { [key: string]: Color } = {};
+
+// keeps track of minimum level a color will unlock
+const colorUnlockLevelMap: { [key: string]: number } = {};
 
 /**
  * Plaid definitions (threadcount + tags)
@@ -106,36 +83,43 @@ const plaidFabrics: Plaid[] = [
   MonochromeWindowpanePlaid,
   MacLeodTartan,
   MasuKoushiCheck,
+  BubblegumPlaid,
+  CandyMadras,
+  DarkPinkPlaid,
 ];
 
 const fabricTable = new FabricTable();
-
-// keeps track of minimum level a color will unlock
-const colorUnlockLevelMap: { [key: string]: number } = {};
 
 plaidFabrics.forEach((plaid) => {
   if (!plaid.colors.length) {
     throw new Error(`Plaid color(s) not defined: ${plaid.name}`);
   }
+  if (!plaid.unlockLevel) {
+    console.warn(`Plaid has no unlock level set: ${plaid.name}`);
+  }
 
-  // ensure coordinating colors exist
-  // todo
+  // coordinating colors
 
-  // track colors in this plaid
-  const colorNames = uniq([
-    ...plaid.warp.map((thread) => thread.color.name),
-    ...plaid.weft.map((thread) => thread.color.name),
+  const colors = uniq([
+    ...plaid.warp.map((stripe) => stripe.color),
+    ...plaid.weft.map((stripe) => stripe.color),
   ]);
-  colorNames.forEach((colorName) => {
-    if (colorName in colorUnlockLevelMap) {
-      colorUnlockLevelMap[colorName] = Math.min(
-        colorUnlockLevelMap[colorName],
+
+  colors.forEach((color) => {
+    if (color.name in colorUnlockLevelMap) {
+      colorUnlockLevelMap[color.name] = Math.min(
+        colorUnlockLevelMap[color.name],
         plaid.unlockLevel,
       );
     } else {
-      colorUnlockLevelMap[colorName] = plaid.unlockLevel;
+      colorUnlockLevelMap[color.name] = plaid.unlockLevel;
+    }
+    if (!(color.name in coordinatingFabricColors)) {
+      coordinatingFabricColors[color.name] = color;
     }
   });
+
+  // plaid image generation
 
   const { width, height, buffer } = generateBuffer(plaid.warp, plaid.weft);
   const filename = `${nameToId(plaid.name)}.png`;
@@ -148,6 +132,8 @@ plaidFabrics.forEach((plaid) => {
       filename: `build/img/${filename}`,
     }),
   );
+
+  // fabric json
 
   const cottonName = `${plaid.name} Cotton`;
   const cottonPlaidVanilla = {
@@ -222,7 +208,7 @@ plaidFabrics.forEach((plaid) => {
   fabricsStylesExpanded.push(woolPlaidSE);
 });
 
-coordinatingFabricColors.forEach((color) => {
+values(coordinatingFabricColors).forEach((color) => {
   // cotton version
   const cottonName = `${color.name} ${color.tag} Cotton`;
   const unlockLevel = colorUnlockLevelMap[color.name] || 0;
@@ -240,6 +226,7 @@ coordinatingFabricColors.forEach((color) => {
     tagWeights: tagMapToWeightsList({
       ...DEFAULT_COTTON_TAGS_VANILLA,
       ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
+      ...color.vanillaTags,
     }),
     baseFabric: COTTON_BASE_FABRIC,
     material: { ...COTTON_MATERIAL_ARGS, color: color.code },
@@ -250,6 +237,7 @@ coordinatingFabricColors.forEach((color) => {
     ...tagMapToWeightsList({
       ...DEFAULT_COTTON_TAGS_SE,
       ...DEFAULT_PLAIN_COLOR_TAGS_SE,
+      ...color.stylesExpandedTags,
     }),
   ];
   fabricsStylesExpanded.push(simpleColorCotton);
@@ -267,6 +255,7 @@ coordinatingFabricColors.forEach((color) => {
     tagWeights: tagMapToWeightsList({
       ...DEFAULT_WOOL_TAGS_VANILLA,
       ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
+      ...color.vanillaTags,
     }),
     baseFabric: WOOL_BASE_FABRIC,
     material: { ...WOOL_MATERIAL_ARGS, color: color.code },
@@ -277,6 +266,7 @@ coordinatingFabricColors.forEach((color) => {
     ...tagMapToWeightsList({
       ...DEFAULT_WOOL_TAGS_SE,
       ...DEFAULT_PLAIN_COLOR_TAGS_SE,
+      ...color.stylesExpandedTags,
     }),
   ];
   fabricsStylesExpanded.push(simpleColorWool);
@@ -313,7 +303,7 @@ const modStylesExpandedJson = JSON.stringify(
   2,
 );
 
-// for adding to nexus
+// BBCode table for adding to nexus mod description
 writeFile("./build/fabric-table.txt", fabricTable.getBBCodeTable(), {
   encoding: "utf-8",
 });

@@ -7,6 +7,8 @@ export const nameToId = (name: string) => {
   return name
     .toLocaleLowerCase()
     .normalize("NFD")
-    .replace(/ /g, "-")
-    .replace(/[^a-z0-9-]/g, "");
+    .replace(/[^a-z0-9 ]/g, "")
+    .split(/[^a-z0-9]+/gi)
+    .filter((a) => a)
+    .join("-");
 };

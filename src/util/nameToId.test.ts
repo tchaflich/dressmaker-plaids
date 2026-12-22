@@ -12,9 +12,9 @@ describe("nameToId", () => {
     expect(nameToId("#hashtag's!!?!@#$%^&*()_")).toEqual("hashtags");
   });
   test("converts everything to lowercase", () => {
-    expect(nameToId("asdfASDFasdfAsDf")).toEqual("asdfasdfasdfasdf");
+    expect(nameToId("sPonGe BoB CAsE")).toEqual("sponge-bob-case");
   });
-  test("converts non-ascii characters but locale sensitive-ish", () => {
-    expect(nameToId("Émil's plaid")).toEqual("emils-plaid");
+  test("whitespace around hyphens is removed (foo - bar) -> (foo-bar)", () => {
+    expect(nameToId("teapot - little, stout")).toEqual("teapot-little-stout");
   });
 });

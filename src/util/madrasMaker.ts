@@ -1,18 +1,8 @@
 import { sample } from "lodash";
-import {
-  Cobalt,
-  Color,
-  Cream,
-  Oxblood,
-  Pomegranate,
-  Pumpkin,
-  RainyDay,
-  RootBeer,
-  Sunflower,
-  Terrestrial,
-} from "../colors";
+import { Color } from "../colors";
 import { PlaidStripe } from "../plaids";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const generateMadras = (colors: Color[], targetSize: number) => {
   const warp: PlaidStripe[] = [];
   const weft: PlaidStripe[] = [];
@@ -74,23 +64,7 @@ const generateMadras = (colors: Color[], targetSize: number) => {
   });
 };
 
-generateMadras(
-  [
-    Sunflower,
-    Sunflower,
-    Sunflower,
-    Cream,
-    Cream,
-    Cream,
-    Pomegranate,
-    Pomegranate,
-    Pumpkin,
-    Pumpkin,
-    Terrestrial,
-    Cobalt,
-    RootBeer,
-    RainyDay,
-    Oxblood,
-  ],
-  300,
-);
+// generateMadras(
+//   [Cream],
+//   300,
+// );

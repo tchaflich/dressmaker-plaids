@@ -367,4 +367,113 @@ export const MarketMadras: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Indian]: 80,
   },
+  vanillaTags: {
+    [VanillaFabricTag.Eclectic]: 50,
+  },
+};
+
+// not really complex enough to be considered "a design"
+// but I did think of it myself
+export const MonochromeWindowpanePlaid: Plaid = {
+  name: "Monochrome Windowpane Plaid",
+  colors: [VanillaColorTag.Black],
+  unlockLevel: 16,
+  scale: 18,
+  vanillaTags: {
+    [VanillaFabricTag.Formal]: 50,
+    [VanillaFabricTag.Professional]: 50,
+  },
+  warp: [
+    { size: 4, color: Cream },
+    { size: 80, color: Shadow },
+  ],
+  weft: [
+    { size: 4, color: Cream },
+    { size: 80, color: Shadow },
+  ],
+};
+
+// todo: figure out this one
+// const generateCandyStripes = (color: Color): PlaidStripe[] => {
+//   return [
+//     { size: 48, color: Cream },
+//     { size: 4, color: color },
+//     { size: 4, color: Cream },
+//     { size: 48, color: color },
+//     { size: 4, color: Cream },
+//     { size: 4, color: color },
+//   ];
+// };
+// export const TBNPlaid: Plaid = {
+//   name: "Placeholder name 1",
+//   warp: [
+//     ...generateCandyStripes(Pomegranate),
+//     ...generateCandyStripes(Cobalt),
+//     ...generateCandyStripes(Pumpkin),
+//     ...generateCandyStripes(Terrestrial),
+//   ],
+//   weft: [
+//     ...generateCandyStripes(Pomegranate),
+//     ...generateCandyStripes(Cobalt),
+//     ...generateCandyStripes(Pumpkin),
+//     ...generateCandyStripes(Terrestrial),
+//   ],
+//   colors: [VanillaColorTag.White, VanillaColorTag.Orange], // tbd
+//   unlockLevel: 14,
+//   scale: 8,
+// };
+
+// clan dress tartan, aka "loud macleod"
+// K/32 Y4 K32 Y48 R/4
+export const MacLeodTartan: Plaid = {
+  name: "MacLeod Tartan",
+  warp: [
+    { size: 32, color: Shadow },
+    { size: 4, color: Sunflower },
+    { size: 32, color: Shadow },
+    { size: 48, color: Sunflower },
+    { size: 4, color: Pomegranate },
+    { size: 48, color: Sunflower },
+    { size: 32, color: Shadow },
+    { size: 4, color: Sunflower },
+  ],
+  weft: [
+    { size: 32, color: Shadow },
+    { size: 4, color: Sunflower },
+    { size: 32, color: Shadow },
+    { size: 48, color: Sunflower },
+    { size: 4, color: Pomegranate },
+    { size: 48, color: Sunflower },
+    { size: 32, color: Shadow },
+    { size: 4, color: Sunflower },
+  ],
+  colors: [VanillaColorTag.Yellow],
+  unlockLevel: 6,
+  scale: 10,
+  vanillaTags: {
+    [VanillaFabricTag.Eclectic]: 50,
+  },
+};
+
+// Matsusaka city pattern 松阪木綿 枡格子
+export const MasuKoushiCheck: Plaid = {
+  name: "Masu-Koushi Check",
+  warp: [
+    { size: 32, color: AbyssalBlue },
+    { size: 4, color: Cream },
+    { size: 32, color: RainyDay },
+    { size: 4, color: Cream },
+  ],
+  weft: [
+    { size: 32, color: AbyssalBlue },
+    { size: 4, color: Cream },
+    { size: 32, color: RainyDay },
+    { size: 4, color: Cream },
+  ],
+  colors: [VanillaColorTag.Blue],
+  unlockLevel: 12,
+  scale: 18,
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Asian]: 50,
+  },
 };

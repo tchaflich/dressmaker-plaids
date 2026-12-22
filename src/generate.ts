@@ -40,15 +40,18 @@ import {
   BuffaloCheck,
   CarmichaelTartan,
   LindsayTartan,
+  MacLeodTartan,
+  MarketMadras,
+  MasuKoushiCheck,
+  MonochromeWindowpanePlaid,
   Plaid,
   SpringTattersall,
-  MarketMadras,
 } from "./plaids";
+import { FabricTable } from "./util/FabricTable";
 import { getPackageVersion } from "./util/getPackageVersion";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
 import { nameToId } from "./util/nameToId";
 import { tagMapToWeightsList } from "./util/tagMapToWeightsList";
-import { FabricTable } from "./util/FabricTable";
 
 // -------------------------------
 // big questions:
@@ -100,6 +103,9 @@ const plaidFabrics: Plaid[] = [
   AngleBlue,
   SpringTattersall,
   MarketMadras,
+  MonochromeWindowpanePlaid,
+  MacLeodTartan,
+  MasuKoushiCheck,
 ];
 
 const fabricTable = new FabricTable();

@@ -44,7 +44,6 @@ import { tagMapToWeightsList } from "./util/tagMapToWeightsList";
 
 // -------------------------------
 // big questions:
-// how tall is the fabric in pixels? how do I do repeats better?
 // do the tags have the same code for internationalized versions?
 // how do I make a texture map? do I have to?
 // -------------------------------

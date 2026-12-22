@@ -1,9 +1,8 @@
 import AdmZip from "adm-zip";
-import { clone, uniq, values } from "lodash";
+import { clone } from "lodash";
 import { mkdirSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { rimrafSync } from "rimraf";
-import { Color } from "./colors";
 import {
   COTTON_BASE_FABRIC,
   COTTON_MATERIAL_ARGS,
@@ -36,6 +35,7 @@ import {
   Plaid,
   SpringTattersall,
 } from "./plaids";
+import { ColorTracker } from "./util/ColorTracker";
 import { FabricTable } from "./util/FabricTable";
 import { getPackageVersion } from "./util/getPackageVersion";
 import { generateBuffer, saveBufferToPng } from "./util/makeImage";
@@ -62,12 +62,6 @@ const filePromises: Array<Promise<unknown>> = [];
 const fabricsVanilla: Array<object> = [];
 const fabricsStylesExpanded: Array<object> = [];
 
-// keeps track of colors that are actually used
-const coordinatingFabricColors: { [key: string]: Color } = {};
-
-// keeps track of minimum level a color will unlock
-const colorUnlockLevelMap: { [key: string]: number } = {};
-
 /**
  * Plaid definitions (threadcount + tags)
  */
@@ -89,35 +83,17 @@ const plaidFabrics: Plaid[] = [
 ];
 
 const fabricTable = new FabricTable();
+const colorTracker = new ColorTracker();
 
 plaidFabrics.forEach((plaid) => {
   if (!plaid.colors.length) {
     throw new Error(`Plaid color(s) not defined: ${plaid.name}`);
   }
   if (!plaid.unlockLevel) {
-    console.warn(`Plaid has no unlock level set: ${plaid.name}`);
+    console.warn(`Plaid unlock level zero or not set: ${plaid.name}`);
   }
 
-  // coordinating colors
-
-  const colors = uniq([
-    ...plaid.warp.map((stripe) => stripe.color),
-    ...(plaid.weft ? plaid.weft.map((stripe) => stripe.color) : []),
-  ]);
-
-  colors.forEach((color) => {
-    if (color.name in colorUnlockLevelMap) {
-      colorUnlockLevelMap[color.name] = Math.min(
-        colorUnlockLevelMap[color.name],
-        plaid.unlockLevel,
-      );
-    } else {
-      colorUnlockLevelMap[color.name] = plaid.unlockLevel;
-    }
-    if (!(color.name in coordinatingFabricColors)) {
-      coordinatingFabricColors[color.name] = color;
-    }
-  });
+  colorTracker.addPlaid(plaid);
 
   // plaid image generation
 
@@ -212,12 +188,11 @@ plaidFabrics.forEach((plaid) => {
   fabricTable.addFabric("plaid", woolPlaidSE);
 });
 
-values(coordinatingFabricColors).forEach((color) => {
+colorTracker.getColors().forEach((color) => {
   // cotton version
   const cottonName = `${color.name} ${color.tag} Cotton`;
-  const unlockLevel = colorUnlockLevelMap[color.name] || 0;
-  if (!unlockLevel) {
-    console.error(`Color unlock level not set - is this used? ${color.name}`);
+  if (!color.unlockLevel) {
+    console.error(`Color unlock level zero or not set: ${color.name}`);
   }
 
   const simpleColorCotton = {
@@ -226,7 +201,7 @@ values(coordinatingFabricColors).forEach((color) => {
     fabricType: VanillaFabricType.Cotton,
     colors: [color.tag],
     cost: 10,
-    unlockLevel,
+    unlockLevel: color.unlockLevel,
     tagWeights: tagMapToWeightsList({
       ...DEFAULT_COTTON_TAGS_VANILLA,
       ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,
@@ -255,7 +230,7 @@ values(coordinatingFabricColors).forEach((color) => {
     fabricType: VanillaFabricType.Wool,
     colors: [color.tag],
     cost: 15,
-    unlockLevel,
+    unlockLevel: color.unlockLevel,
     tagWeights: tagMapToWeightsList({
       ...DEFAULT_WOOL_TAGS_VANILLA,
       ...DEFAULT_PLAIN_COLOR_TAGS_VANILLA,

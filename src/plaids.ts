@@ -31,7 +31,7 @@ export type Plaid = {
   name: string;
   unlockLevel: number; // [0-50]
   scale: number; // small number = bigger scale
-  colors: VanillaColorTag[]; // "main" colors - don't include tiny stripes
+  colors: VanillaColorTag[]; // "main" colors - don't include tiny stripes, aim for 1, max 3
   vanillaTags?: Partial<Record<VanillaFabricTag, number>>;
   stylesExpandedTags?: Partial<Record<StylesExpandedFabricTag, number>>;
   warp: Array<PlaidStripe>; // longways (left-right on the roll)

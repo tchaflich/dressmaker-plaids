@@ -9,6 +9,8 @@ import {
   RainyDay,
   RootBeer,
   Shadow,
+  Cuttlefish,
+  Ibis,
   Sunflower,
   Terrestrial,
   YoungPine,
@@ -226,6 +228,7 @@ export const LindsayTartan: Plaid = {
   unlockLevel: 14,
   vanillaTags: {
     [VanillaFabricTag.Professional]: 25,
+    [VanillaFabricTag.Elegant]: 10,
   },
 };
 
@@ -265,6 +268,7 @@ export const AngleBlue: Plaid = {
   vanillaTags: {
     [VanillaFabricTag.Playful]: 25,
     [VanillaFabricTag.Daywear]: 50,
+    [VanillaFabricTag.Elegant]: 10,
   },
   scale: 10,
   unlockLevel: 18,
@@ -291,6 +295,9 @@ export const SpringTattersall: Plaid = {
   scale: 12,
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Spring]: 80,
+  },
+  vanillaTags: {
+    [VanillaFabricTag.Professional]: 10,
   },
 };
 
@@ -385,43 +392,49 @@ export const MonochromeWindowpanePlaid: Plaid = {
   },
   warp: [
     { size: 4, color: Cream },
-    { size: 80, color: Shadow },
+    { size: 92, color: Shadow },
   ],
   weft: [
     { size: 4, color: Cream },
-    { size: 80, color: Shadow },
+    { size: 92, color: Shadow },
   ],
 };
 
-// todo: figure out this one
-// const generateCandyStripes = (color: Color): PlaidStripe[] => {
-//   return [
-//     { size: 48, color: Cream },
-//     { size: 4, color: color },
-//     { size: 4, color: Cream },
-//     { size: 48, color: color },
-//     { size: 4, color: Cream },
-//     { size: 4, color: color },
-//   ];
-// };
-// export const TBNPlaid: Plaid = {
-//   name: "Placeholder name 1",
-//   warp: [
-//     ...generateCandyStripes(Pomegranate),
-//     ...generateCandyStripes(Cobalt),
-//     ...generateCandyStripes(Pumpkin),
-//     ...generateCandyStripes(Terrestrial),
-//   ],
-//   weft: [
-//     ...generateCandyStripes(Pomegranate),
-//     ...generateCandyStripes(Cobalt),
-//     ...generateCandyStripes(Pumpkin),
-//     ...generateCandyStripes(Terrestrial),
-//   ],
-//   colors: [VanillaColorTag.White, VanillaColorTag.Orange], // tbd
-//   unlockLevel: 14,
-//   scale: 8,
-// };
+// trans rights
+export const BubblegumPlaid: Plaid = {
+  name: "Bubblegum Plaid",
+  warp: [
+    { size: 48, color: Cream },
+    { size: 4, color: Ibis },
+    { size: 4, color: Cream },
+    { size: 48, color: Ibis },
+    { size: 4, color: Cream },
+    { size: 4, color: Ibis },
+    { size: 48, color: Cream },
+    { size: 4, color: Cuttlefish },
+    { size: 4, color: Cream },
+    { size: 48, color: Cuttlefish },
+    { size: 4, color: Cream },
+    { size: 4, color: Cuttlefish },
+  ],
+  weft: [
+    { size: 48, color: Cream },
+    { size: 4, color: Ibis },
+    { size: 4, color: Cream },
+    { size: 48, color: Ibis },
+    { size: 4, color: Cream },
+    { size: 4, color: Ibis },
+    { size: 48, color: Cream },
+    { size: 4, color: Cuttlefish },
+    { size: 4, color: Cream },
+    { size: 48, color: Cuttlefish },
+    { size: 4, color: Cream },
+    { size: 4, color: Cuttlefish },
+  ],
+  colors: [VanillaColorTag.White, VanillaColorTag.Pink, VanillaColorTag.Blue],
+  unlockLevel: 20,
+  scale: 10,
+};
 
 // clan dress tartan, aka "loud macleod"
 // K/32 Y4 K32 Y48 R/4
@@ -475,5 +488,129 @@ export const MasuKoushiCheck: Plaid = {
   scale: 18,
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Asian]: 50,
+  },
+};
+
+export const CandyMadras: Plaid = {
+  name: "Candy Madras",
+  warp: [
+    { size: 16, color: Cuttlefish },
+    { size: 18, color: Cream },
+    { size: 22, color: Ibis },
+    { size: 4, color: Cobalt },
+    { size: 2, color: Cuttlefish },
+    { size: 10, color: Ibis },
+    { size: 4, color: Cuttlefish },
+    { size: 4, color: Ibis },
+    { size: 16, color: Cuttlefish },
+    { size: 12, color: Cobalt },
+    { size: 4, color: Cream },
+    { size: 14, color: Ibis },
+    { size: 4, color: Cuttlefish },
+    { size: 20, color: Cream },
+    { size: 12, color: Cuttlefish },
+    { size: 22, color: Ibis },
+    { size: 10, color: Cream },
+    { size: 18, color: Pomegranate },
+    { size: 10, color: Ibis },
+    { size: 14, color: Cuttlefish },
+    { size: 14, color: Cream },
+    { size: 2, color: Cuttlefish },
+    { size: 6, color: Ibis },
+    { size: 2, color: Cream },
+    { size: 6, color: Pomegranate },
+    { size: 6, color: Ibis },
+    { size: 8, color: Cuttlefish },
+    { size: 4, color: Ibis },
+    { size: 16, color: Cobalt },
+  ],
+  weft: [
+    { size: 6, color: Cuttlefish },
+    { size: 4, color: Cream },
+    { size: 8, color: Ibis },
+    { size: 18, color: Cream },
+    { size: 14, color: Pomegranate },
+    { size: 10, color: Cream },
+    { size: 6, color: Pomegranate },
+    { size: 18, color: Cobalt },
+    { size: 4, color: Cuttlefish },
+    { size: 12, color: Cobalt },
+    { size: 2, color: Cuttlefish },
+    { size: 8, color: Pomegranate },
+    { size: 6, color: Cream },
+    { size: 8, color: Cobalt },
+    { size: 18, color: Pomegranate },
+    { size: 2, color: Cobalt },
+    { size: 6, color: Pomegranate },
+    { size: 12, color: Ibis },
+    { size: 16, color: Cream },
+    { size: 10, color: Cobalt },
+    { size: 10, color: Ibis },
+    { size: 6, color: Cream },
+    { size: 20, color: Cuttlefish },
+    { size: 8, color: Pomegranate },
+    { size: 8, color: Ibis },
+    { size: 14, color: Pomegranate },
+    { size: 10, color: Cuttlefish },
+    { size: 18, color: Cobalt },
+    { size: 18, color: Cuttlefish },
+  ],
+  colors: [VanillaColorTag.White],
+  unlockLevel: 21,
+  scale: 3,
+  vanillaTags: {
+    [VanillaFabricTag.Eclectic]: 50,
+  },
+};
+
+// inspired by assorted pink gothic lolita plaids
+// eyeballed from google image results
+export const DarkPinkPlaid: Plaid = {
+  name: "Dark Pink Plaid",
+  warp: [
+    { size: 40, color: Shadow },
+    { size: 4, color: Cream },
+    { size: 8, color: Shadow },
+    { size: 4, color: Ibis },
+    { size: 4, color: Shadow },
+
+    { size: 18, color: Ibis },
+    { size: 2, color: Shadow },
+    { size: 2, color: Ibis },
+    { size: 2, color: Shadow },
+    { size: 18, color: Ibis },
+
+    { size: 4, color: Shadow },
+    { size: 4, color: Ibis },
+    { size: 8, color: Shadow },
+    { size: 4, color: Cream },
+  ],
+  weft: [
+    { size: 40, color: Shadow },
+    { size: 4, color: Cream },
+    { size: 8, color: Shadow },
+    { size: 4, color: Ibis },
+    { size: 4, color: Shadow },
+
+    { size: 18, color: Ibis },
+    { size: 2, color: Shadow },
+    { size: 2, color: Ibis },
+    { size: 2, color: Shadow },
+    { size: 18, color: Ibis },
+
+    { size: 4, color: Shadow },
+    { size: 4, color: Ibis },
+    { size: 8, color: Shadow },
+    { size: 4, color: Cream },
+  ],
+  colors: [VanillaColorTag.Pink],
+  unlockLevel: 2,
+  scale: 10,
+  vanillaTags: {
+    [VanillaFabricTag.Gothic]: 50,
+    [VanillaFabricTag.Cute]: 80,
+  },
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Lolita]: 25,
   },
 };

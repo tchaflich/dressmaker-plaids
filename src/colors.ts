@@ -124,3 +124,38 @@ export const RainyDay: Color = {
     [VanillaFabricTag.Professional]: 10,
   },
 };
+
+// named with colorKit
+export const Ibis: Color = {
+  code: "#F5B0BD",
+  name: "Ibis",
+  tag: VanillaColorTag.Pink,
+  vanillaTags: {
+    [VanillaFabricTag.Cute]: 80,
+  },
+};
+
+// named with colorKit
+export const Cuttlefish: Color = {
+  code: "#79bcc2",
+  name: "Cuttlefish",
+  tag: VanillaColorTag.Blue,
+  vanillaTags: {
+    [VanillaFabricTag.Cute]: 80,
+  },
+};
+
+export const DustyViolet: Color = {
+  code: "#b090c7",
+  name: "Dusty Violet",
+  tag: VanillaColorTag.Purple,
+  vanillaTags: {
+    [VanillaFabricTag.Cute]: 50,
+  },
+};
+
+// consider:
+// candy purple #9E3AC3 or #7913df
+// marina #14c89d
+// dreamy #BB8ADA
+// cotton abstract pastel splashes: #d9b1ba, #c4cdcc, #c5d2cd

@@ -23,11 +23,11 @@ export enum VanillaFabricTag {
   Flowers = "Flowers",
   Formal = "Formal",
   Glamour = "Glamour",
-  Gothic = "Gothic",
+  Gothic = "Goth",
   Patterned = "Patterned",
   Playful = "Playful",
   Professional = "Professional",
-  Risque = "Risqué", // todo figure out the accent
+  Risque = "Risque",
   Romantic = "Romantic",
   Sheer = "Sheer",
   Shimmering = "Shimmering",

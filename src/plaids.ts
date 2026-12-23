@@ -20,6 +20,7 @@ import {
   StylesExpandedFabricTag,
   VanillaColorTag,
   VanillaFabricTag,
+  VanillaFabricType,
 } from "./fabricsReference";
 
 export enum WeavePattern {
@@ -42,6 +43,7 @@ export type Plaid = {
   stylesExpandedTags?: Partial<Record<StylesExpandedFabricTag, number>>;
   warp: Array<PlaidStripe>; // longways (left-right on the roll)
   weavePattern?: WeavePattern;
+  fabrics: VanillaFabricType[];
 } & (
   | {
       weft: Array<PlaidStripe>; // shortways (top-bottom on the roll)
@@ -72,6 +74,7 @@ export const BuffaloCheck: Plaid = {
   },
   unlockLevel: 1,
   scale: 20,
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 // originally highland military, but now open
@@ -112,6 +115,7 @@ export const BlackWatchTartan: Plaid = {
   scale: 3,
   unlockLevel: 10,
   weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Wool],
 };
 
 // clan tartan (Carmichael)
@@ -135,6 +139,7 @@ export const CarmichaelTartan: Plaid = {
   scale: 6,
   unlockLevel: 3,
   weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Wool],
 };
 
 // original pattern
@@ -158,6 +163,7 @@ export const AutumnCheck: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Autumn]: 80,
   },
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 // clan tartan (Lindsay) though frequently worn as open
@@ -191,6 +197,7 @@ export const LindsayTartan: Plaid = {
     [VanillaFabricTag.Elegant]: 10,
   },
   weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Wool],
 };
 
 // fashion tartan, mostly worn by dancers
@@ -221,6 +228,7 @@ export const AngleBlueTartan: Plaid = {
   scale: 10,
   unlockLevel: 18,
   weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Wool],
 };
 
 // original pattern
@@ -244,6 +252,7 @@ export const SpringTattersall: Plaid = {
     [VanillaFabricTag.Professional]: 10,
   },
   weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 export const HollyTattersall: Plaid = {
@@ -262,6 +271,7 @@ export const HollyTattersall: Plaid = {
     [StylesExpandedFabricTag.Winter]: 25,
   },
   weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Wool],
 };
 
 // madras has no fixed pattern, it's all semi-random
@@ -340,6 +350,7 @@ export const MarketMadras: Plaid = {
   vanillaTags: {
     [VanillaFabricTag.Eclectic]: 50,
   },
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 // not really complex enough to be considered "a design"
@@ -359,6 +370,7 @@ export const MonochromeWindowpanePlaid: Plaid = {
   ],
   weftSameAsWarp: true,
   weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 // trans rights
@@ -383,6 +395,7 @@ export const BubblegumPlaid: Plaid = {
   unlockLevel: 20,
   scale: 10,
   weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 // clan dress tartan, aka "loud macleod"
@@ -407,6 +420,7 @@ export const MacLeodTartan: Plaid = {
     [VanillaFabricTag.Eclectic]: 50,
   },
   weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 // Matsusaka city pattern 松阪木綿 枡格子
@@ -425,6 +439,7 @@ export const MasuKoushiCheck: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Asian]: 50,
   },
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 export const CandyMadras: Plaid = {
@@ -500,6 +515,7 @@ export const CandyMadras: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Indian]: 80,
   },
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 // inspired by assorted pink gothic lolita plaids
@@ -534,8 +550,10 @@ export const DarkPinkPlaid: Plaid = {
   },
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Lolita]: 25,
+    [StylesExpandedFabricTag.Modern]: 25,
   },
   weavePattern: WeavePattern.Twill2_1,
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 // original composite of the idea of "those pants every punk wore in the 90s"
@@ -563,6 +581,7 @@ export const PunkPlaid: Plaid = {
     [StylesExpandedFabricTag.Punk]: 10,
   },
   weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Cotton],
 };
 
 // i can't believe it's not burberry!
@@ -590,5 +609,6 @@ export const BlueberryPlaid: Plaid = {
     [VanillaFabricTag.Glamour]: 25,
   },
   stylesExpandedTags: {},
-  weavePattern: WeavePattern.Twill2_1, // difference in emphasis between horizontal and vertical stripes
+  weavePattern: WeavePattern.Twill2_2,
+  fabrics: [VanillaFabricType.Wool],
 };

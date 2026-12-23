@@ -97,6 +97,9 @@ plaidFabrics.forEach((plaid) => {
   if (!plaid.unlockLevel) {
     console.warn(`Plaid unlock level zero or not set: ${plaid.name}`);
   }
+  if (!plaid.fabrics.length) {
+    throw new Error(`Plaid has no defined fabric(s): ${plaid.name}`);
+  }
 
   colorTracker.addPlaid(plaid);
 

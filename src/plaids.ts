@@ -234,6 +234,23 @@ export const SpringTattersall: Plaid = {
   },
 };
 
+export const HollyTattersall: Plaid = {
+  name: "Holly Tattersall",
+  warp: [
+    { size: 4, color: Terrestrial },
+    { size: 26, color: Cream },
+    { size: 4, color: Pomegranate },
+    { size: 26, color: Cream },
+  ],
+  weftSameAsWarp: true,
+  colors: [VanillaColorTag.White],
+  unlockLevel: 4,
+  scale: 12,
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Winter]: 25,
+  },
+};
+
 // madras has no fixed pattern, it's all semi-random
 // this one was made with the madras-maker script I wrote
 // I reran it until I got something I liked
@@ -504,49 +521,55 @@ export const DarkPinkPlaid: Plaid = {
   },
 };
 
-// --- WIP ---
-
 // original composite of the idea of "those pants every punk wore in the 90s"
-export const PunkPantsPlaid: Plaid = {
-  name: "[PLACEHOLDER] Punk Pants Plaid",
+export const PunkPlaid: Plaid = {
+  name: "Punk Plaid",
   warp: [
-    { size: 2, color: Cream },
     { size: 36, color: Pomegranate },
+    { size: 6, color: Shadow },
+    { size: 4, color: Cream },
     { size: 4, color: Shadow },
-    { size: 4, color: Pomegranate },
-    { size: 2, color: Cream },
-    { size: 4, color: Pomegranate },
-    { size: 12, color: Shadow },
-    { size: 4, color: Pomegranate },
-    { size: 12, color: Shadow },
-    { size: 4, color: Pomegranate },
-    { size: 2, color: Cream },
-    { size: 4, color: Pomegranate },
-    { size: 4, color: Shadow },
+    { size: 4, color: Cream },
+    { size: 6, color: Shadow },
     { size: 36, color: Pomegranate },
+    { size: 8, color: Shadow },
   ],
   weftSameAsWarp: true,
   colors: [VanillaColorTag.Red],
   unlockLevel: 5,
-  scale: 6,
+  scale: 8,
+  vanillaTags: {
+    [VanillaFabricTag.Casual]: 50,
+  },
+  stylesExpandedTags: {
+    [StylesExpandedFabricTag.Alternative]: 50,
+    [StylesExpandedFabricTag.Punk]: 10,
+  },
 };
 
 // i can't believe it's not burberry!
-// K24, W24, K24, LT84, R8
-export const NotBurberry: Plaid = {
+// burberry sett: K24, W24, K24, LT84, R8
+// original colorway
+// pls no lawsuit :prayer:
+export const BlueberryPlaid: Plaid = {
   weftSameAsWarp: true,
-  name: "[PLACEHOLDER] Not Burberry",
+  name: "Blueberry Plaid",
   warp: [
-    { size: 24, color: Shadow },
+    { size: 24, color: AbyssalBlue },
     { size: 24, color: Cream },
-    { size: 24, color: Shadow },
+    { size: 24, color: AbyssalBlue },
     { size: 84, color: DustyViolet },
-    { size: 8, color: Oxblood },
+    { size: 8, color: Cobalt },
     { size: 84, color: DustyViolet },
-    { size: 24, color: Shadow },
+    { size: 24, color: AbyssalBlue },
     { size: 24, color: Cream },
   ],
   colors: [VanillaColorTag.Purple],
   unlockLevel: 15,
   scale: 5,
+  vanillaTags: {
+    [VanillaFabricTag.Elegant]: 50,
+    [VanillaFabricTag.Glamour]: 25,
+  },
+  stylesExpandedTags: {},
 };

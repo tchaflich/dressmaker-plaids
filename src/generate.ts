@@ -22,17 +22,20 @@ import {
   AngleBlue,
   AutumnCheck,
   BlackWatchTartan,
+  BlueberryPlaid,
   BubblegumPlaid,
   BuffaloCheck,
   CandyMadras,
   CarmichaelTartan,
   DarkPinkPlaid,
+  HollyTattersall,
   LindsayTartan,
   MacLeodTartan,
   MarketMadras,
   MasuKoushiCheck,
   MonochromeWindowpanePlaid,
   Plaid,
+  PunkPlaid,
   SpringTattersall,
 } from "./plaids";
 import { ColorTracker } from "./util/ColorTracker";
@@ -79,6 +82,9 @@ const plaidFabrics: Plaid[] = [
   BubblegumPlaid,
   CandyMadras,
   DarkPinkPlaid,
+  HollyTattersall,
+  BlueberryPlaid,
+  PunkPlaid,
 ];
 
 const fabricTable = new FabricTable();

@@ -17,6 +17,7 @@ export type Color = {
   stylesExpandedTags?: TagMap;
 };
 
+// name from flat UI colors, color not the same though
 export const Pomegranate: Color = {
   code: "#cc3131",
   tag: VanillaColorTag.Red,
@@ -27,6 +28,7 @@ export const Pomegranate: Color = {
   },
 };
 
+// original name
 export const Shadow: Color = {
   code: "#141618",
   tag: VanillaColorTag.Black,
@@ -40,6 +42,7 @@ export const Shadow: Color = {
   },
 };
 
+// original/common name
 export const Sunflower: Color = {
   code: "#f1c40f",
   tag: VanillaColorTag.Yellow,
@@ -53,6 +56,7 @@ export const Sunflower: Color = {
   },
 };
 
+// original/common name
 export const Pumpkin: Color = {
   code: "#FF7518",
   tag: VanillaColorTag.Orange,
@@ -66,6 +70,7 @@ export const Pumpkin: Color = {
   },
 };
 
+// common name
 export const Cream: Color = {
   code: "#e6e5d0",
   tag: VanillaColorTag.White,
@@ -75,6 +80,7 @@ export const Cream: Color = {
   },
 };
 
+// original name
 export const YoungPine: Color = {
   code: "#043d38",
   tag: VanillaColorTag.Green,
@@ -83,24 +89,29 @@ export const YoungPine: Color = {
   stylesExpandedTags: {},
 };
 
+// original name
 export const AbyssalBlue: Color = {
   code: "#142349",
   tag: VanillaColorTag.Blue,
   name: "Abyssal",
 };
 
+// named with colorKit
 export const Terrestrial: Color = {
   code: "#256b4f",
   tag: VanillaColorTag.Green,
   name: "Terrestrial",
 };
 
+// named with colorMaker (wikipedia color names)
+// though I abbreviated it down from "cosmic cobalt"
 export const Cobalt: Color = {
   code: "#2d2d7f",
   tag: VanillaColorTag.Blue,
   name: "Cobalt",
 };
 
+// original name
 export const RootBeer: Color = {
   code: "#3a160a",
   tag: VanillaColorTag.Brown,
@@ -110,6 +121,7 @@ export const RootBeer: Color = {
   },
 };
 
+// common name
 export const Oxblood: Color = {
   code: "#4A0404",
   tag: VanillaColorTag.Red,
@@ -117,12 +129,14 @@ export const Oxblood: Color = {
   vanillaTags: {
     [VanillaFabricTag.Professional]: 25,
     [VanillaFabricTag.Risque]: 10,
+    [VanillaFabricTag.Gothic]: 25,
   },
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Autumn]: 25,
   },
 };
 
+// original name
 export const RainyDay: Color = {
   code: "#4f728e",
   tag: VanillaColorTag.Blue,
@@ -132,10 +146,10 @@ export const RainyDay: Color = {
   },
 };
 
-// named with colorKit
-export const Ibis: Color = {
-  code: "#F5B0BD",
-  name: "Ibis",
+// named with colorNamer (wikipedia set)
+export const CarnationPink: Color = {
+  code: "#FFACC2",
+  name: "Carnation",
   tag: VanillaColorTag.Pink,
   vanillaTags: {
     [VanillaFabricTag.Cute]: 80,
@@ -143,10 +157,10 @@ export const Ibis: Color = {
   },
 };
 
-// named with colorKit
-export const Cuttlefish: Color = {
+// named with colorNamer (risograph colors set)
+export const SeaFoam: Color = {
   code: "#79bcc2",
-  name: "Cuttlefish",
+  name: "Sea Foam",
   tag: VanillaColorTag.Blue,
   vanillaTags: {
     [VanillaFabricTag.Cute]: 80,

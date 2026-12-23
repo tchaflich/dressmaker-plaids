@@ -1,3 +1,4 @@
+import { merge } from "lodash";
 import {
   DEFAULT_FABRIC_TYPE_TAGS,
   DEFAULT_PATTERN_TYPE_TAGS,
@@ -10,8 +11,12 @@ export const getDefaultTags = (
   fabricType: VanillaFabricType,
   patternType: PatternType,
 ): DefaultTags => {
-  return {
-    ...DEFAULT_FABRIC_TYPE_TAGS[fabricType],
-    ...DEFAULT_PATTERN_TYPE_TAGS[patternType],
-  };
+  return merge(
+    DEFAULT_FABRIC_TYPE_TAGS[fabricType],
+    DEFAULT_PATTERN_TYPE_TAGS[patternType],
+  );
+  // return {
+  //   ...DEFAULT_FABRIC_TYPE_TAGS[fabricType],
+  //   ...DEFAULT_PATTERN_TYPE_TAGS[patternType],
+  // };
 };

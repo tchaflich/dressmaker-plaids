@@ -8,7 +8,9 @@ This repo is a script that generates a mod file compatible with Yuuma's Modloade
 
 **Why is this in TypeScript?** I have worked with TS professionally for years, and JS for decades. It's second-nature to me at this point.
 
-**How do I install this mod?** This isn't actually a mod, it's a script to generate a mod. You don't install this. When it's done, I will upload the zips to nexus and you would install it with the modloader. If you want to see how it works, it's a standard npm project - `npm ci` to install deps, and `npm run build` to build.
+**How do I install this mod?** This isn't actually a mod, it's a script to generate a mod. You don't install this, you install the generated mod file from [NexusMods](https://www.nexusmods.com/dressmaker/mods/2019).
+
+If you want to see how it works, it's a standard npm project - `npm ci` to install deps, and `npm run build` to build.
 
 **Why would you do this?** I'm a bored programmer. It's enrichment for me.
 
@@ -22,6 +24,7 @@ Thanks:
 - [Dressmaker Modding Discord](https://discord.gg/6CArUaJKe7) for patiently answering my questions and providing support to mod users and creators alike.
 - [PlaidMaker](https://www.plaidmaker.com/) gave me the idea to generate plaids dynamically according to a series of definitions.
 - [ColorKit](https://colorkit.co/) for helping me name and adjust colors and make palettes
+- [ColorNamer](https://colornamer.robertcooper.me/) for having better names than ColorKit
 
 ---
 

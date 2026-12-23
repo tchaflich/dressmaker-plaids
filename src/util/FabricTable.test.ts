@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { FabricTable } from "./FabricTable";
+import { PatternType } from "../fabricsReference";
 
 describe("FabricTable", () => {
   describe("formatUnlockLevel", () => {
@@ -37,13 +38,13 @@ describe("FabricTable", () => {
     });
     test("with fabrics", () => {
       const table = new FabricTable();
-      table.addFabric("color", {
+      table.addFabric(PatternType.Solid, {
         name: "Fake Cotton",
         unlockLevel: 0,
         cost: 20,
         tagWeights: [],
       });
-      table.addFabric("plaid", {
+      table.addFabric(PatternType.Plaid, {
         name: "Fake Plaid Wool",
         unlockLevel: 2,
         cost: 40,
@@ -55,43 +56,45 @@ describe("FabricTable", () => {
     });
     test("sorts fabric: unlockLevel, type, name", () => {
       const table = new FabricTable();
-      table.addFabric("plaid", {
+      table.addFabric(PatternType.Plaid, {
         name: "BCD Tartan",
         cost: 0,
         unlockLevel: 5,
         tagWeights: [],
       });
-      table.addFabric("plaid", {
+      table.addFabric(PatternType.Plaid, {
         name: "ABC Plaid",
         cost: 0,
         unlockLevel: 5,
         tagWeights: [],
       });
-      table.addFabric("plaid", {
+      table.addFabric(PatternType.Plaid, {
         name: "ZZZ Plaid",
         cost: 0,
         unlockLevel: 2,
         tagWeights: [],
       });
-      table.addFabric("color", {
+      table.addFabric(PatternType.Solid, {
         name: "Blue",
         cost: 0,
         unlockLevel: 2,
         tagWeights: [],
       });
-      table.addFabric("color", {
+      table.addFabric(PatternType.Solid, {
         name: "Red",
         cost: 0,
         unlockLevel: 2,
         tagWeights: [],
       });
-      table.addFabric("color", {
+      table.addFabric(PatternType.Solid, {
         name: "Green",
         cost: 0,
         unlockLevel: 1,
         tagWeights: [],
       });
-      expect(table.getBBCodeTable()).toMatchInlineSnapshot(`"[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][th]Tags[/th][th]Styles Expanded Tags[/th][/tr][tr][td]Green[/td][td]Coordinating Color[/td][td]Lv 1: Unknown II[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]ZZZ Plaid[/td][td]Patterned[/td][td]Lv 2: Unknown III[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]Blue[/td][td]Coordinating Color[/td][td]Lv 2: Unknown III[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]Red[/td][td]Coordinating Color[/td][td]Lv 2: Unknown III[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]ABC Plaid[/td][td]Patterned[/td][td]Lv 5: Novice I[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]BCD Tartan[/td][td]Patterned[/td][td]Lv 5: Novice I[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][/table]"`);
+      expect(table.getBBCodeTable()).toMatchInlineSnapshot(
+        `"[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][th]Tags[/th][th]Styles Expanded Tags[/th][/tr][tr][td]Green[/td][td]Coordinating Color[/td][td]Lv 1: Unknown II[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]ZZZ Plaid[/td][td]Patterned[/td][td]Lv 2: Unknown III[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]Blue[/td][td]Coordinating Color[/td][td]Lv 2: Unknown III[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]Red[/td][td]Coordinating Color[/td][td]Lv 2: Unknown III[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]ABC Plaid[/td][td]Patterned[/td][td]Lv 5: Novice I[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][tr][td]BCD Tartan[/td][td]Patterned[/td][td]Lv 5: Novice I[/td][td]0[/td][td](none)[/td][td](none)[/td][/tr][/table]"`,
+      );
     });
   });
 });

@@ -18,10 +18,13 @@ export class FabricTable {
   }
   private fabrics: Fabric[] = [];
 
-  public addFabric(type: PatternType, specs: Omit<Fabric, "patternType">) {
+  public addFabric(
+    patternType: PatternType,
+    specs: Omit<Fabric, "patternType">,
+  ) {
     this.fabrics.push({
       ...specs,
-      patternType: type,
+      patternType: patternType,
     });
   }
 
@@ -29,8 +32,8 @@ export class FabricTable {
     [PatternType.Solid]: "Coordinating Color",
     [PatternType.Plaid]: "Patterned",
   };
-  public static formatPatternType(type: PatternType) {
-    return this.patternTypeMap[type];
+  public static formatPatternType(patternType: PatternType) {
+    return this.patternTypeMap[patternType];
   }
 
   private static unlockRank = [

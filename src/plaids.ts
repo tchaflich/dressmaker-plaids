@@ -243,6 +243,7 @@ export const SpringTattersall: Plaid = {
   vanillaTags: {
     [VanillaFabricTag.Professional]: 10,
   },
+  weavePattern: WeavePattern.Twill2_2,
 };
 
 export const HollyTattersall: Plaid = {
@@ -260,6 +261,7 @@ export const HollyTattersall: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Winter]: 25,
   },
+  weavePattern: WeavePattern.Twill2_2,
 };
 
 // madras has no fixed pattern, it's all semi-random
@@ -352,10 +354,11 @@ export const MonochromeWindowpanePlaid: Plaid = {
     [VanillaFabricTag.Professional]: 50,
   },
   warp: [
-    { size: 4, color: Cream },
-    { size: 92, color: Shadow },
+    { size: 2, color: Cream },
+    { size: 46, color: Shadow },
   ],
   weftSameAsWarp: true,
+  weavePattern: WeavePattern.Twill2_2,
 };
 
 // trans rights
@@ -379,7 +382,7 @@ export const BubblegumPlaid: Plaid = {
   colors: [VanillaColorTag.White, VanillaColorTag.Pink, VanillaColorTag.Blue],
   unlockLevel: 20,
   scale: 10,
-  weavePattern: WeavePattern.Twill2_1,
+  weavePattern: WeavePattern.Twill2_2,
 };
 
 // clan dress tartan, aka "loud macleod"
@@ -559,6 +562,7 @@ export const PunkPlaid: Plaid = {
     [StylesExpandedFabricTag.Alternative]: 50,
     [StylesExpandedFabricTag.Punk]: 10,
   },
+  weavePattern: WeavePattern.Twill2_2,
 };
 
 // i can't believe it's not burberry!
@@ -586,5 +590,5 @@ export const BlueberryPlaid: Plaid = {
     [VanillaFabricTag.Glamour]: 25,
   },
   stylesExpandedTags: {},
-  weavePattern: WeavePattern.Twill2_1,
+  weavePattern: WeavePattern.Twill2_1, // difference in emphasis between horizontal and vertical stripes
 };

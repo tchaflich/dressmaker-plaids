@@ -112,6 +112,9 @@ export const BlackWatchTartan: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Butch]: 50,
   },
+  vanillaTags: {
+    [VanillaFabricTag.Elaborate]: 25,
+  },
   scale: 3,
   unlockLevel: 10,
   weavePattern: WeavePattern.Twill2_2,
@@ -195,6 +198,7 @@ export const LindsayTartan: Plaid = {
   vanillaTags: {
     [VanillaFabricTag.Professional]: 25,
     [VanillaFabricTag.Elegant]: 10,
+    [VanillaFabricTag.Elaborate]: 25,
   },
   weavePattern: WeavePattern.Twill2_2,
   fabrics: [VanillaFabricType.Wool],
@@ -418,6 +422,7 @@ export const MacLeodTartan: Plaid = {
   scale: 10,
   vanillaTags: {
     [VanillaFabricTag.Eclectic]: 50,
+    [VanillaFabricTag.Elaborate]: 10,
   },
   weavePattern: WeavePattern.Twill2_2,
   fabrics: [VanillaFabricType.Cotton],
@@ -547,6 +552,7 @@ export const DarkPinkPlaid: Plaid = {
   vanillaTags: {
     [VanillaFabricTag.Gothic]: 50,
     [VanillaFabricTag.Cute]: 80,
+    [VanillaFabricTag.Elaborate]: 10,
   },
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Lolita]: 25,

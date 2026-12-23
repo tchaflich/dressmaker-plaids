@@ -157,11 +157,11 @@ plaidFabrics.forEach((plaid) => {
 });
 
 colorTracker.getColors().forEach((color) => {
-  // cotton version
   // "Sunflower Yellow Cotton"
   const name = `${color.name} ${color.tag} ${color.fabricType}`;
+
   if (!color.unlockLevel) {
-    console.error(`Color unlock level zero or not set: ${color.name}`);
+    console.error(`Color unlock level zero or not set: ${name}`);
   }
 
   const { vanillaTags, stylesExpandedTags } = getDefaultTags(

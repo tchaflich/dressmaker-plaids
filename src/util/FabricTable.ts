@@ -1,11 +1,11 @@
+import { PatternType } from "../fabricsReference";
 import { TagWeightsItem } from "./tagMapToWeightsList";
 
-type FabricType = "color" | "plaid";
 type Fabric = {
   name: string;
   unlockLevel: number;
   cost: number;
-  type: FabricType;
+  patternType: PatternType;
   tagWeights: Array<TagWeightsItem>;
 };
 
@@ -18,19 +18,19 @@ export class FabricTable {
   }
   private fabrics: Fabric[] = [];
 
-  public addFabric(type: FabricType, specs: Omit<Fabric, "type">) {
+  public addFabric(type: PatternType, specs: Omit<Fabric, "patternType">) {
     this.fabrics.push({
       ...specs,
-      type,
+      patternType: type,
     });
   }
 
-  private static fabricTypeMap: Record<FabricType, string> = {
-    color: "Coordinating Color",
-    plaid: "Patterned",
+  private static patternTypeMap: Record<PatternType, string> = {
+    [PatternType.Solid]: "Coordinating Color",
+    [PatternType.Plaid]: "Patterned",
   };
-  public static formatFabricType(type: FabricType) {
-    return this.fabricTypeMap[type];
+  public static formatPatternType(type: PatternType) {
+    return this.patternTypeMap[type];
   }
 
   private static unlockRank = [
@@ -63,8 +63,8 @@ export class FabricTable {
     if (a.unlockLevel !== b.unlockLevel) {
       return a.unlockLevel < b.unlockLevel ? -1 : 1;
     }
-    if (a.type !== b.type) {
-      return a.type === "plaid" ? -1 : 1;
+    if (a.patternType !== b.patternType) {
+      return a.patternType === "plaid" ? -1 : 1;
     }
     return a.name < b.name ? -1 : 1;
   }
@@ -90,7 +90,7 @@ export class FabricTable {
             ),
           )
           .join(", ");
-        return `[tr][td]${fabric.name}[/td][td]${FabricTable.formatFabricType(fabric.type)}[/td][td]${FabricTable.formatUnlockLevel(fabric.unlockLevel)}[/td][td]${fabric.cost}[/td][td]${vanillaTags || "(none)"}[/td][td]${stylesExpandedTags || "(none)"}[/td][/tr]`;
+        return `[tr][td]${fabric.name}[/td][td]${FabricTable.formatPatternType(fabric.patternType)}[/td][td]${FabricTable.formatUnlockLevel(fabric.unlockLevel)}[/td][td]${fabric.cost}[/td][td]${vanillaTags || "(none)"}[/td][td]${stylesExpandedTags || "(none)"}[/td][/tr]`;
       })
       .join("")}[/table]`;
   }

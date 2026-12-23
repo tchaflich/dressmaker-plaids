@@ -1,9 +1,12 @@
 import { uniq, values } from "lodash";
 import { Color } from "../colors";
 import { Plaid } from "../plaids";
+import { VanillaFabricType } from "../fabricsReference";
+import { nameToId } from "./nameToId";
 
 type TrackedColor = Color & {
   unlockLevel: number;
+  fabricType: VanillaFabricType;
 };
 
 /**
@@ -11,8 +14,14 @@ type TrackedColor = Color & {
  * Used to generate solid-colored fabrics
  */
 export class ColorTracker {
-  // indexed by color name
   private colors: { [key: string]: TrackedColor } = {};
+
+  public static generateColorIndex = (
+    name: string,
+    fabricType: VanillaFabricType,
+  ) => {
+    return nameToId(`${name}-${fabricType}`);
+  };
 
   public addPlaid(plaid: Plaid) {
     const colors = uniq([
@@ -20,18 +29,25 @@ export class ColorTracker {
       ...(plaid.weft ? plaid.weft.map((stripe) => stripe.color) : []),
     ]);
 
-    colors.forEach((color) => {
-      if (!(color.name in this.colors)) {
-        this.colors[color.name] = {
-          ...color,
-          unlockLevel: plaid.unlockLevel,
-        };
-      } else {
-        this.colors[color.name].unlockLevel = Math.min(
-          this.colors[color.name].unlockLevel,
-          plaid.unlockLevel,
+    plaid.fabrics.forEach((fabricType) => {
+      colors.forEach((color) => {
+        const colorIndex = ColorTracker.generateColorIndex(
+          color.name,
+          fabricType,
         );
-      }
+        if (!(colorIndex in this.colors)) {
+          this.colors[colorIndex] = {
+            ...color,
+            unlockLevel: plaid.unlockLevel,
+            fabricType,
+          };
+        } else {
+          this.colors[colorIndex].unlockLevel = Math.min(
+            this.colors[colorIndex].unlockLevel,
+            plaid.unlockLevel,
+          );
+        }
+      });
     });
   }
 

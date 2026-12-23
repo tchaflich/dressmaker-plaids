@@ -72,7 +72,7 @@ export const BuffaloCheck: Plaid = {
     [StylesExpandedFabricTag.Butch]: 80,
     [StylesExpandedFabricTag.Western]: 80,
   },
-  unlockLevel: 1,
+  unlockLevel: 7,
   scale: 20,
   fabrics: [VanillaFabricType.Cotton],
 };

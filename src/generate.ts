@@ -19,7 +19,7 @@ import {
   WOOL_MATERIAL_ARGS,
 } from "./fabricsReference";
 import {
-  AngleBlue,
+  AngleBlueTartan,
   AutumnCheck,
   BlackWatchTartan,
   BlueberryPlaid,
@@ -73,7 +73,7 @@ const plaidFabrics: Plaid[] = [
   CarmichaelTartan,
   AutumnCheck,
   LindsayTartan,
-  AngleBlue,
+  AngleBlueTartan,
   SpringTattersall,
   MarketMadras,
   MonochromeWindowpanePlaid,
@@ -105,6 +105,7 @@ plaidFabrics.forEach((plaid) => {
   const { width, height, buffer } = generateBuffer(
     plaid.warp,
     plaid.weftSameAsWarp ? plaid.warp : plaid.weft,
+    plaid.weavePattern,
   );
   const filename = `${nameToId(plaid.name)}.png`;
   filePromises.push(

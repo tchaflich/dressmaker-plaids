@@ -22,6 +22,12 @@ import {
   VanillaFabricTag,
 } from "./fabricsReference";
 
+export enum WeavePattern {
+  Tabby = "tabby",
+  Twill2_1 = "twill-2-1",
+  Twill2_2 = "twill-2-2",
+}
+
 export type PlaidStripe = {
   size: number;
   color: Color;
@@ -35,6 +41,7 @@ export type Plaid = {
   vanillaTags?: Partial<Record<VanillaFabricTag, number>>;
   stylesExpandedTags?: Partial<Record<StylesExpandedFabricTag, number>>;
   warp: Array<PlaidStripe>; // longways (left-right on the roll)
+  weavePattern?: WeavePattern;
 } & (
   | {
       weft: Array<PlaidStripe>; // shortways (top-bottom on the roll)
@@ -104,6 +111,7 @@ export const BlackWatchTartan: Plaid = {
   },
   scale: 3,
   unlockLevel: 10,
+  weavePattern: WeavePattern.Twill2_2,
 };
 
 // clan tartan (Carmichael)
@@ -126,6 +134,7 @@ export const CarmichaelTartan: Plaid = {
   weftSameAsWarp: true,
   scale: 6,
   unlockLevel: 3,
+  weavePattern: WeavePattern.Twill2_2,
 };
 
 // original pattern
@@ -181,11 +190,12 @@ export const LindsayTartan: Plaid = {
     [VanillaFabricTag.Professional]: 25,
     [VanillaFabricTag.Elegant]: 10,
   },
+  weavePattern: WeavePattern.Twill2_2,
 };
 
 // fashion tartan, mostly worn by dancers
 // reconstructed from google images, the sett is restricted
-export const AngleBlue: Plaid = {
+export const AngleBlueTartan: Plaid = {
   name: "Angle Blue Tartan",
   warp: [
     { size: 6, color: Cream },
@@ -210,6 +220,7 @@ export const AngleBlue: Plaid = {
   },
   scale: 10,
   unlockLevel: 18,
+  weavePattern: WeavePattern.Twill2_2,
 };
 
 // original pattern
@@ -368,6 +379,7 @@ export const BubblegumPlaid: Plaid = {
   colors: [VanillaColorTag.White, VanillaColorTag.Pink, VanillaColorTag.Blue],
   unlockLevel: 20,
   scale: 10,
+  weavePattern: WeavePattern.Twill2_1,
 };
 
 // clan dress tartan, aka "loud macleod"
@@ -391,6 +403,7 @@ export const MacLeodTartan: Plaid = {
   vanillaTags: {
     [VanillaFabricTag.Eclectic]: 50,
   },
+  weavePattern: WeavePattern.Twill2_2,
 };
 
 // Matsusaka city pattern 松阪木綿 枡格子
@@ -519,6 +532,7 @@ export const DarkPinkPlaid: Plaid = {
   stylesExpandedTags: {
     [StylesExpandedFabricTag.Lolita]: 25,
   },
+  weavePattern: WeavePattern.Twill2_1,
 };
 
 // original composite of the idea of "those pants every punk wore in the 90s"
@@ -572,4 +586,5 @@ export const BlueberryPlaid: Plaid = {
     [VanillaFabricTag.Glamour]: 25,
   },
   stylesExpandedTags: {},
+  weavePattern: WeavePattern.Twill2_1,
 };

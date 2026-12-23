@@ -71,7 +71,7 @@ export const Cream: Color = {
   tag: VanillaColorTag.White,
   name: "Cream",
   vanillaTags: {
-    [VanillaFabricTag.Romantic]: 10,
+    [VanillaFabricTag.Romantic]: 25,
   },
 };
 
@@ -139,6 +139,7 @@ export const Ibis: Color = {
   tag: VanillaColorTag.Pink,
   vanillaTags: {
     [VanillaFabricTag.Cute]: 80,
+    [VanillaFabricTag.Romantic]: 50,
   },
 };
 
@@ -149,6 +150,7 @@ export const Cuttlefish: Color = {
   tag: VanillaColorTag.Blue,
   vanillaTags: {
     [VanillaFabricTag.Cute]: 80,
+    [VanillaFabricTag.Romantic]: 25,
   },
 };
 
@@ -157,7 +159,8 @@ export const DustyViolet: Color = {
   name: "Dusty Violet",
   tag: VanillaColorTag.Purple,
   vanillaTags: {
-    [VanillaFabricTag.Cute]: 50,
+    [VanillaFabricTag.Cute]: 80,
+    [VanillaFabricTag.Romantic]: 25,
   },
 };
 

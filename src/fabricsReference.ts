@@ -136,14 +136,15 @@ export const DEFAULT_FABRIC_TYPE_TAGS: Partial<
 export const DEFAULT_PATTERN_TYPE_TAGS: Record<PatternType, DefaultTags> = {
   [PatternType.Solid]: {
     vanillaTags: {
+      // these range from 50-80 in vanilla fabrics
       [VanillaFabricTag.Simple]: 80,
     },
     stylesExpandedTags: {},
   },
   [PatternType.Plaid]: {
     vanillaTags: {
-      [VanillaFabricTag.Patterned]: 80,
+      [VanillaFabricTag.Patterned]: 100,
     },
-    stylesExpandedTags: { [StylesExpandedFabricTag.Geometric]: 80 },
+    stylesExpandedTags: { [StylesExpandedFabricTag.Geometric]: 100 },
   },
 };

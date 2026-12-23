@@ -17,6 +17,7 @@ import {
   CandyMadras,
   CarmichaelTartan,
   DarkPinkPlaid,
+  DustyVioletGingham,
   HollyTattersall,
   LindsayTartan,
   MacLeodTartan,
@@ -75,6 +76,7 @@ const plaidFabrics: Plaid[] = [
   HollyTattersall,
   BlueberryPlaid,
   PunkPlaid,
+  DustyVioletGingham,
 ];
 
 const fabricTable = new FabricTable();

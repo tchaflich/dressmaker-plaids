@@ -400,6 +400,9 @@ export const BubblegumPlaid: Plaid = {
   scale: 10,
   weavePattern: WeavePattern.Twill2_2,
   fabrics: [VanillaFabricType.Cotton],
+  vanillaTags: {
+    [VanillaFabricTag.Romantic]: 25,
+  },
 };
 
 // clan dress tartan, aka "loud macleod"
@@ -617,4 +620,24 @@ export const BlueberryPlaid: Plaid = {
   stylesExpandedTags: {},
   weavePattern: WeavePattern.Twill2_2,
   fabrics: [VanillaFabricType.Wool],
+};
+
+export const DustyVioletGingham: Plaid = {
+  name: "Dusty Violet Gingham",
+  weftSameAsWarp: true,
+  warp: [
+    { size: 24, color: DustyViolet },
+    { size: 24, color: Cream },
+  ],
+  colors: [VanillaColorTag.Purple],
+  unlockLevel: 9,
+  weavePattern: WeavePattern.Tabby,
+  fabrics: [VanillaFabricType.Cotton],
+  scale: 20,
+  vanillaTags: {
+    [VanillaFabricTag.Casual]: 80,
+    [VanillaFabricTag.Cute]: 80,
+    [VanillaFabricTag.Daywear]: 80,
+    [VanillaFabricTag.Romantic]: 50,
+  },
 };

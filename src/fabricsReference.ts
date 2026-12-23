@@ -118,8 +118,8 @@ export const DEFAULT_PLAIN_COLOR_TAGS_VANILLA: TagMap = {
 };
 export const DEFAULT_PLAIN_COLOR_TAGS_SE: TagMap = {};
 export const DEFAULT_PLAID_TAGS_VANILLA: TagMap = {
-  [VanillaFabricTag.Patterned]: 50,
+  [VanillaFabricTag.Patterned]: 80,
 };
 export const DEFAULT_PLAID_TAGS_SE: TagMap = {
-  [StylesExpandedFabricTag.Geometric]: 50,
+  [StylesExpandedFabricTag.Geometric]: 80,
 };

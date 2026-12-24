@@ -202,13 +202,14 @@ colorTracker.getColors().forEach((color) => {
   fabricTable.addFabric(PatternType.Solid, stylesExpandedSolidJSON);
 });
 
-const modVanillaJson = JSON.stringify(
+const modVanillaJSON = JSON.stringify(
   {
     id: "alsciaucat-plaids",
-    name: "Plaids & Coordinates - Cotton & Wool",
+    name: "Alsciaucat's Plaids",
     author: "alsciaucat",
     version: getPackageVersion(),
-    description: "A set of plaid & checked fabrics, plus their base colors",
+    description:
+      "A set of plaid & checked fabrics, plus their coordinating solid colors",
     banner: "pack-banner.png",
     icon: "buffalo-check.png",
     fabrics: fabricsVanilla,
@@ -216,14 +217,14 @@ const modVanillaJson = JSON.stringify(
   null,
   2,
 );
-const modStylesExpandedJson = JSON.stringify(
+const modStylesExpandedJSON = JSON.stringify(
   {
     id: "alsciaucat-plaids-styles-expanded",
-    name: "Plaids & Coordinates - Cotton & Wool (Styles Expanded Edition)",
+    name: "Alsciaucat's Plaids (Styles Expanded Edition)",
     author: "alsciaucat",
     version: getPackageVersion(),
     description:
-      "A set of plaid & checked fabrics, plus their base colors. Includes Styles Expanded tags.",
+      "A set of plaid & checked fabrics, plus their coordinating solid colors. Includes Styles Expanded tags.",
     banner: "pack-banner.png",
     icon: "buffalo-check.png",
     fabrics: fabricsStylesExpanded,
@@ -238,8 +239,8 @@ writeFile("./build/fabric-table.txt", fabricTable.getBBCodeTable(), {
 });
 
 // for debugging purposes - these will be added to the zip separately
-writeFile("./build/mod-vanilla.json", modVanillaJson, { encoding: "utf-8" });
-writeFile("./build/mod-styles-expanded.json", modStylesExpandedJson, {
+writeFile("./build/mod-vanilla.json", modVanillaJSON, { encoding: "utf-8" });
+writeFile("./build/mod-styles-expanded.json", modStylesExpandedJSON, {
   encoding: "utf-8",
 });
 
@@ -253,11 +254,11 @@ Promise.all(filePromises).then(() => {
 
   vanillaZip.addLocalFolder("assets/", "");
   vanillaZip.addLocalFolder("build/img", "");
-  vanillaZip.addFile("mod.json", modVanillaJson);
+  vanillaZip.addFile("mod.json", modVanillaJSON);
   vanillaZip.writeZip(vanillaZipName);
 
   stylesExpandedZip.addLocalFolder("assets/", "");
   stylesExpandedZip.addLocalFolder("build/img", "");
-  stylesExpandedZip.addFile("mod.json", modStylesExpandedJson);
+  stylesExpandedZip.addFile("mod.json", modStylesExpandedJSON);
   stylesExpandedZip.writeZip(stylesExpandedZipName);
 });

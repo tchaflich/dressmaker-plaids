@@ -1,5 +1,6 @@
 {
   "name": "Dressmaker Plaid Generator",
+  "description": "Generates mod files to add plaids to Dressmaker.",
   "version": "0.4.0",
   "author": {
     "email": "tchaflich@gmail.com",
@@ -19,7 +20,6 @@
     "adm-zip": "^0.6.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
-    "jiti": "^2.7.0",
     "lodash": "^4.18.1",
     "prettier": "^3.10.3",
     "prettier-eslint": "^17.1.3",

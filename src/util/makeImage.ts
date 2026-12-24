@@ -2,6 +2,7 @@ import { PlaidStripe, WeavePattern } from "../plaids";
 import { parseRGB, RGB } from "./parseRGB";
 import sharp from "sharp";
 import { isWarpTabby, isWarpTwill2_2, isWarpTwill2_1 } from "./patternWeave";
+import { clamp } from "lodash";
 
 // WARP threads go left-right for the full width - adding warp adds height
 // WEFT threads go top-bottom for the full height - adding weft adds width
@@ -50,32 +51,40 @@ export const generateBuffer = (
   return { buffer, width, height };
 };
 
+export type PostProcessing = {
+  blurStrength: number; // 0 is none, 5 is a little, 100 is a lot
+};
+
 type BufferToPngArgs = {
   buffer: Uint8Array;
   width: number;
   height: number;
-  scale?: number;
   filename: string;
+  postProcessing?: Partial<PostProcessing>;
 };
-export const saveBufferToPng = ({
+export const saveBufferToPng = async ({
   buffer,
   width,
   height,
-  scale,
   filename,
+  postProcessing,
 }: BufferToPngArgs) => {
-  return sharp(buffer, {
+  const img = sharp(buffer, {
     raw: {
       width,
       height,
       channels: 3,
     },
-  })
-    .resize({
-      width: width * (scale ?? 1),
-      height: height * (scale ?? 1),
-      kernel: sharp.kernel.nearest,
-    })
-    .png()
-    .toFile(filename);
+  });
+
+  if (postProcessing?.blurStrength) {
+    const sigma = postProcessing.blurStrength / 100;
+
+    img.blur({
+      sigma: clamp(sigma, 0.3, 2),
+      minAmplitude: 0.5,
+    });
+  }
+
+  return img.png().toFile(filename);
 };

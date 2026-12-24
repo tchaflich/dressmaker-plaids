@@ -108,8 +108,8 @@ plaidFabrics.forEach((plaid) => {
       buffer,
       width,
       height,
-      scale: 2,
       filename: `build/img/${filename}`,
+      postProcessing: plaid.postProcessing,
     }),
   );
 

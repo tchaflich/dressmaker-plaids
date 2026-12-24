@@ -22,6 +22,7 @@ import {
   VanillaFabricTag,
   VanillaFabricType,
 } from "./fabricsReference";
+import { PostProcessing } from "./util/makeImage";
 
 export enum WeavePattern {
   Tabby = "tabby",
@@ -44,6 +45,7 @@ export type Plaid = {
   warp: Array<PlaidStripe>; // longways (left-right on the roll)
   weavePattern?: WeavePattern;
   fabrics: VanillaFabricType[];
+  postProcessing?: Partial<PostProcessing>;
 } & (
   | {
       weft: Array<PlaidStripe>; // shortways (top-bottom on the roll)
@@ -75,6 +77,9 @@ export const BuffaloCheck: Plaid = {
   unlockLevel: 1,
   scale: 20,
   fabrics: [VanillaFabricType.Cotton],
+  postProcessing: {
+    blurStrength: 10,
+  },
 };
 
 // originally highland military, but now open
@@ -167,6 +172,9 @@ export const AutumnCheck: Plaid = {
     [StylesExpandedFabricTag.Autumn]: 80,
   },
   fabrics: [VanillaFabricType.Cotton],
+  postProcessing: {
+    blurStrength: 10,
+  },
 };
 
 // clan tartan (Lindsay) though frequently worn as open
@@ -355,6 +363,9 @@ export const MarketMadras: Plaid = {
     [VanillaFabricTag.Eclectic]: 50,
   },
   fabrics: [VanillaFabricType.Cotton],
+  postProcessing: {
+    blurStrength: 100,
+  },
 };
 
 // not really complex enough to be considered "a design"
@@ -436,9 +447,9 @@ export const MasuKoushiCheck: Plaid = {
   name: "Masu-Koushi Check",
   warp: [
     { size: 32, color: AbyssalBlue },
-    { size: 4, color: Cream },
+    { size: 2, color: Cream },
     { size: 32, color: RainyDay },
-    { size: 4, color: Cream },
+    { size: 2, color: Cream },
   ],
   weftSameAsWarp: true,
   colors: [VanillaColorTag.Blue],
@@ -448,6 +459,9 @@ export const MasuKoushiCheck: Plaid = {
     [StylesExpandedFabricTag.Asian]: 50,
   },
   fabrics: [VanillaFabricType.Cotton],
+  postProcessing: {
+    blurStrength: 50,
+  },
 };
 
 export const CandyMadras: Plaid = {
@@ -524,6 +538,9 @@ export const CandyMadras: Plaid = {
     [StylesExpandedFabricTag.Indian]: 80,
   },
   fabrics: [VanillaFabricType.Cotton],
+  postProcessing: {
+    blurStrength: 100,
+  },
 };
 
 // inspired by assorted pink gothic lolita plaids
@@ -561,8 +578,11 @@ export const DarkPinkPlaid: Plaid = {
     [StylesExpandedFabricTag.Lolita]: 25,
     [StylesExpandedFabricTag.Modern]: 25,
   },
-  weavePattern: WeavePattern.Twill2_1,
+  weavePattern: WeavePattern.Tabby,
   fabrics: [VanillaFabricType.Cotton],
+  postProcessing: {
+    blurStrength: 50,
+  },
 };
 
 // original composite of the idea of "those pants every punk wore in the 90s"
@@ -618,8 +638,11 @@ export const BlueberryPlaid: Plaid = {
     [VanillaFabricTag.Glamour]: 25,
   },
   stylesExpandedTags: {},
-  weavePattern: WeavePattern.Twill2_2,
+  weavePattern: WeavePattern.Tabby,
   fabrics: [VanillaFabricType.Wool],
+  postProcessing: {
+    blurStrength: 50,
+  },
 };
 
 export const DustyVioletGingham: Plaid = {

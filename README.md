@@ -25,6 +25,7 @@ Thanks:
 - [PlaidMaker](https://www.plaidmaker.com/) gave me the idea to generate plaids dynamically according to a series of definitions.
 - [ColorKit](https://colorkit.co/) for helping me name and adjust colors and make palettes
 - [ColorNamer](https://colornamer.robertcooper.me/) for having better names than ColorKit
+- Everyone who gave feedback during the beta testing phase of this mod <3
 
 ---
 

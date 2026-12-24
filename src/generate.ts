@@ -48,16 +48,14 @@ mkdirSync("build/img");
 
 /**
  * List of promises for use later with promise.all
- * Whenever a file is created asynchronously, add it here
+ * Whenever a file for the zip archive is created asynchronously, add it here
+ * Files that aren't zipped don't need to be added
  */
 const filePromises: Array<Promise<unknown>> = [];
 
 const fabricsVanilla: Array<object> = [];
 const fabricsStylesExpanded: Array<object> = [];
 
-/**
- * Plaid definitions (threadcount + tags)
- */
 const plaidFabrics: Plaid[] = [
   BuffaloCheck,
   BlackWatchTartan,
@@ -79,8 +77,8 @@ const plaidFabrics: Plaid[] = [
   DustyVioletGingham,
 ];
 
-const fabricTable = new FabricTable();
-const colorTracker = new ColorTracker();
+const fabricTable = new FabricTable(); // for updating bbcode
+const colorTracker = new ColorTracker(); // coordinating solid fabrics
 
 plaidFabrics.forEach((plaid) => {
   if (!plaid.colors.length) {

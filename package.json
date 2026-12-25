@@ -1,7 +1,7 @@
 {
   "name": "Dressmaker Plaid Generator",
   "description": "Generates mod files to add plaids to Dressmaker.",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "author": {
     "email": "tchaflich@gmail.com",
     "name": "Tom Haflich"

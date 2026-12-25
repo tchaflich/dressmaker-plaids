@@ -206,8 +206,7 @@ const modVanillaJSON = JSON.stringify(
     name: "Alsciaucat's Plaids",
     author: "alsciaucat",
     version: getPackageVersion(),
-    description:
-      "A set of plaid & checked fabrics, plus their coordinating solid colors",
+    description: "A set of plaid fabrics, plus their coordinating solid colors",
     banner: "pack-banner.png",
     icon: "buffalo-check.png",
     fabrics: fabricsVanilla,
@@ -222,7 +221,7 @@ const modStylesExpandedJSON = JSON.stringify(
     author: "alsciaucat",
     version: getPackageVersion(),
     description:
-      "A set of plaid & checked fabrics, plus their coordinating solid colors. Includes Styles Expanded tags.",
+      "A set of plaid fabrics, plus their coordinating solid colors. Includes Styles Expanded tags.",
     banner: "pack-banner.png",
     icon: "buffalo-check.png",
     fabrics: fabricsStylesExpanded,

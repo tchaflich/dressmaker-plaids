@@ -52,10 +52,9 @@ describe("saveBufferToPng", () => {
     ]);
     const width = 2;
     const height = 2;
-    const scale = 1;
     const filename = `${testResultFolder}/black-white-checker-2-2.png`;
 
-    saveBufferToPng({ buffer, width, height, scale, filename });
+    saveBufferToPng({ buffer, width, height, filename });
   });
   test("handles colors", () => {
     const buffer = Uint8Array.from([
@@ -64,21 +63,8 @@ describe("saveBufferToPng", () => {
     ]);
     const width = 4;
     const height = 2;
-    const scale = 1;
     const filename = `${testResultFolder}/simple-color-test.png`;
 
-    saveBufferToPng({ buffer, width, height, scale, filename });
-  });
-  test("scaling up works", () => {
-    const buffer = Uint8Array.from([
-      255, 255, 255, 255, 255, 0, 255, 0, 255, 0, 255, 255, 255, 0, 0, 0, 255,
-      0, 0, 0, 255, 0, 0, 0,
-    ]);
-    const width = 4;
-    const height = 2;
-    const scale = 20;
-    const filename = `${testResultFolder}/simple-color-test-20x.png`;
-
-    saveBufferToPng({ buffer, width, height, scale, filename });
+    saveBufferToPng({ buffer, width, height, filename });
   });
 });

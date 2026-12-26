@@ -9,8 +9,7 @@
   "license": "MIT",
   "scripts": {
     "build": "tsx src/generate.ts",
-    "lint": "npx eslint src/*",
-    "lint:fix": "npx eslint --fix src/*",
+    "lint": "tsc --noEmit && npx eslint src/*",
     "test": "vitest"
   },
   "dependencies": {

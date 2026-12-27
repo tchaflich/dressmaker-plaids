@@ -10,7 +10,7 @@ export type Version = {
 
 export const versions: Version[] = [
   {
-    id: "alsciaucat-plaids",
+    id: "alsciaucat-plaids-vanilla-all",
     name: "Alsciaucat's Plaids",
     description: "Alsciaucat's plaids & coordinating colors",
     filter: {
@@ -18,7 +18,7 @@ export const versions: Version[] = [
     },
   },
   {
-    id: "alsciaucat-plaids-styles-expanded",
+    id: "alsciaucat-plaids-styles-expanded-all",
     name: "Alsciaucat's Plaids (Styles Expanded)",
     description:
       "Alsciaucat's plaids & coordinating colors (with Styles Expanded tags)",

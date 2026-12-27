@@ -80,34 +80,6 @@ export enum VanillaColorTag {
   Yellow = "Yellow",
 }
 
-export const BASE_FABRIC: Partial<Record<VanillaFabricType, string>> = {
-  [VanillaFabricType.Cotton]: "CottonWhite",
-  [VanillaFabricType.Wool]: "WhiteWool",
-};
-
-export const BASE_MATERIAL_ARGS: Partial<Record<VanillaFabricType, object>> = {
-  [VanillaFabricType.Cotton]: {
-    shader: "$defaultFabricShader",
-    floats: {
-      _NormalStrength: 0.5,
-      _ReflectionStrength: 0.05,
-      _Smoothness: 0.05,
-    },
-    mainTextureScale: [12.0, 12.0],
-    color: "#ffffff",
-  },
-  [VanillaFabricType.Wool]: {
-    shader: "$defaultFabricShader",
-    floats: {
-      _NormalStrength: 0.5,
-      _ReflectionStrength: 0.05,
-      _Smoothness: 0.05,
-    },
-    mainTextureScale: [12.0, 12.0],
-    color: "#f7f2e9",
-  },
-};
-
 export type DefaultTags = {
   vanillaTags: TagMap;
   stylesExpandedTags: TagMap;

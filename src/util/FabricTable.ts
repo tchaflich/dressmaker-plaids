@@ -1,100 +1,189 @@
-import { PatternType } from "../fabricsReference";
-import { TagWeightsItem } from "./tagMapToWeightsList";
+import { Color } from "../colors";
+import {
+  PatternType,
+  VanillaColorTag,
+  VanillaFabricType,
+} from "../fabricsReference";
+import { Plaid } from "../plaids";
+import { getDefaultTags } from "./getDefaultTags";
+import { nameToId } from "./nameToId";
+import { tagMapToWeightsList, TagWeightsItem } from "./tagMapToWeightsList";
 
-type Fabric = {
-  name: string;
-  unlockLevel: number;
-  cost: number;
-  patternType: PatternType;
-  tagWeights: Array<TagWeightsItem>;
+export type FabricMaterialProperties = {
+  /**
+   * @example "$defaultFabricShader"
+   */
+  shader: string;
+
+  /**
+   * mysterious things live in here
+   */
+  floats: object;
+
+  mainTextureScale: [number, number];
+  color: string;
 };
 
-/**
- * Utility for generating a BBCOde table of the generated fabrics
- */
-export class FabricTable {
-  constructor() {
-    // nothing
-  }
-  private fabrics: Fabric[] = [];
+// modloader json version
+export type ModloaderFabricJSON = {
+  id: string;
+  name: string;
+  fabricType: VanillaFabricType;
+  cost: number;
+  unlockLevel: number;
+  texture?: string;
+  baseFabric: string;
+  colors: VanillaColorTag[];
+  tagWeights: TagWeightsItem[];
+  material: FabricMaterialProperties;
+};
 
-  public addFabric(
-    patternType: PatternType,
-    specs: Omit<Fabric, "patternType">,
-  ) {
-    this.fabrics.push({
-      ...specs,
-      patternType: patternType,
+// not set = get all
+export type Filter = {
+  fabricType?: VanillaFabricType;
+  patternType?: PatternType;
+  includeStylesExpanded: boolean;
+};
+
+export class FabricTable {
+  // store all SE stuff and strip it later for vanilla version
+  private fabrics: ModloaderFabricJSON[] = [];
+
+  public static readonly BASE_FABRICS: { [key: string]: string } = {
+    [VanillaFabricType.Wool]: "WhiteWool",
+    [VanillaFabricType.Cotton]: "CottonWhite",
+  };
+
+  public static readonly BASE_MATERIAL_ARGS: Partial<
+    Record<VanillaFabricType, FabricMaterialProperties>
+  > = {
+    [VanillaFabricType.Cotton]: {
+      shader: "$defaultFabricShader",
+      floats: {
+        _NormalStrength: 0.5,
+        _ReflectionStrength: 0.05,
+        _Smoothness: 0.05,
+      },
+      mainTextureScale: [12.0, 12.0],
+      color: "#ffffff",
+    },
+    [VanillaFabricType.Wool]: {
+      shader: "$defaultFabricShader",
+      floats: {
+        _NormalStrength: 0.5,
+        _ReflectionStrength: 0.05,
+        _Smoothness: 0.05,
+      },
+      mainTextureScale: [12.0, 12.0],
+      color: "#f7f2e9",
+    },
+  };
+
+  public addPlaid(plaid: Plaid, texture: string) {
+    plaid.fabrics.forEach((fabricType) => {
+      const { vanillaTags, stylesExpandedTags } = getDefaultTags(
+        fabricType,
+        PatternType.Plaid,
+      );
+
+      const name = `${plaid.name} ${fabricType}`;
+      const id = nameToId(name);
+      this.fabrics.push({
+        id,
+        name,
+        fabricType,
+        cost: 20,
+        colors: plaid.colors,
+        texture,
+        unlockLevel: plaid.unlockLevel || 1,
+        tagWeights: tagMapToWeightsList({
+          ...vanillaTags,
+          ...stylesExpandedTags,
+          ...plaid.vanillaTags,
+          ...plaid.stylesExpandedTags,
+        }),
+        baseFabric: FabricTable.BASE_FABRICS[fabricType],
+        material: {
+          ...FabricTable.BASE_MATERIAL_ARGS[fabricType],
+          mainTextureScale: [plaid.scale, plaid.scale],
+        },
+      });
     });
   }
 
-  private static patternTypeMap: Record<PatternType, string> = {
-    [PatternType.Solid]: "Coordinating Color",
-    [PatternType.Plaid]: "Patterned",
-  };
-  public static formatPatternType(patternType: PatternType) {
-    return this.patternTypeMap[patternType];
+  public addColor(
+    color: Color,
+    unlockLevel: number,
+    fabricType: VanillaFabricType,
+  ) {
+    const { vanillaTags, stylesExpandedTags } = getDefaultTags(
+      fabricType,
+      PatternType.Solid,
+    );
+
+    const name = `${color.name} ${color.tag} ${fabricType}`;
+
+    this.fabrics.push({
+      id: nameToId(name),
+      name: name,
+      colors: [color.tag],
+      fabricType,
+      cost: 10,
+      unlockLevel: unlockLevel,
+      tagWeights: tagMapToWeightsList({
+        ...vanillaTags,
+        ...stylesExpandedTags,
+        ...color.vanillaTags,
+        ...color.stylesExpandedTags,
+      }),
+      baseFabric: FabricTable.BASE_FABRICS[fabricType],
+      material: {
+        ...FabricTable.BASE_MATERIAL_ARGS[fabricType],
+        color: color.code,
+      },
+    });
   }
 
-  private static unlockRank = [
-    "Unknown",
-    "Novice",
-    "Apprentice",
-    "Journeyman",
-    "Respected",
-    "Professional",
-    "Renowned",
-    "Revered",
-    "Illustrious",
-    "Master",
-  ];
-  private static unlockSubRank = ["I", "II", "III", "IV", "V"];
-  public static formatUnlockLevel(unlockLevel: number) {
-    if (unlockLevel > 50) {
-      throw new Error("Unlock level caps at 50");
-    }
-    if (unlockLevel == 50) {
-      return "Lv 50: Grandmaster";
-    }
-    const rank = Math.floor(unlockLevel / 5);
-    const subRank = unlockLevel - rank * 5;
-
-    return `Lv ${unlockLevel}: ${this.unlockRank[rank]} ${this.unlockSubRank[subRank]}`;
+  public static determinePatternType(fabric: ModloaderFabricJSON) {
+    return "texture" in fabric && fabric.texture !== undefined
+      ? PatternType.Plaid
+      : PatternType.Solid;
   }
 
-  private static compareFabrics(a: Fabric, b: Fabric) {
-    if (a.unlockLevel !== b.unlockLevel) {
-      return a.unlockLevel < b.unlockLevel ? -1 : 1;
-    }
-    if (a.patternType !== b.patternType) {
-      return a.patternType === "plaid" ? -1 : 1;
-    }
-    return a.name < b.name ? -1 : 1;
+  public getAllFabrics() {
+    return this.fabrics;
   }
 
-  public static formatTag(tag: string, weight: number) {
-    return `${tag} ${weight}`;
-  }
-
-  public getBBCodeTable() {
-    return `[table][tr][th]Fabric[/th][th]Type[/th][th]Unlock Lv[/th][th]Cost[/th][th]Tags[/th][th]Styles Expanded Tags[/th][/tr]${this.fabrics
-      .sort(FabricTable.compareFabrics)
-      .map((fabric) => {
-        const vanillaTags = fabric.tagWeights
-          .filter(({ tag }) => !tag.startsWith("stylesexpanded."))
-          .map((item) => FabricTable.formatTag(item.tag, item.weight))
-          .join(", ");
-        const stylesExpandedTags = fabric.tagWeights
-          .filter(({ tag }) => tag.startsWith("stylesexpanded."))
-          .map((item) =>
-            FabricTable.formatTag(
-              item.tag.replace(/^stylesexpanded\./, ""),
-              item.weight,
-            ),
-          )
-          .join(", ");
-        return `[tr][td]${fabric.name}[/td][td]${FabricTable.formatPatternType(fabric.patternType)}[/td][td]${FabricTable.formatUnlockLevel(fabric.unlockLevel)}[/td][td]${fabric.cost}[/td][td]${vanillaTags || "(none)"}[/td][td]${stylesExpandedTags || "(none)"}[/td][/tr]`;
+  public getFilteredFabrics(filter?: Filter) {
+    if (!filter) {
+      return this.getAllFabrics();
+    }
+    return this.getAllFabrics()
+      .filter((fabric) => {
+        if (filter.fabricType && fabric.fabricType !== filter.fabricType) {
+          return false;
+        }
+        if (
+          filter.patternType &&
+          filter.patternType !== FabricTable.determinePatternType(fabric)
+        ) {
+          return false;
+        }
+        return true;
       })
-      .join("")}[/table]`;
+      .map((fabric) => {
+        return filter.includeStylesExpanded
+          ? fabric
+          : FabricTable.stripStylesExtendedTags(fabric);
+      });
+  }
+
+  public static stripStylesExtendedTags(fabric: ModloaderFabricJSON) {
+    return {
+      ...fabric,
+      tagWeights: fabric.tagWeights.filter(({ tag }) => {
+        return !tag.startsWith("stylesexpanded.");
+      }),
+    };
   }
 }

@@ -159,7 +159,7 @@ export const CarnationPink: Color = {
 
 // named with colorNamer (risograph colors set)
 export const SeaFoam: Color = {
-  code: "#79bcc2",
+  code: "#7cc5bc",
   name: "Sea Foam",
   tag: VanillaColorTag.Blue,
   vanillaTags: {
@@ -176,6 +176,14 @@ export const DustyViolet: Color = {
     [VanillaFabricTag.Cute]: 80,
     [VanillaFabricTag.Romantic]: 25,
   },
+};
+
+export const Oatmeal: Color = {
+  code: "#bb9e7c",
+  name: "Oatmeal",
+  tag: VanillaColorTag.Brown,
+  vanillaTags: {},
+  stylesExpandedTags: {},
 };
 
 // consider:

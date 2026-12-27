@@ -15,6 +15,7 @@ import {
   Terrestrial,
   YoungPine,
   DustyViolet,
+  Oatmeal,
 } from "./colors";
 import {
   StylesExpandedFabricTag,
@@ -58,6 +59,7 @@ export type Plaid = {
 );
 
 // originally a scottish pattern, but got lumberjack'd into popularity
+// also shows up independently throughout history due to red's popularity as natural dye
 export const BuffaloCheck: Plaid = {
   name: "Buffalo Check",
   colors: [VanillaColorTag.Black, VanillaColorTag.Red],
@@ -82,7 +84,7 @@ export const BuffaloCheck: Plaid = {
   },
 };
 
-// originally highland military, but now open
+// originally highland military, but now open/unrestricted
 // B/24 K4 B4 K4 B4 K20 G24 K6 G24 K20 B22 K4 B/4
 export const BlackWatchTartan: Plaid = {
   name: "Black Watch Tartan",
@@ -616,7 +618,6 @@ export const PunkPlaid: Plaid = {
 // i can't believe it's not burberry!
 // burberry sett: K24, W24, K24, LT84, R8
 // original colorway
-// pls no lawsuit :prayer:
 export const BlueberryPlaid: Plaid = {
   weftSameAsWarp: true,
   name: "Blueberry Plaid",
@@ -631,6 +632,35 @@ export const BlueberryPlaid: Plaid = {
     { size: 24, color: Cream },
   ],
   colors: [VanillaColorTag.Purple],
+  unlockLevel: 15,
+  scale: 5,
+  vanillaTags: {
+    [VanillaFabricTag.Elegant]: 50,
+    [VanillaFabricTag.Glamour]: 25,
+  },
+  stylesExpandedTags: {},
+  weavePattern: WeavePattern.Tabby,
+  fabrics: [VanillaFabricType.Wool],
+  postProcessing: {
+    blurStrength: 50,
+  },
+};
+
+// this one also definitely isn't burberry
+export const OatberryPlaid: Plaid = {
+  weftSameAsWarp: true,
+  name: "Oatberry Plaid",
+  warp: [
+    { size: 24, color: Shadow },
+    { size: 24, color: Cream },
+    { size: 24, color: Shadow },
+    { size: 84, color: Oatmeal },
+    { size: 8, color: Pomegranate },
+    { size: 84, color: Oatmeal },
+    { size: 24, color: Shadow },
+    { size: 24, color: Cream },
+  ],
+  colors: [VanillaColorTag.Brown],
   unlockLevel: 15,
   scale: 5,
   vanillaTags: {
@@ -664,3 +694,123 @@ export const DustyVioletGingham: Plaid = {
     [VanillaFabricTag.Romantic]: 50,
   },
 };
+
+// W78 B6 K12 Y6 K6 W6 K6 G16 R10 K6 R6 W6
+export const RoyalStewartDress: Plaid = {
+  warp: [
+    { size: 78, color: Cream },
+    { size: 6, color: Cobalt },
+    { size: 12, color: Shadow },
+    { size: 6, color: Sunflower },
+    { size: 6, color: Shadow },
+    { size: 6, color: Cream },
+    { size: 6, color: Shadow },
+    { size: 16, color: YoungPine },
+    { size: 10, color: Pomegranate },
+    { size: 6, color: Shadow },
+    { size: 6, color: Pomegranate },
+    { size: 6, color: Cream },
+    { size: 6, color: Pomegranate },
+    { size: 6, color: Shadow },
+    { size: 10, color: Pomegranate },
+    { size: 16, color: YoungPine },
+    { size: 6, color: Shadow },
+    { size: 6, color: Cream },
+    { size: 6, color: Shadow },
+    { size: 6, color: Sunflower },
+    { size: 12, color: Shadow },
+    { size: 6, color: Cobalt },
+  ],
+  weavePattern: WeavePattern.Twill2_2,
+  weftSameAsWarp: true,
+  name: "Royal Stewart Dress Tartan",
+  colors: [VanillaColorTag.White, VanillaColorTag.Red],
+  fabrics: [VanillaFabricType.Wool],
+  unlockLevel: 11,
+  scale: 8,
+  postProcessing: {
+    blurStrength: 30,
+  },
+  vanillaTags: {
+    [VanillaFabricTag.Elegant]: 25,
+    [VanillaFabricTag.Formal]: 80,
+  },
+  stylesExpandedTags: {},
+};
+
+export const AfternoonTeaPlaid: Plaid = {
+  weftSameAsWarp: true,
+  warp: [
+    {
+      size: 16,
+      color: RootBeer,
+    },
+    { size: 8, color: Oatmeal },
+    { size: 24, color: Cream },
+    { size: 72, color: Oatmeal },
+    { size: 98, color: Cream },
+    { size: 16, color: RainyDay },
+    { size: 98, color: Cream },
+    { size: 72, color: Oatmeal },
+    { size: 24, color: Cream },
+    { size: 8, color: Oatmeal },
+  ],
+  name: "Afternoon Tea Plaid",
+  fabrics: [VanillaFabricType.Wool],
+  weavePattern: WeavePattern.Twill2_2,
+  vanillaTags: {
+    [VanillaFabricTag.Casual]: 50,
+    [VanillaFabricTag.Daywear]: 50,
+  },
+  stylesExpandedTags: {},
+  postProcessing: {
+    blurStrength: 10,
+  },
+  unlockLevel: 13,
+  scale: 10,
+  colors: [VanillaColorTag.Brown],
+};
+
+export const BiscuitPlaid: Plaid = {
+  weftSameAsWarp: true,
+  warp: [
+    { size: 32, color: Oatmeal },
+    { size: 4, color: RootBeer },
+    { size: 16, color: Oatmeal },
+    { size: 4, color: RootBeer },
+    { size: 16, color: Oatmeal },
+    { size: 4, color: RootBeer },
+    { size: 32, color: Oatmeal },
+    { size: 8, color: Cream },
+  ],
+  name: "Biscuit Plaid",
+  colors: [VanillaColorTag.Brown],
+  unlockLevel: 11,
+  scale: 10,
+  fabrics: [VanillaFabricType.Cotton],
+};
+
+// export const SunsetPlaid: Plaid = {
+//   weftSameAsWarp: true,
+//   warp: [
+//     { size: 4, color: AbyssalBlue },
+//     { size: 16, color: Sunflower },
+//     { size: 8, color: Pumpkin },
+//     { size: 24, color: CarnationPink },
+//     { size: 8, color: Cream },
+//     { size: 24, color: SeaFoam },
+//     { size: 8, color: Cream },
+//     { size: 24, color: CarnationPink },
+//     { size: 8, color: Pumpkin },
+//     { size: 16, color: Sunflower },
+//   ],
+//   name: "Sunset Plaid",
+//   fabrics: [VanillaFabricType.Wool],
+//   unlockLevel: 17,
+//   scale: 10,
+//   colors: [VanillaColorTag.Blue, VanillaColorTag.Pink],
+//   postProcessing: {
+//     blurStrength: 10,
+//   },
+//   weavePattern: WeavePattern.Tabby,
+// };

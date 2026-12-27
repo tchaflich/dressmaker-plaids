@@ -8,8 +8,10 @@ import {
   PatternType,
 } from "./fabricsReference";
 import {
+  AfternoonTeaPlaid,
   AngleBlueTartan,
   AutumnCheck,
+  BiscuitPlaid,
   BlackWatchTartan,
   BlueberryPlaid,
   BubblegumPlaid,
@@ -24,8 +26,10 @@ import {
   MarketMadras,
   MasuKoushiCheck,
   MonochromeWindowpanePlaid,
+  OatberryPlaid,
   Plaid,
   PunkPlaid,
+  RoyalStewartDress,
   SpringTattersall,
 } from "./plaids";
 import { ColorTracker } from "./util/ColorTracker";
@@ -73,8 +77,12 @@ const plaidFabrics: Plaid[] = [
   DarkPinkPlaid,
   HollyTattersall,
   BlueberryPlaid,
+  OatberryPlaid,
   PunkPlaid,
   DustyVioletGingham,
+  RoyalStewartDress,
+  AfternoonTeaPlaid,
+  BiscuitPlaid,
 ];
 
 const fabricTable = new FabricTable(); // for updating bbcode
